@@ -1,5 +1,5 @@
 AC_PREREQ([2.69])
-AC_INIT([quad_keys], [1.0], [mehoggan@gmail.com])
+AC_INIT([quad_keys], [0.0.1], [mehoggan@gmail.com])
 AM_INIT_AUTOMAKE([-Wall foreign subdir-objects])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR([m4])
@@ -42,7 +42,7 @@ AM_CONDITIONAL([OSX], [test "$build_mac" = "yes"])
 LT_INIT()
 
 AX_CXX_COMPILE_STDCXX([17], [noext], [mandatory])
-AC_CONFIG_SRCDIR([lib/quad_key.cpp])
+AC_CONFIG_SRCDIR([lib/QuadKey.cpp])
 
 AC_CONFIG_FILES([
   Makefile

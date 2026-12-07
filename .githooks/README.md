@@ -11,7 +11,7 @@ include guards:
    `clang-format -i ... && git add ...` command to run.
 2. A public header under `include/` must be guarded by its path below
    `include/`, upper-cased, with every other character as `_`, for example
-   `include/quad_keys/bing_system.h` is guarded by `QUAD_KEYS_BING_SYSTEM_H`.
+   `include/quad_keys/BingSystem.h` is guarded by `QUAD_KEYS_BINGSYSTEM_H`.
 
 Needs clang-format 14 or newer. Without it the formatting step is skipped
 with a warning. `.git/hooks/` is never tracked, so after cloning, wire the
