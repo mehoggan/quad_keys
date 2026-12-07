@@ -5,7 +5,7 @@
 #endif
 
 %{
-#include "quad_keys/quad_key.h"
+#include "quad_keys/QuadKey.h"
 %}
 
 %include "operators.i"
@@ -13,13 +13,13 @@
 %include <stdint.i>
 %include <std_string.i>
 
-%include "quad_keys/geo_coordinate2d.h"
-%include "quad_keys/geo_coordinate_bounding_box2d.h"
-%include "quad_keys/quad_key_types.h"
+%include "quad_keys/GeoCoordinate2d.h"
+%include "quad_keys/GeoCoordinateBoundingBox2d.h"
+%include "quad_keys/QuadKeyTypes.h"
 
 %rename(GeoCoordinate2d) QuadKeys::GeoCoordinate2d;
 
-%include "quad_keys/quad_key.h"
+%include "quad_keys/QuadKey.h"
 
 %include <std_vector.i>
 %template(QuadKeysVector) std::vector<quad_keys::QuadKey>;

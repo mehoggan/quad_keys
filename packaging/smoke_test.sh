@@ -16,7 +16,7 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cat >"$tmp/check.cpp" <<'CPP'
-#include <quad_keys/quad_key.h>
+#include <quad_keys/QuadKey.h>
 
 // Central London at zoom 10 is column 511 of the slippy-map grid.
 int main() {

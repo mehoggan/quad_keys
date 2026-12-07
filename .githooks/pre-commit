@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Pre-commit: formats staged C++ with clang-format (using .clang-format) and
 # checks that every public header's include guard is the header's path below
-# include/, upper-cased, e.g. include/quad_keys/bing_system.h is guarded by
-# QUAD_KEYS_BING_SYSTEM_H.
+# include/, upper-cased, e.g. include/quad_keys/BingSystem.h is guarded by
+# QUAD_KEYS_BINGSYSTEM_H.
 #
 # A staged file with no unstaged edits is rewritten in place and re-staged,
 # so the commit holds formatted code. A file with both staged and unstaged

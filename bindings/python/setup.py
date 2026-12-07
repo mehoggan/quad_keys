@@ -12,7 +12,7 @@ from setuptools import setup, Extension
 script_dir = os.path.dirname(os.path.realpath(__file__))
 
 quad_keys_swig_cpp = os.path.join(script_dir, 'native')
-quad_keys_swig_cpp = os.path.join(quad_keys_swig_cpp, 'quad_keys_python.cpp')
+quad_keys_swig_cpp = os.path.join(quad_keys_swig_cpp, 'QuadKeysPython.cpp')
 
 quad_keys_parent = os.path.join(script_dir, '..', '..')
 

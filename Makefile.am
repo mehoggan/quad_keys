@@ -5,18 +5,18 @@ ACLOCAL_AMFLAGS = -I m4
 # that points at them.
 quad_keysdir = $(includedir)/quad_keys
 quad_keys_HEADERS = \
-	include/quad_keys/bing_system.h \
-	include/quad_keys/geo_coordinate2d.h \
-	include/quad_keys/geo_coordinate_bounding_box2d.h \
-	include/quad_keys/lat_lon_system.h \
-	include/quad_keys/morton_system.h \
-	include/quad_keys/none_system.h \
-	include/quad_keys/osgeo_system.h \
-	include/quad_keys/quad_key.h \
-	include/quad_keys/quad_key_types.h \
-	include/quad_keys/system.h \
-	include/quad_keys/ulp_qnr_system.h \
-	include/quad_keys/utils.h
+	include/quad_keys/BingSystem.h \
+	include/quad_keys/GeoCoordinate2d.h \
+	include/quad_keys/GeoCoordinateBoundingBox2d.h \
+	include/quad_keys/LatLonSystem.h \
+	include/quad_keys/MortonSystem.h \
+	include/quad_keys/NoneSystem.h \
+	include/quad_keys/OsgeoSystem.h \
+	include/quad_keys/QuadKey.h \
+	include/quad_keys/QuadKeyTypes.h \
+	include/quad_keys/System.h \
+	include/quad_keys/UlpQnrSystem.h \
+	include/quad_keys/Utils.h
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = quad_keys.pc
