@@ -46,6 +46,7 @@ AC_CONFIG_SRCDIR([lib/quad_key.cpp])
 
 AC_CONFIG_FILES([
   Makefile
+  quad_keys.pc
   lib/Makefile
   test/Makefile
   bindings/Makefile
