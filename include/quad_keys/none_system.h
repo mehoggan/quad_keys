@@ -1,5 +1,5 @@
-#ifndef QUADKEYNONESYSTEM_H_INCLUDED
-#define QUADKEYNONESYSTEM_H_INCLUDED
+#ifndef QUAD_KEYS_NONE_SYSTEM_H
+#define QUAD_KEYS_NONE_SYSTEM_H
 
 #include <cstdint>
 #include <memory>
@@ -61,4 +61,4 @@ class NoneSystem : public System {
   virtual std::uint32_t max_cols(std::uint8_t depth) const;
 };
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_NONE_SYSTEM_H

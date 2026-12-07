@@ -1,5 +1,5 @@
-#ifndef QUADKEY_UTILS_H_INCLUDED
-#define QUADKEY_UTILS_H_INCLUDED
+#ifndef QUAD_KEYS_UTILS_H
+#define QUAD_KEYS_UTILS_H
 
 #include <cfloat>
 #include <cmath>
@@ -90,4 +90,4 @@ std::int64_t compact_by_1_bit(std::int64_t x);
 }  // namespace detail
 }  // namespace quad_keys
 
-#endif
+#endif  // QUAD_KEYS_UTILS_H

@@ -1,5 +1,5 @@
-#ifndef QUADKEY_H_INCLUDED
-#define QUADKEY_H_INCLUDED
+#ifndef QUAD_KEYS_QUAD_KEY_H
+#define QUAD_KEYS_QUAD_KEY_H
 
 #include <algorithm>
 #include <cstdint>
@@ -122,4 +122,4 @@ class QuadKey {
 };
 }  // namespace quad_keys
 
-#endif
+#endif  // QUAD_KEYS_QUAD_KEY_H

@@ -1,5 +1,5 @@
-#ifndef GEOCOORDINATE2D_H_INCLUDED
-#define GEOCOORDINATE2D_H_INCLUDED
+#ifndef QUAD_KEYS_GEO_COORDINATE2D_H
+#define QUAD_KEYS_GEO_COORDINATE2D_H
 
 #include <algorithm>
 #include <cfloat>
@@ -117,4 +117,4 @@ class GeoCoordinate2d {
   }
 };
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_GEO_COORDINATE2D_H

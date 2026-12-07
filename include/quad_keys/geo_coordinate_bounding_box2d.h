@@ -1,5 +1,5 @@
-#ifndef GEOCOORDINATEBOUNDINGBOX2D_H_INCLUDED
-#define GEOCOORDINATEBOUNDINGBOX2D_H_INCLUDED
+#ifndef QUAD_KEYS_GEO_COORDINATE_BOUNDING_BOX2D_H
+#define QUAD_KEYS_GEO_COORDINATE_BOUNDING_BOX2D_H
 
 #include "quad_keys/geo_coordinate2d.h"
 
@@ -40,4 +40,4 @@ class GeoCoordinateBoundingBox2d {
   bool is_valid() const;
 };
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_GEO_COORDINATE_BOUNDING_BOX2D_H

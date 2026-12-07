@@ -1,5 +1,5 @@
-#ifndef QUADKEYSYSTEMENUM_H_INCLUDED
-#define QUADKEYSYSTEMENUM_H_INCLUDED
+#ifndef QUAD_KEYS_QUAD_KEY_TYPES_H
+#define QUAD_KEYS_QUAD_KEY_TYPES_H
 
 #include <string>
 
@@ -8,4 +8,4 @@ enum class Type { Bing, LatLon, Morton, None, OsGeo, UlpQnr };
 
 std::string type_to_string(Type t);
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_QUAD_KEY_TYPES_H

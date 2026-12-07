@@ -1,5 +1,5 @@
-#ifndef OSGEOQUADKEYSYSTEM_H_INCLUDED
-#define OSGEOQUADKEYSYSTEM_H_INCLUDED
+#ifndef QUAD_KEYS_OSGEO_SYSTEM_H
+#define QUAD_KEYS_OSGEO_SYSTEM_H
 
 #include <cstdint>
 #include <memory>
@@ -42,4 +42,4 @@ class OsGeoSystem : public System {
   virtual std::uint32_t max_cols(std::uint8_t depth) const;
 };
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_OSGEO_SYSTEM_H

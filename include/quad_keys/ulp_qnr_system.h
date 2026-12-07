@@ -1,5 +1,5 @@
-#ifndef MOSQNRQUADKEYSYSTEM_H_INCLUDED
-#define MOSQNRQUADKEYSYSTEM_H_INCLUDED
+#ifndef QUAD_KEYS_ULP_QNR_SYSTEM_H
+#define QUAD_KEYS_ULP_QNR_SYSTEM_H
 
 #include <cstdint>
 #include <memory>
@@ -38,4 +38,4 @@ class UlpQnrSystem : public System {
   virtual std::uint32_t max_cols(std::uint8_t depth) const;
 };
 }  // namespace quad_keys
-#endif
+#endif  // QUAD_KEYS_ULP_QNR_SYSTEM_H
