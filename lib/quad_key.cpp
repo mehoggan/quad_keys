@@ -5,40 +5,40 @@
 #include "quad_keys/system.h"
 
 namespace quad_keys {
-QuadKey::QuadKey()
-    : m_type(Type::None),
-      m_row(0),
-      m_col(0),
-      m_depth(0),
-      m_impl(&System::get_system_from_enum(Type::None)) {}
+QuadKey::QuadKey() :
+    m_type(Type::None),
+    m_row(0),
+    m_col(0),
+    m_depth(0),
+    m_impl(&System::get_system_from_enum(Type::None)) {}
 
-QuadKey::QuadKey(Type t)
-    : m_type(t),
-      m_row(0),
-      m_col(0),
-      m_depth(0),
-      m_impl(&System::get_system_from_enum(t)) {}
+QuadKey::QuadKey(Type t) :
+    m_type(t),
+    m_row(0),
+    m_col(0),
+    m_depth(0),
+    m_impl(&System::get_system_from_enum(t)) {}
 
-QuadKey::QuadKey(Type t, std::uint32_t row, std::uint32_t col,
-                 std::uint8_t depth)
-    : m_type(t),
-      m_row(row),
-      m_col(col),
-      m_depth(depth),
-      m_impl(&System::get_system_from_enum(t)) {
+QuadKey::QuadKey(
+    Type t, std::uint32_t row, std::uint32_t col, std::uint8_t depth) :
+    m_type(t),
+    m_row(row),
+    m_col(col),
+    m_depth(depth),
+    m_impl(&System::get_system_from_enum(t)) {
   if (!m_impl->is_valid((*this))) {
     (*this) = QuadKey();
   }
 }
 
-QuadKey::QuadKey(const QuadKey &other)
-    : m_type(other.m_type),
-      m_row(other.m_row),
-      m_col(other.m_col),
-      m_depth(other.m_depth),
-      m_impl(other.m_impl) {}
+QuadKey::QuadKey(const QuadKey& other) :
+    m_type(other.m_type),
+    m_row(other.m_row),
+    m_col(other.m_col),
+    m_depth(other.m_depth),
+    m_impl(other.m_impl) {}
 
-QuadKey &QuadKey::operator=(const QuadKey &other) {
+QuadKey& QuadKey::operator=(const QuadKey& other) {
   m_type = other.m_type;
   m_row = other.m_row;
   m_col = other.m_col;
@@ -54,7 +54,7 @@ bool QuadKey::is_root_key() const { return m_impl->is_root_key((*this)); }
 
 QuadKey QuadKey::get_parent() const { return m_impl->get_parent((*this)); }
 
-bool QuadKey::is_my_ancestor(const QuadKey &quad_key) const {
+bool QuadKey::is_my_ancestor(const QuadKey& quad_key) const {
   return m_impl->is_my_ancestor(quad_key, (*this));
 }
 
@@ -91,7 +91,7 @@ std::vector<QuadKey> QuadKey::get_neighbors() const {
 }
 
 void QuadKey::get_geo_coordinate_bounds2d(
-    GeoCoordinateBoundingBox2d &out_bounds) const {
+    GeoCoordinateBoundingBox2d& out_bounds) const {
   m_impl->get_geo_coordinate_bounds2d(out_bounds, (*this));
 }
 
@@ -99,12 +99,12 @@ std::string QuadKey::to_internal_string() const {
   return m_impl->to_internal_string((*this));
 }
 
-QuadKey QuadKey::from_internal_string(Type t, const std::string &in_string) {
+QuadKey QuadKey::from_internal_string(Type t, const std::string& in_string) {
   return QuadKey(t).m_impl->from_internal_string(in_string);
 }
 
 QuadKey QuadKey::get_key_from_longitude_latitude_at_depth(
-    Type t, const GeoCoordinate2d &coords, std::uint8_t depth) {
+    Type t, const GeoCoordinate2d& coords, std::uint8_t depth) {
   if (depth > QuadKey::max_depth(t)) {
     return QuadKey();
   }
@@ -115,7 +115,7 @@ QuadKey QuadKey::get_key_from_longitude_latitude_at_depth(
 }
 
 std::vector<QuadKey> QuadKey::get_keys_from_longitude_latitude_bounding_box(
-    Type t, const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth) {
+    Type t, const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) {
   std::vector<QuadKey> out_keys;
 
   if (depth > QuadKey::max_depth(t) || !bounds.is_valid()) {

@@ -6,7 +6,7 @@
 
 namespace quad_keys {
 class TestGeoCoordinate2d : public ::testing::Test {
- protected:
+protected:
   virtual void SetUp() {}
   virtual void TearDown() {}
 };
@@ -72,8 +72,8 @@ TEST(GEOCOORDINATE2D, near) {
 
   {
     GeoCoordinate2d coord(Longitude(0.001), Latitude(0.001));
-    EXPECT_TRUE(
-        coord.near(GeoCoordinate2d(Longitude(0.0009), Latitude(0.0009)), 1e-3));
+    EXPECT_TRUE(coord.near(
+        GeoCoordinate2d(Longitude(0.0009), Latitude(0.0009)), 1e-3));
   }
 
   {

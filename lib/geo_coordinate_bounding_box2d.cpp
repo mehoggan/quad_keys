@@ -1,20 +1,20 @@
 #include "quad_keys/geo_coordinate_bounding_box2d.h"
 
 namespace quad_keys {
-GeoCoordinateBoundingBox2d::GeoCoordinateBoundingBox2d()
-    : m_lower_left(Longitude(180.0), Latitude(90.0)),
-      m_upper_right(Longitude(-180.0), Latitude(-90.0)) {}
+GeoCoordinateBoundingBox2d::GeoCoordinateBoundingBox2d() :
+    m_lower_left(Longitude(180.0), Latitude(90.0)),
+    m_upper_right(Longitude(-180.0), Latitude(-90.0)) {}
 
 GeoCoordinateBoundingBox2d::GeoCoordinateBoundingBox2d(
-    const GeoCoordinate2d &coordinate0, const GeoCoordinate2d &coordinate1)
-    : m_lower_left(Longitude(180.0), Latitude(90.0)),
-      m_upper_right(Longitude(-180.0), Latitude(-90.0)) {
+    const GeoCoordinate2d& coordinate0, const GeoCoordinate2d& coordinate1) :
+    m_lower_left(Longitude(180.0), Latitude(90.0)),
+    m_upper_right(Longitude(-180.0), Latitude(-90.0)) {
   grow_to_contain(coordinate0);
   grow_to_contain(coordinate1);
 }
 
 bool GeoCoordinateBoundingBox2d::contains(
-    const GeoCoordinate2d &coordinate) const {
+    const GeoCoordinate2d& coordinate) const {
   bool is_in = true;
 
   is_in &= is_valid();
@@ -27,7 +27,7 @@ bool GeoCoordinateBoundingBox2d::contains(
 }
 
 void GeoCoordinateBoundingBox2d::grow_to_contain(
-    const GeoCoordinate2d &coordinate) {
+    const GeoCoordinate2d& coordinate) {
   GeoCoordinate2d lower_left(
       std::min(m_lower_left.get_longitude(), coordinate.get_longitude()),
       std::min(m_lower_left.get_latitude(), coordinate.get_latitude()));

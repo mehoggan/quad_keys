@@ -4,7 +4,7 @@ namespace quad_keys {
 namespace detail {
 const std::uint32_t pixels_per_tile = 256u;
 
-double mercator_formula_sinusoidal(const Latitude &latitude) {
+double mercator_formula_sinusoidal(const Latitude& latitude) {
   double radians = latitude.val() * pi / 180.0;
   double meters = std::sin(radians);
   return std::log((1.0 + meters) / (1.0 - meters)) / (4.0 * pi);
@@ -15,7 +15,7 @@ Latitude inverse_mercator_formula_sinusoidal(double radians) {
   return Latitude(latit);
 }
 
-UPixel lat_long_to_pixel(const GeoCoordinate2d &coords, std::uint8_t depth) {
+UPixel lat_long_to_pixel(const GeoCoordinate2d& coords, std::uint8_t depth) {
   const double map_size = static_cast<double>(pixels_per_tile << depth);
 
   double longit = coords.get_longitude().val();
@@ -30,7 +30,7 @@ UPixel lat_long_to_pixel(const GeoCoordinate2d &coords, std::uint8_t depth) {
       (std::uint32_t)(std::min(std::max(y * map_size + h, 0.0), max)));
 }
 
-GeoCoordinate2d pixel_to_lat_long(const UPixel &pixel, std::uint8_t depth) {
+GeoCoordinate2d pixel_to_lat_long(const UPixel& pixel, std::uint8_t depth) {
   const double map_size = static_cast<double>(pixels_per_tile << depth);
 
   double max = map_size - 1.0;
@@ -45,15 +45,15 @@ GeoCoordinate2d pixel_to_lat_long(const UPixel &pixel, std::uint8_t depth) {
   return GeoCoordinate2d(lon, lat);
 }
 
-UTile pixel_to_tile(const UPixel &pixel) {
+UTile pixel_to_tile(const UPixel& pixel) {
   return UTile(pixel.x / pixels_per_tile, pixel.y / pixels_per_tile);
 }
 
-UPixel tile_to_pixel(const UTile &tile) {
+UPixel tile_to_pixel(const UTile& tile) {
   return UPixel(tile.x * pixels_per_tile, tile.y * pixels_per_tile);
 }
 
-std::string tile_to_base_4(const UTile &tile, std::uint8_t depth) {
+std::string tile_to_base_4(const UTile& tile, std::uint8_t depth) {
   std::string curr = "";
 
   for (std::uint8_t d = depth; d > 0; --d) {
@@ -87,7 +87,7 @@ std::string tile_to_base_4(const UTile &tile, std::uint8_t depth) {
   return curr;
 }
 
-UTile base_4_to_tile(const std::string &base4) {
+UTile base_4_to_tile(const std::string& base4) {
   UTile tile;
 
   std::uint8_t depth = static_cast<std::uint8_t>(base4.length());
@@ -115,7 +115,7 @@ UTile base_4_to_tile(const std::string &base4) {
   return tile;
 }
 
-QuadKey bing_tile_to_QuadKey(const UTile &tile, std::uint8_t depth) {
+QuadKey bing_tile_to_QuadKey(const UTile& tile, std::uint8_t depth) {
   std::uint32_t max_index = QuadKey::max_rows(Type::Bing, depth) - 1u;
   std::uint32_t row = max_index - tile.y;
   std::uint32_t col = tile.x;
@@ -123,8 +123,9 @@ QuadKey bing_tile_to_QuadKey(const UTile &tile, std::uint8_t depth) {
   return QuadKey(Type::Bing, row, col, depth);
 }
 
-UTile QuadKey_to_bing_tile(const QuadKey &key) {
-  std::uint32_t max_index = QuadKey::max_rows(Type::Bing, key.get_depth()) - 1u;
+UTile QuadKey_to_bing_tile(const QuadKey& key) {
+  std::uint32_t max_index =
+      QuadKey::max_rows(Type::Bing, key.get_depth()) - 1u;
   std::uint32_t y = max_index - key.get_row();
   std::uint32_t x = key.get_col();
 
@@ -133,7 +134,7 @@ UTile QuadKey_to_bing_tile(const QuadKey &key) {
 }  // namespace detail
 
 void BingSystem::get_geo_coordinate_bounds2d(
-    GeoCoordinateBoundingBox2d &out_bounds, const QuadKey &self) const {
+    GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const {
   std::uint8_t depth = self.get_depth();
 
   UTile tm = detail::QuadKey_to_bing_tile(self);
@@ -150,7 +151,7 @@ void BingSystem::get_geo_coordinate_bounds2d(
       GeoCoordinate2d(br_coords.get_longitude(), tl_coords.get_latitude()));
 }
 
-std::string BingSystem::to_internal_string(const QuadKey &self) const {
+std::string BingSystem::to_internal_string(const QuadKey& self) const {
   std::string str;
   if (self.is_root_key()) {
     return str;
@@ -165,8 +166,10 @@ std::string BingSystem::to_internal_string(const QuadKey &self) const {
   do {
     QuadKey parent = tmp.get_parent();
     for (auto quadrant :
-         {QuadKey::quadrant::south_west, QuadKey::quadrant::south_east,
-          QuadKey::quadrant::north_west, QuadKey::quadrant::north_east}) {
+         {QuadKey::quadrant::south_west,
+          QuadKey::quadrant::south_east,
+          QuadKey::quadrant::north_west,
+          QuadKey::quadrant::north_east}) {
       if (parent.get_child(quadrant) == tmp) {
         str[index--] = table[static_cast<std::uint8_t>(quadrant)];
         break;
@@ -178,7 +181,7 @@ std::string BingSystem::to_internal_string(const QuadKey &self) const {
   return str;
 }
 
-QuadKey BingSystem::from_internal_string(const std::string &in_string) const {
+QuadKey BingSystem::from_internal_string(const std::string& in_string) const {
   std::uint8_t depth = static_cast<std::uint8_t>(in_string.length());
 
   if (depth > max_depth()) {
@@ -214,7 +217,7 @@ QuadKey BingSystem::from_internal_string(const std::string &in_string) const {
 }
 
 QuadKey BingSystem::get_key_from_longitude_latitude_at_depth(
-    const GeoCoordinate2d &coords, std::uint8_t depth) const {
+    const GeoCoordinate2d& coords, std::uint8_t depth) const {
   // Inclusion here consists of upper left
   // ul x------x------x
   //    |      |      |
@@ -230,13 +233,15 @@ QuadKey BingSystem::get_key_from_longitude_latitude_at_depth(
 }
 
 std::vector<QuadKey> BingSystem::get_keys_from_longitude_latitude_bounding_box(
-    const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth) const {
+    const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const {
   std::vector<QuadKey> out_keys;
 
-  GeoCoordinate2d top_left(bounds.lower_left().get_longitude(),
-                           bounds.upper_right().get_latitude());
-  GeoCoordinate2d bottom_right(bounds.upper_right().get_longitude(),
-                               bounds.lower_left().get_latitude());
+  GeoCoordinate2d top_left(
+      bounds.lower_left().get_longitude(),
+      bounds.upper_right().get_latitude());
+  GeoCoordinate2d bottom_right(
+      bounds.upper_right().get_longitude(),
+      bounds.lower_left().get_latitude());
 
   UPixel ul_pixel = detail::lat_long_to_pixel(top_left, depth);
   UTile ul_tile = detail::pixel_to_tile(ul_pixel);

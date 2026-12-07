@@ -9,7 +9,7 @@
 
 namespace quad_keys {
 class TestUlpQnrSystem : public ::testing::Test {
- protected:
+protected:
   virtual void SetUp() {}
   virtual void TearDown() {}
 };

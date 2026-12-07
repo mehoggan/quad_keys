@@ -7,7 +7,7 @@ static const std::uint32_t ulp_lon = 0xffffffff;
 static const std::uint32_t ulp_lat = 0x7fffffff;
 
 namespace detail {
-UTile lat_long_to_ulp(const GeoCoordinate2d &coords) {
+UTile lat_long_to_ulp(const GeoCoordinate2d& coords) {
   double longitude = coords.get_longitude().val();
   std::uint32_t x =
       (std::uint32_t)(((longitude + 180.0) / total_lon) * ulp_lon);
@@ -16,13 +16,13 @@ UTile lat_long_to_ulp(const GeoCoordinate2d &coords) {
   return UTile(x, y);
 }
 
-GeoCoordinate2d ulp_to_lat_long(const UTile &tile) {
+GeoCoordinate2d ulp_to_lat_long(const UTile& tile) {
   Longitude longit(((total_lon * tile.x) / (double)(ulp_lon)) - 180.0);
   Latitude latit(((total_lat * tile.y) / (double)(ulp_lat)) - 90.0);
   return GeoCoordinate2d(longit, latit);
 }
 
-UTile QuadKey_to_ulp(const QuadKey &self) {
+UTile QuadKey_to_ulp(const QuadKey& self) {
   std::uint32_t step_x = ulp_lon >> self.get_depth();
   std::uint32_t step_y = ulp_lat >> self.get_depth();
 
@@ -32,7 +32,7 @@ UTile QuadKey_to_ulp(const QuadKey &self) {
   return UTile(ulp_x, ulp_y);
 }
 
-QuadKey ulp_to_QuadKey(const UTile &tile, std::uint8_t depth) {
+QuadKey ulp_to_QuadKey(const UTile& tile, std::uint8_t depth) {
   std::uint32_t step_x = ulp_lon >> depth;
   std::uint32_t step_y = ulp_lat >> depth;
 
@@ -48,7 +48,7 @@ QuadKey ulp_to_QuadKey(const UTile &tile, std::uint8_t depth) {
 }  // namespace detail
 
 void LatLonSystem::get_geo_coordinate_bounds2d(
-    GeoCoordinateBoundingBox2d &out_bounds, const QuadKey &self) const {
+    GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const {
   std::uint8_t depth = self.get_depth();
   std::uint32_t step_x = ulp_lon >> depth;
   std::uint32_t step_y = ulp_lat >> depth;
@@ -61,7 +61,7 @@ void LatLonSystem::get_geo_coordinate_bounds2d(
   out_bounds = GeoCoordinateBoundingBox2d(ll, ur);
 }
 
-std::string LatLonSystem::to_internal_string(const QuadKey &self) const {
+std::string LatLonSystem::to_internal_string(const QuadKey& self) const {
   std::string str;
   if (self.is_root_key()) {
     return str;
@@ -76,8 +76,10 @@ std::string LatLonSystem::to_internal_string(const QuadKey &self) const {
   do {
     QuadKey parent = tmp.get_parent();
     for (auto quadrant :
-         {QuadKey::quadrant::south_west, QuadKey::quadrant::south_east,
-          QuadKey::quadrant::north_west, QuadKey::quadrant::north_east}) {
+         {QuadKey::quadrant::south_west,
+          QuadKey::quadrant::south_east,
+          QuadKey::quadrant::north_west,
+          QuadKey::quadrant::north_east}) {
       if (parent.get_child(quadrant) == tmp) {
         str[index--] = table[static_cast<std::uint8_t>(quadrant)];
         break;
@@ -89,7 +91,8 @@ std::string LatLonSystem::to_internal_string(const QuadKey &self) const {
   return str;
 }
 
-QuadKey LatLonSystem::from_internal_string(const std::string &in_string) const {
+QuadKey LatLonSystem::from_internal_string(
+    const std::string& in_string) const {
   std::uint8_t depth = static_cast<std::uint8_t>(in_string.length());
 
   if (depth > max_depth()) {
@@ -125,7 +128,7 @@ QuadKey LatLonSystem::from_internal_string(const std::string &in_string) const {
 }
 
 QuadKey LatLonSystem::get_key_from_longitude_latitude_at_depth(
-    const GeoCoordinate2d &coords, std::uint8_t depth) const {
+    const GeoCoordinate2d& coords, std::uint8_t depth) const {
   UTile ulp = detail::lat_long_to_ulp(coords);
   QuadKey ret = detail::ulp_to_QuadKey(ulp, depth);
   return ret;
@@ -133,7 +136,7 @@ QuadKey LatLonSystem::get_key_from_longitude_latitude_at_depth(
 
 std::vector<QuadKey>
 LatLonSystem::get_keys_from_longitude_latitude_bounding_box(
-    const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth) const {
+    const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const {
   std::vector<QuadKey> out_keys;
 
   UTile ulp_ll = detail::lat_long_to_ulp(bounds.lower_left());

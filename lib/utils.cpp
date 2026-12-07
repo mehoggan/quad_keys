@@ -3,20 +3,29 @@
 #include <math.h>
 
 namespace quad_keys {
-UInt32XYPair_t::UInt32XYPair_t() : x(0), y(0) {}
+UInt32XYPair_t::UInt32XYPair_t() :
+    x(0),
+    y(0) {}
 
-UInt32XYPair_t::UInt32XYPair_t(std::uint32_t xparam, std::uint32_t yparam)
-    : x(xparam), y(yparam) {}
+UInt32XYPair_t::UInt32XYPair_t(std::uint32_t xparam, std::uint32_t yparam) :
+    x(xparam),
+    y(yparam) {}
 
-Int32XYPair_t::Int32XYPair_t() : x(0), y(0) {}
+Int32XYPair_t::Int32XYPair_t() :
+    x(0),
+    y(0) {}
 
-Int32XYPair_t::Int32XYPair_t(std::int32_t xparam, std::int32_t yparam)
-    : x(xparam), y(yparam) {}
+Int32XYPair_t::Int32XYPair_t(std::int32_t xparam, std::int32_t yparam) :
+    x(xparam),
+    y(yparam) {}
 
-DoubleXYPair_t::DoubleXYPair_t() : x(0.0), y(0.0) {}
+DoubleXYPair_t::DoubleXYPair_t() :
+    x(0.0),
+    y(0.0) {}
 
-DoubleXYPair_t::DoubleXYPair_t(double xparam, double yparam)
-    : x(xparam), y(yparam) {}
+DoubleXYPair_t::DoubleXYPair_t(double xparam, double yparam) :
+    x(xparam),
+    y(yparam) {}
 
 namespace detail {
 const double earth_radius = 6378137.0;
@@ -25,22 +34,22 @@ const double mercator_min_latitude = -85.05112878;
 const double mercator_max_latitude = 85.05112878;
 const double pi = 4.0 * std::atan(1.0);
 
-void insert_vector_if_valid_and_unique(std::vector<QuadKey> &outkeys,
-                                       const QuadKey &key) {
+void insert_vector_if_valid_and_unique(
+    std::vector<QuadKey>& outkeys, const QuadKey& key) {
   if (std::find(outkeys.begin(), outkeys.end(), key) == outkeys.end() &&
       key.get_type() != Type::None) {
     outkeys.push_back(key);
   }
 }
 
-Latitude mercator_latitude_clamp(const Latitude &lat) {
+Latitude mercator_latitude_clamp(const Latitude& lat) {
   double latit = lat.val();
   latit = std::max(mercator_min_latitude, latit);
   latit = std::min(mercator_max_latitude, latit);
   return Latitude(latit);
 }
 
-double mercator_tangent_half_angle_formula(const Latitude &latitude) {
+double mercator_tangent_half_angle_formula(const Latitude& latitude) {
   double radians = degrees_to_radians(latitude.val());
   return std::log(std::tan((pi / 4.0) + (radians / 2.0)));
 }

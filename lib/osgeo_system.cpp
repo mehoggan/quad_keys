@@ -10,7 +10,7 @@ namespace quad_keys {
 namespace detail {
 // Converts WGS84 Datum to XY in Spherical Mercator. Note are length is
 // defined as S = (theta) * r. Where theta is exrpessed in radians.
-MetersXY lat_lon_to_meters(const GeoCoordinate2d &coords) {
+MetersXY lat_lon_to_meters(const GeoCoordinate2d& coords) {
   const double r = earth_radius;
 
   GeoCoordinate2d loc = coords;
@@ -20,7 +20,7 @@ MetersXY lat_lon_to_meters(const GeoCoordinate2d &coords) {
   return MetersXY(mx, my);
 }
 
-GeoCoordinate2d meters_to_lat_lon(const MetersXY &mxy) {
+GeoCoordinate2d meters_to_lat_lon(const MetersXY& mxy) {
   const double r = earth_radius;
 
   auto lon = radians_to_degrees(mxy.x / r);
@@ -28,7 +28,7 @@ GeoCoordinate2d meters_to_lat_lon(const MetersXY &mxy) {
   return GeoCoordinate2d(Longitude(lon), Latitude(lat));
 }
 
-FPixel meters_to_pixels(const MetersXY &mxy, std::uint8_t depth) {
+FPixel meters_to_pixels(const MetersXY& mxy, std::uint8_t depth) {
   // 2 * pi * r / pixels. Initial resoultion 256, but because we start
   // with 2^0 we only need to shift by an initial 7 not 8.
   double res = (pi * earth_radius) / to_double(1 << (7 + depth));
@@ -37,7 +37,7 @@ FPixel meters_to_pixels(const MetersXY &mxy, std::uint8_t depth) {
   return FPixel(px, py);
 }
 
-MetersXY pixels_to_meters(const FPixel &pixel, std::uint8_t depth) {
+MetersXY pixels_to_meters(const FPixel& pixel, std::uint8_t depth) {
   // 2 * pi * r / pixels. Initial resoultion 256, but because we start
   // with 2^0 we only need to shift by an initial 7 not 8.
   double res = (pi * earth_radius) / to_double(1 << (7 + depth));
@@ -47,7 +47,7 @@ MetersXY pixels_to_meters(const FPixel &pixel, std::uint8_t depth) {
   return MetersXY(mx, my);
 }
 
-Tile pixels_to_tile(const FPixel &pixel) {
+Tile pixels_to_tile(const FPixel& pixel) {
   std::int32_t tx = to_uint32(ceil(pixel.x / 256.0) - 1);
   std::int32_t ty = to_uint32(ceil(pixel.y / 256.0) - 1);
 
@@ -58,7 +58,7 @@ Tile pixels_to_tile(const FPixel &pixel) {
   return Tile(tx, ty);
 }
 
-MetersXY tile_to_meters(const Tile &tile, std::uint8_t depth) {
+MetersXY tile_to_meters(const Tile& tile, std::uint8_t depth) {
   FPixel pixel(tile.x * 256.0, tile.y * 256.0);
   MetersXY mxy = pixels_to_meters(pixel, depth);
   return mxy;
@@ -66,7 +66,7 @@ MetersXY tile_to_meters(const Tile &tile, std::uint8_t depth) {
 }  // namespace detail
 
 void OsGeoSystem::get_geo_coordinate_bounds2d(
-    GeoCoordinateBoundingBox2d &out_bounds, const QuadKey &self) const {
+    GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const {
   std::uint8_t depth = self.get_depth();
 
   Tile tilell(to_int32(self.get_col()), to_int32(self.get_row()));
@@ -80,7 +80,7 @@ void OsGeoSystem::get_geo_coordinate_bounds2d(
   out_bounds = GeoCoordinateBoundingBox2d(ll, ur);
 }
 
-std::string OsGeoSystem::to_internal_string(const QuadKey &self) const {
+std::string OsGeoSystem::to_internal_string(const QuadKey& self) const {
   std::uint8_t depth = self.get_depth();
   std::uint32_t row = self.get_row();
   std::uint32_t col = self.get_col();
@@ -91,32 +91,32 @@ std::string OsGeoSystem::to_internal_string(const QuadKey &self) const {
   return std::string(buf);
 }
 
-QuadKey OsGeoSystem::from_internal_string(const std::string &in_string) const {
+QuadKey OsGeoSystem::from_internal_string(const std::string& in_string) const {
   std::int32_t row = std::numeric_limits<std::int32_t>::min();
   std::int32_t col = std::numeric_limits<std::int32_t>::min();
   std::uint8_t depth = std::numeric_limits<std::uint8_t>::max();
-  char *dup = strdup(in_string.c_str());
-  char *token = strtok(dup, "/");
+  char* dup = strdup(in_string.c_str());
+  char* token = strtok(dup, "/");
   std::size_t token_count = 0;
   while (token) {
     // 2,147,483,647'\0'
     switch (token_count) {
       case 2: {
-        char *endptr;
+        char* endptr;
         row = std::strtol(token, &endptr, 0);
         if (*endptr != '\0') {
           return QuadKey();
         }
       } break;
       case 1: {
-        char *endptr;
+        char* endptr;
         col = std::strtol(token, &endptr, 0);
         if (*endptr != '\0') {
           return QuadKey();
         }
       } break;
       case 0: {
-        char *endptr;
+        char* endptr;
         depth = static_cast<std::uint8_t>(std::strtol(token, &endptr, 0));
         if (*endptr != '\0') {
           return QuadKey();
@@ -131,10 +131,10 @@ QuadKey OsGeoSystem::from_internal_string(const std::string &in_string) const {
   }
   free(dup);
 
-  std::int32_t max_rows =
-      to_int32(QuadKey::max_rows(Type::OsGeo, QuadKey::max_depth(Type::OsGeo)));
-  std::int32_t max_cols =
-      to_int32(QuadKey::max_cols(Type::OsGeo, QuadKey::max_depth(Type::OsGeo)));
+  std::int32_t max_rows = to_int32(
+      QuadKey::max_rows(Type::OsGeo, QuadKey::max_depth(Type::OsGeo)));
+  std::int32_t max_cols = to_int32(
+      QuadKey::max_cols(Type::OsGeo, QuadKey::max_depth(Type::OsGeo)));
 
   if (row >= max_rows || row < -1) {
     return QuadKey();
@@ -157,7 +157,7 @@ QuadKey OsGeoSystem::from_internal_string(const std::string &in_string) const {
 }
 
 QuadKey OsGeoSystem::get_key_from_longitude_latitude_at_depth(
-    const GeoCoordinate2d &coords, std::uint8_t depth) const {
+    const GeoCoordinate2d& coords, std::uint8_t depth) const {
   Type t = Type::OsGeo;
   MetersXY xy = detail::lat_lon_to_meters(coords);
   FPixel pxy = detail::meters_to_pixels(xy, depth);
@@ -169,8 +169,9 @@ QuadKey OsGeoSystem::get_key_from_longitude_latitude_at_depth(
   return QuadKey(Type::OsGeo, to_uint32(txy.y), to_uint32(txy.x), depth);
 }
 
-std::vector<QuadKey> OsGeoSystem::get_keys_from_longitude_latitude_bounding_box(
-    const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth) const {
+std::vector<QuadKey>
+OsGeoSystem::get_keys_from_longitude_latitude_bounding_box(
+    const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const {
   std::vector<QuadKey> quad_keys;
   MetersXY xyll = detail::lat_lon_to_meters(bounds.lower_left());
   FPixel pxyll = detail::meters_to_pixels(xyll, depth);

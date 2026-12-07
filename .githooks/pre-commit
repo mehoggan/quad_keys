@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Pre-commit: formats staged C++ with clang-format (using .clang-format) and
+# checks that every public header's include guard is the header's path below
+# include/, upper-cased, e.g. include/quad_keys/bing_system.h is guarded by
+# QUAD_KEYS_BING_SYSTEM_H.
+#
+# A staged file with no unstaged edits is rewritten in place and re-staged,
+# so the commit holds formatted code. A file with both staged and unstaged
+# edits (a partial `git add -p`) is never rewritten, since re-staging it
+# would sweep the unstaged hunks into the commit: it is checked instead and
+# fails with the command to run. A file in a vendored directory is skipped.
+#
+# Missing clang-format skips formatting with a warning rather than blocking
+# the commit. Bypass for a single commit: git commit --no-verify
+set -u
+
+cd "$(git rev-parse --show-toplevel)"
+root=$PWD
+failed=0
+
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR \
+  -- '*.cpp' '*.h' '*.hpp' '*.cc' | grep -v -E '^(third_party|vendor)/')
+[ "${#staged[@]}" -gt 0 ] || exit 0
+
+# --- formatting --------------------------------------------------------
+if command -v clang-format >/dev/null 2>&1; then
+  echo "pre-commit: formatting staged files (clang-format)..." >&2
+  unformatted=()
+  for file in "${staged[@]}"; do
+    if git diff --quiet -- "$file"; then
+      if clang-format --style=file -i "$file"; then
+        git add -- "$file"
+      else
+        unformatted+=("$file")
+      fi
+    elif ! git show ":$file" | clang-format --style=file \
+      --assume-filename="$root/$file" --dry-run --Werror >/dev/null 2>&1; then
+      unformatted+=("$file")
+    fi
+  done
+  if [ "${#unformatted[@]}" -gt 0 ]; then
+    echo "pre-commit: NOT FORMATTED (partly staged, so left alone):" >&2
+    printf '  %s\n' "${unformatted[@]}" >&2
+    echo "  clang-format -i ${unformatted[*]} && git add ${unformatted[*]}" >&2
+    failed=1
+  fi
+else
+  echo "pre-commit: clang-format not found, skipping formatting" >&2
+fi
+
+# --- include guards ----------------------------------------------------
+for file in "${staged[@]}"; do
+  case "$file" in include/*.h | include/*.hpp) ;; *) continue ;; esac
+  expected=$(printf '%s' "${file#include/}" | tr '[:lower:]' '[:upper:]' |
+    sed 's/[^A-Z0-9]/_/g')
+  actual=$(git show ":$file" | sed -n 's/^#ifndef \([A-Za-z0-9_]*\).*/\1/p' |
+    head -n 1)
+  if [ "$actual" != "$expected" ]; then
+    echo "pre-commit: $file: include guard is '${actual:-none}', expected" \
+      "'$expected'" >&2
+    failed=1
+  fi
+done
+
+if [ "$failed" -ne 0 ]; then
+  echo "pre-commit: fix the above, or bypass with 'git commit --no-verify'." >&2
+  exit 1
+fi
+exit 0
