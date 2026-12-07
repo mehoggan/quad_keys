@@ -1,0 +1,154 @@
+# Builds and tests the library on every pull request and push to main, then
+# builds the versioned .deb and .rpm packages and installs them to check they
+# work. Pushing a tag like v1.2.3 also publishes the packages as a GitHub
+# release (the tag must match the version in configure.ac).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake libtool autoconf-archive pkg-config g++ make \
+            libgtest-dev libgmock-dev
+
+      - name: Build the library
+        run: |
+          autoreconf -fi
+          ./configure
+          make -C lib -j"$(nproc)"
+
+      - name: Test
+        run: |
+          make -C test check -j"$(nproc)" || { cat test/test-suite.log; exit 1; }
+          # Without gtest, check would build nothing and still pass.
+          test -x test/gtest_libquad_keys
+          grep -q 'PASSED' test/gtest_libquad_keys.log
+
+  package-deb:
+    name: Package (deb)
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake libtool autoconf-archive pkg-config g++ make \
+            dpkg-dev curl ca-certificates
+          sudo packaging/install_nfpm.sh
+
+      - name: Build the packages
+        run: packaging/build_packages.sh deb packages
+
+      - name: Show what is inside
+        run: |
+          for package in packages/*.deb; do
+            dpkg-deb --info "$package"
+            dpkg-deb --contents "$package"
+          done
+
+      - name: Install them and build against them
+        run: packaging/smoke_test.sh deb packages
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: packages-deb
+          path: packages/*.deb
+
+  package-rpm:
+    name: Package (rpm, Rocky Linux 9)
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    container: rockylinux:9
+    steps:
+      - name: Install dependencies
+        run: |
+          dnf install -y epel-release
+          dnf install -y --enablerepo=crb \
+            autoconf automake libtool autoconf-archive pkgconf-pkg-config \
+            gcc-c++ make git curl rpm
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install nfpm
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/install_nfpm.sh
+
+      - name: Build the packages
+        run: packaging/build_packages.sh rpm packages
+
+      - name: Show what is inside
+        run: |
+          for package in packages/*.rpm; do
+            rpm -qpi "$package"
+            rpm -qpl "$package"
+          done
+
+      - name: Install them and build against them
+        run: packaging/smoke_test.sh rpm packages
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: packages-rpm
+          path: packages/*.rpm
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [package-deb, package-rpm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check the tag matches configure.ac
+        run: |
+          tag=${GITHUB_REF_NAME#v}
+          declared=$(sed -n 's/^AC_INIT(\[[^]]*\], *\[\([^]]*\)\].*/\1/p' configure.ac)
+          pad() { awk -F. '{printf "%d.%d.%d", $1, $2+0, $3+0}' <<<"$1"; }
+          if [ "$(pad "$tag")" != "$(pad "$declared")" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match AC_INIT version $declared in configure.ac"
+            exit 1
+          fi
+
+      - name: Download the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --dir packages
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" packages/*/* \
+            --title "$GITHUB_REF_NAME" --generate-notes
