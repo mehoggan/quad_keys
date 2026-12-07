@@ -18,22 +18,22 @@ namespace quad_keys {
 // http://wiki.osgeo.org/wiki/tile_map_service_specification
 // for more information.
 class OsGeoSystem : public System {
- private:
+private:
   friend class QuadKey;
 
- private:
+private:
   virtual void get_geo_coordinate_bounds2d(
-      GeoCoordinateBoundingBox2d &outbounds, const QuadKey &self) const;
+      GeoCoordinateBoundingBox2d& outbounds, const QuadKey& self) const;
 
-  virtual std::string to_internal_string(const QuadKey &self) const;
+  virtual std::string to_internal_string(const QuadKey& self) const;
 
-  virtual QuadKey from_internal_string(const std::string &in_string) const;
+  virtual QuadKey from_internal_string(const std::string& in_string) const;
 
   virtual QuadKey get_key_from_longitude_latitude_at_depth(
-      const GeoCoordinate2d &coords, std::uint8_t depth) const;
+      const GeoCoordinate2d& coords, std::uint8_t depth) const;
 
   virtual std::vector<QuadKey> get_keys_from_longitude_latitude_bounding_box(
-      const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth) const;
+      const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const;
 
   virtual std::uint8_t max_depth() const;
 

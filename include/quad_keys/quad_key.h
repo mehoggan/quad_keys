@@ -22,14 +22,14 @@ namespace quad_keys {
 class System;
 
 class QuadKey {
- private:
+private:
   Type m_type;
   std::uint32_t m_row;
   std::uint32_t m_col;
   std::uint8_t m_depth;
-  System *m_impl;
+  System* m_impl;
 
- public:
+public:
   enum class quadrant {
     south_west = 0,
     south_east = 1,
@@ -43,9 +43,9 @@ class QuadKey {
 
   QuadKey(Type t, std::uint32_t row, std::uint32_t col, std::uint8_t depth);
 
-  QuadKey(const QuadKey &other);
+  QuadKey(const QuadKey& other);
 
-  QuadKey &operator=(const QuadKey &other);
+  QuadKey& operator=(const QuadKey& other);
 
   // Function that can be implemented in row column space
   Type get_type() const { return m_type; }
@@ -63,7 +63,7 @@ class QuadKey {
 
   QuadKey get_parent() const;
 
-  bool is_my_ancestor(const QuadKey &quad_key) const;
+  bool is_my_ancestor(const QuadKey& quad_key) const;
 
   QuadKey get_ancestor(std::uint8_t depth_delta) const;
 
@@ -79,19 +79,19 @@ class QuadKey {
 
   // Functions that are unique to a given System's implementation.
   void get_geo_coordinate_bounds2d(
-      GeoCoordinateBoundingBox2d &out_bounds) const;
+      GeoCoordinateBoundingBox2d& out_bounds) const;
 
   std::string to_internal_string() const;
 
   // Static functions that cannot be implemented in row column space at
   // all
-  static QuadKey from_internal_string(Type t, const std::string &in_string);
+  static QuadKey from_internal_string(Type t, const std::string& in_string);
 
   static QuadKey get_key_from_longitude_latitude_at_depth(
-      Type t, const GeoCoordinate2d &coords, std::uint8_t depth);
+      Type t, const GeoCoordinate2d& coords, std::uint8_t depth);
 
   static std::vector<QuadKey> get_keys_from_longitude_latitude_bounding_box(
-      Type t, const GeoCoordinateBoundingBox2d &bounds, std::uint8_t depth);
+      Type t, const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth);
 
   static std::uint8_t max_depth(Type t);
 
@@ -101,20 +101,20 @@ class QuadKey {
 
   static std::uint64_t max_tiles(Type t, std::uint8_t depth);
 
-  bool operator<(const QuadKey &rhs) const {
+  bool operator<(const QuadKey& rhs) const {
     return m_row < rhs.m_row || (!(m_row < rhs.m_row) && m_col < rhs.m_col) ||
-           ((!(m_row < rhs.m_row) && !(m_col < rhs.m_col)) &&
-            m_depth < rhs.m_depth);
+        ((!(m_row < rhs.m_row) && !(m_col < rhs.m_col)) &&
+         m_depth < rhs.m_depth);
   }
 
-  bool operator==(const QuadKey &rhs) const {
+  bool operator==(const QuadKey& rhs) const {
     return m_row == rhs.m_row && m_col == rhs.m_col && m_type == rhs.m_type &&
-           m_depth == rhs.m_depth;
+        m_depth == rhs.m_depth;
   }
 
-  bool operator!=(const QuadKey &rhs) const { return !((*this) == rhs); }
+  bool operator!=(const QuadKey& rhs) const { return !((*this) == rhs); }
 
-  friend std::ostream &operator<<(std::ostream &out, const QuadKey &obj) {
+  friend std::ostream& operator<<(std::ostream& out, const QuadKey& obj) {
     return out << obj.type_as_string() << ", " << obj.get_row() << ", "
                << obj.get_col() << ", "
                << static_cast<std::uint32_t>(obj.get_depth());

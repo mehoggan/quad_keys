@@ -7,7 +7,7 @@
 
 namespace quad_keys {
 class TestBingSystem : public ::testing::Test {
- protected:
+protected:
   virtual void SetUp() {}
   virtual void TearDown() {}
 };
@@ -115,31 +115,41 @@ TEST(BINGSYSTEM, get_ancestor) {
 TEST(BINGSYSTEM, get_child) {
   EXPECT_EQ(QuadKey(), QuadKey().get_child(QuadKey::quadrant::north_west));
   uint8_t max_depth_bing = QuadKey::max_depth(Type::Bing);
-  EXPECT_EQ(QuadKey(), QuadKey(Type::Bing, 0, 0, max_depth_bing)
-                           .get_child(QuadKey::quadrant::north_east));
+  EXPECT_EQ(
+      QuadKey(),
+      QuadKey(Type::Bing, 0, 0, max_depth_bing)
+          .get_child(QuadKey::quadrant::north_east));
 
   {
     QuadKey key(Type::Bing, 0, 0, 3);
-    EXPECT_EQ(QuadKey(Type::Bing, 1, 0, 4),
-              key.get_child(QuadKey::quadrant::north_west));
-    EXPECT_EQ(QuadKey(Type::Bing, 1, 1, 4),
-              key.get_child(QuadKey::quadrant::north_east));
-    EXPECT_EQ(QuadKey(Type::Bing, 0, 1, 4),
-              key.get_child(QuadKey::quadrant::south_east));
-    EXPECT_EQ(QuadKey(Type::Bing, 0, 0, 4),
-              key.get_child(QuadKey::quadrant::south_west));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 1, 0, 4),
+        key.get_child(QuadKey::quadrant::north_west));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 1, 1, 4),
+        key.get_child(QuadKey::quadrant::north_east));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 0, 1, 4),
+        key.get_child(QuadKey::quadrant::south_east));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 0, 0, 4),
+        key.get_child(QuadKey::quadrant::south_west));
   }
 
   {
     QuadKey key(Type::Bing, 2, 3, 3);
-    EXPECT_EQ(QuadKey(Type::Bing, 5, 6, 4),
-              key.get_child(QuadKey::quadrant::north_west));
-    EXPECT_EQ(QuadKey(Type::Bing, 5, 7, 4),
-              key.get_child(QuadKey::quadrant::north_east));
-    EXPECT_EQ(QuadKey(Type::Bing, 4, 7, 4),
-              key.get_child(QuadKey::quadrant::south_east));
-    EXPECT_EQ(QuadKey(Type::Bing, 4, 6, 4),
-              key.get_child(QuadKey::quadrant::south_west));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 5, 6, 4),
+        key.get_child(QuadKey::quadrant::north_west));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 5, 7, 4),
+        key.get_child(QuadKey::quadrant::north_east));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 4, 7, 4),
+        key.get_child(QuadKey::quadrant::south_east));
+    EXPECT_EQ(
+        QuadKey(Type::Bing, 4, 6, 4),
+        key.get_child(QuadKey::quadrant::south_west));
   }
 }
 
@@ -153,63 +163,79 @@ TEST(BINGSYSTEM, get_children) {
 
   test_keys = QuadKey(Type::Bing, 0, 0, 1).get_children();
   EXPECT_EQ(4u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
 
   test_keys = QuadKey(Type::Bing, 0, 1, 1).get_children();
   EXPECT_EQ(4u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
 
   test_keys = QuadKey(Type::Bing, 1, 0, 1).get_children();
   EXPECT_EQ(4u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 1, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 1, 2)),
+      test_keys.end());
 
   test_keys = QuadKey(Type::Bing, 1, 1, 1).get_children();
   EXPECT_EQ(4u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 3, 2)),
+      test_keys.end());
 
   test_keys.clear();
 }
@@ -236,264 +262,348 @@ TEST(BINGSYSTEM, get_descendants) {
 
     test_keys = key.get_descendants(1);
     EXPECT_EQ(4u, test_keys.size());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 0, 1)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 1, 1)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 0, 1)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 1, 1)),
-              test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 1)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 1)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 1)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 1)),
+        test_keys.end());
 
     test_keys = key.get_descendants(2);
     EXPECT_EQ(16u, test_keys.size());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 0, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 1, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 2, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 3, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 0, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 1, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 2, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 3, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 0, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 1, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 2, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 3, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 0, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 1, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 2, 2)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 3, 2)),
-              test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 1, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 2, 2)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 3, 2)),
+        test_keys.end());
 
     test_keys = key.get_descendants(3);
     EXPECT_EQ(64u, test_keys.size());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 0, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 1, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 2, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 3, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 4, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 5, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 6, 7, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 0, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 1, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 2, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 3, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 4, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 5, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 6, 3)),
-              test_keys.end());
-    EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                        QuadKey(Type::Bing, 7, 7, 3)),
-              test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 6, 7, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 0, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 1, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 2, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 3, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 4, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 5, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 6, 3)),
+        test_keys.end());
+    EXPECT_NE(
+        std::find(
+            test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 7, 7, 3)),
+        test_keys.end());
   }
 }
 
@@ -508,15 +618,18 @@ TEST(BINGSYSTEM, get_siblings) {
 
   test_keys = QuadKey(Type::Bing, 0, 0, 1).get_siblings();
   EXPECT_EQ(3u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 1)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 1)),
+      test_keys.end());
 }
 
 TEST(BINGSYSTEM, get_neighbors) {
@@ -532,255 +645,323 @@ TEST(BINGSYSTEM, get_neighbors) {
 
   test_keys = QuadKey(Type::Bing, 0, 0, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 0, 1, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 0, 2, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 0, 3, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 1, 0, 2).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 1, 1, 2).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 1, 2, 2).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 3, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 1, 3, 2).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 1, 0, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 1, 0, 2)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 4, 7, 3).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 0, 3)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 3)),
+      test_keys.end());
 
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 4, 0, 3).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 7, 3)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 7, 3)),
+      test_keys.end());
 
   test_keys.clear();
 }
@@ -911,12 +1092,15 @@ TEST(BINGSYSTEM, get_get_coordinate_bounds2d) {
     key.get_geo_coordinate_bounds2d(bbox);
     EXPECT_FLOAT_EQ(
         -180.0f, static_cast<float>(bbox.lower_left().get_longitude().val()));
-    EXPECT_FLOAT_EQ(-84.928322f,
-                    static_cast<float>(bbox.lower_left().get_latitude().val()));
-    EXPECT_FLOAT_EQ(178.593750f, static_cast<float>(
-                                     bbox.upper_right().get_longitude().val()));
-    EXPECT_FLOAT_EQ(85.051132f, static_cast<float>(
-                                    bbox.upper_right().get_latitude().val()));
+    EXPECT_FLOAT_EQ(
+        -84.928322f,
+        static_cast<float>(bbox.lower_left().get_latitude().val()));
+    EXPECT_FLOAT_EQ(
+        178.593750f,
+        static_cast<float>(bbox.upper_right().get_longitude().val()));
+    EXPECT_FLOAT_EQ(
+        85.051132f,
+        static_cast<float>(bbox.upper_right().get_latitude().val()));
   }
 }
 
@@ -959,16 +1143,24 @@ TEST(BINGSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
 
   {                                                           // Depth 1
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q0 ul
-        Type::Bing, GeoCoordinate2d(left, top), 1u);
+        Type::Bing,
+        GeoCoordinate2d(left, top),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q0 ll
-        Type::Bing, GeoCoordinate2d(left, midTop), 1u);
+        Type::Bing,
+        GeoCoordinate2d(left, midTop),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q0 lr
-        Type::Bing, GeoCoordinate2d(midLeft, midTop), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midLeft, midTop),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q0 ur
-        Type::Bing, GeoCoordinate2d(midLeft, top), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midLeft, top),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 0, 1), key);
     key.get_geo_coordinate_bounds2d(bbox);
     diff = std::fabs(bbox.lower_left().get_longitude() - left);
@@ -981,16 +1173,24 @@ TEST(BINGSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
     EXPECT_GT(2.0, diff);
 
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q1 ul
-        Type::Bing, GeoCoordinate2d(midRight, top), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midRight, top),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q1 ll
-        Type::Bing, GeoCoordinate2d(midRight, midTop), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midRight, midTop),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q1 lr
-        Type::Bing, GeoCoordinate2d(right, midTop), 1u);
+        Type::Bing,
+        GeoCoordinate2d(right, midTop),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q1 ur
-        Type::Bing, GeoCoordinate2d(right, top), 1u);
+        Type::Bing,
+        GeoCoordinate2d(right, top),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 1, 1, 1), key);
     key.get_geo_coordinate_bounds2d(bbox);
     diff = std::fabs(bbox.lower_left().get_longitude() - midRight);
@@ -1003,16 +1203,24 @@ TEST(BINGSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
     EXPECT_GT(2.0, diff);
 
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q2 ul
-        Type::Bing, GeoCoordinate2d(left, midBottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(left, midBottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q2 ll
-        Type::Bing, GeoCoordinate2d(left, bottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(left, bottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q2 lr
-        Type::Bing, GeoCoordinate2d(midLeft, bottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midLeft, bottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 0, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q2 ur
-        Type::Bing, GeoCoordinate2d(midLeft, midBottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midLeft, midBottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 0, 1), key);
     key.get_geo_coordinate_bounds2d(bbox);
     diff = std::fabs(bbox.lower_left().get_longitude() - left);
@@ -1025,16 +1233,24 @@ TEST(BINGSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
     EXPECT_GT(2.0, diff);
 
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q3 ul
-        Type::Bing, GeoCoordinate2d(midRight, midBottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midRight, midBottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q3 ll
-        Type::Bing, GeoCoordinate2d(midRight, bottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(midRight, bottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q3 lr
-        Type::Bing, GeoCoordinate2d(right, bottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(right, bottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 1, 1), key);
     key = QuadKey::get_key_from_longitude_latitude_at_depth(  // Q3 ur
-        Type::Bing, GeoCoordinate2d(right, midBottom), 1u);
+        Type::Bing,
+        GeoCoordinate2d(right, midBottom),
+        1u);
     EXPECT_EQ(QuadKey(Type::Bing, 0, 1, 1), key);
     key.get_geo_coordinate_bounds2d(bbox);
     diff = std::fabs(bbox.lower_left().get_longitude() - midRight);
@@ -1058,8 +1274,10 @@ TEST(BINGSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
             GeoCoordinate2d(Longitude(+180.0), Latitude(-90.0))),
         0);
     EXPECT_EQ(1u, out_keys.size());
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 0, 0)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 0, 0)));
   }
 
   {
@@ -1071,14 +1289,22 @@ TEST(BINGSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
             GeoCoordinate2d(Longitude(+180.0), Latitude(-90.0))),
         1);
     EXPECT_EQ(4u, out_keys.size());
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 1, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 1, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 1, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 1, 1)));
   }
 
   {
@@ -1090,10 +1316,14 @@ TEST(BINGSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
             GeoCoordinate2d(Longitude(-0.36), Latitude(+90.0))),
         1);
     EXPECT_EQ(2u, out_keys.size());
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 0, 1)));
   }
 
   {
@@ -1105,10 +1335,14 @@ TEST(BINGSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
             GeoCoordinate2d(Longitude(+0.36), Latitude(+90.0))),
         1);
     EXPECT_EQ(2u, out_keys.size());
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 1, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 1, 1)));
   }
 
   {
@@ -1120,14 +1354,22 @@ TEST(BINGSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
             GeoCoordinate2d(Longitude(+0.36), Latitude(+90.0))),
         1);
     EXPECT_EQ(4u, out_keys.size());
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 0, 1, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 0, 1)));
-    EXPECT_NE(out_keys.end(), std::find(out_keys.begin(), out_keys.end(),
-                                        QuadKey(Type::Bing, 1, 1, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 0, 1, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 0, 1)));
+    EXPECT_NE(
+        out_keys.end(),
+        std::find(
+            out_keys.begin(), out_keys.end(), QuadKey(Type::Bing, 1, 1, 1)));
   }
 }
 

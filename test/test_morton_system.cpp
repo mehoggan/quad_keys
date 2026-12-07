@@ -9,7 +9,7 @@
 
 namespace quad_keys {
 class TestMortonSystem : public ::testing::Test {
- protected:
+protected:
   virtual void SetUp() {}
   virtual void TearDown() {}
 };
@@ -76,26 +76,32 @@ TEST(MORTONSYSTEM, get_siblings) {
   std::vector<QuadKey> test_keys;
   test_keys = QuadKey(Type::Morton, 0, 0, 1).get_siblings();
   EXPECT_EQ(3u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 0, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 1, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 1, 1)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 0, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 1, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 1, 1)),
+      test_keys.end());
   test_keys = QuadKey(Type::Morton, 1, 3, 1).get_siblings();
   EXPECT_EQ(3u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 2, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 2, 1)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 3, 1)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 2, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 2, 1)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 3, 1)),
+      test_keys.end());
 }
 
 TEST(MORTONSYSTEM, get_neighbors) {
@@ -107,210 +113,266 @@ TEST(MORTONSYSTEM, get_neighbors) {
 
   test_keys = QuadKey(Type::Morton, 0, 0, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 7, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 7, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 7, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 7, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 0, 1, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 2, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 2, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 0, 2, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 3, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 0, 3, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 4, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 4, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 4, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 4, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 0, 0, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 1, 7, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 0, 7, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 1, 7, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 7, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 3, 1, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 0, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 2, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 0, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 2, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 3, 2, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 1, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 3, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 1, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 3, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 3, 3, 2).get_neighbors();
   EXPECT_EQ(5u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 2, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 3, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 2, 4, 2)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Morton, 3, 4, 2)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 2, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 3, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 2, 4, 2)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 3, 4, 2)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 4, 7, 3).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 6, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 0, 3)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 6, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 3)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Bing, 4, 0, 3).get_neighbors();
   EXPECT_EQ(8u, test_keys.size());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 1, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 0, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 5, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 4, 7, 3)),
-            test_keys.end());
-  EXPECT_NE(std::find(test_keys.begin(), test_keys.end(),
-                      QuadKey(Type::Bing, 3, 7, 3)),
-            test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 1, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 0, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 5, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 4, 7, 3)),
+      test_keys.end());
+  EXPECT_NE(
+      std::find(
+          test_keys.begin(), test_keys.end(), QuadKey(Type::Bing, 3, 7, 3)),
+      test_keys.end());
   test_keys.clear();
 
   test_keys = QuadKey(Type::Morton, 0, 0, 0).get_neighbors();
@@ -778,157 +840,189 @@ TEST(MORTONSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
     EXPECT_EQ("131073", morton_key.to_internal_string());
   }
   depth = 2;
-  for (const auto &pair :
-       {std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(-135.1), Latitude(-45.1))),
-                       "262168"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-135.0), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(-90.1), Latitude(-45.1))),
-                       "262169"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-90.0), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(-45.1), Latitude(-45.1))),
-                       "262172"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-45.0), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(-0.1), Latitude(-45.1))),
-                       "262173"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+0.0), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(+45.0), Latitude(-45.1))),
-                       "262152"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+45.1), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(+90.0), Latitude(-45.1))),
-                       "262153"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+90.1), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(+135.0), Latitude(-45.1))),
-                       "262156"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+135.1), Latitude(-90.0)),
-                           GeoCoordinate2d(Longitude(+180.0), Latitude(-45.1))),
-                       "262157"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-180.0), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(-135.1), Latitude(-0.1))),
-                       "262170"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-135.0), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(-90.1), Latitude(-0.1))),
-                       "262171"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(-45.1), Latitude(-0.1))),
-                       "262174"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-45.0), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(-0.1), Latitude(-0.1))),
-                       "262175"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+0.0), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(+45.0), Latitude(-0.1))),
-                       "262154"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+45.1), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(+90.0), Latitude(-0.1))),
-                       "262155"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+90.1), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(+135.0), Latitude(-0.1))),
-                       "262158"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+135.1), Latitude(-45.0)),
-                           GeoCoordinate2d(Longitude(+180.0), Latitude(-0.1))),
-                       "262159"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-180.0), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(-135.1), Latitude(+45.0))),
-                       "262160"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-135.0), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(-90.1), Latitude(+45.0))),
-                       "262161"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-90.0), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(-45.1), Latitude(+45.0))),
-                       "262164"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-45.0), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(-0.1), Latitude(+45.0))),
-                       "262165"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+0.0), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(+45.0), Latitude(+45.0))),
-                       "262144"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+45.1), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(+90.0), Latitude(+45.0))),
-                       "262145"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+90.1), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(+135.0), Latitude(+45.0))),
-                       "262148"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+135.1), Latitude(+0.0)),
-                           GeoCoordinate2d(Longitude(+180.0), Latitude(+45.0))),
-                       "262149"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-180.0), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(-135.1), Latitude(+90.0))),
-                       "262162"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-135.0), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(-90.1), Latitude(+90.0))),
-                       "262163"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-90.0), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(-45.1), Latitude(+90.0))),
-                       "262166"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(-45.0), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(-0.1), Latitude(+90.0))),
-                       "262167"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+0.0), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(+45.0), Latitude(+90.0))),
-                       "262146"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+45.1), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(+90.0), Latitude(+90.0))),
-                       "262147"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+90.1), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(+135.0), Latitude(+90.0))),
-                       "262150"),
-        std::make_pair(GeoCoordinateBoundingBox2d(
-                           GeoCoordinate2d(Longitude(+135.1), Latitude(+45.1)),
-                           GeoCoordinate2d(Longitude(+180.0), Latitude(+90.0))),
-                       "262151")}) {
-    const auto &bbox = pair.first;
+  for (const auto& pair :
+       {std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(-135.1), Latitude(-45.1))),
+            "262168"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-135.0), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(-90.1), Latitude(-45.1))),
+            "262169"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-90.0), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(-45.1), Latitude(-45.1))),
+            "262172"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-45.0), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(-0.1), Latitude(-45.1))),
+            "262173"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+0.0), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(+45.0), Latitude(-45.1))),
+            "262152"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+45.1), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(+90.0), Latitude(-45.1))),
+            "262153"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+90.1), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(+135.0), Latitude(-45.1))),
+            "262156"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+135.1), Latitude(-90.0)),
+                GeoCoordinate2d(Longitude(+180.0), Latitude(-45.1))),
+            "262157"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-180.0), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(-135.1), Latitude(-0.1))),
+            "262170"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-135.0), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(-90.1), Latitude(-0.1))),
+            "262171"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(-45.1), Latitude(-0.1))),
+            "262174"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-45.0), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(-0.1), Latitude(-0.1))),
+            "262175"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+0.0), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(+45.0), Latitude(-0.1))),
+            "262154"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+45.1), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(+90.0), Latitude(-0.1))),
+            "262155"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+90.1), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(+135.0), Latitude(-0.1))),
+            "262158"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+135.1), Latitude(-45.0)),
+                GeoCoordinate2d(Longitude(+180.0), Latitude(-0.1))),
+            "262159"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-180.0), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(-135.1), Latitude(+45.0))),
+            "262160"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-135.0), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(-90.1), Latitude(+45.0))),
+            "262161"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-90.0), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(-45.1), Latitude(+45.0))),
+            "262164"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-45.0), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(-0.1), Latitude(+45.0))),
+            "262165"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+0.0), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(+45.0), Latitude(+45.0))),
+            "262144"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+45.1), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(+90.0), Latitude(+45.0))),
+            "262145"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+90.1), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(+135.0), Latitude(+45.0))),
+            "262148"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+135.1), Latitude(+0.0)),
+                GeoCoordinate2d(Longitude(+180.0), Latitude(+45.0))),
+            "262149"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-180.0), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(-135.1), Latitude(+90.0))),
+            "262162"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-135.0), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(-90.1), Latitude(+90.0))),
+            "262163"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-90.0), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(-45.1), Latitude(+90.0))),
+            "262166"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(-45.0), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(-0.1), Latitude(+90.0))),
+            "262167"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+0.0), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(+45.0), Latitude(+90.0))),
+            "262146"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+45.1), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(+90.0), Latitude(+90.0))),
+            "262147"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+90.1), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(+135.0), Latitude(+90.0))),
+            "262150"),
+        std::make_pair(
+            GeoCoordinateBoundingBox2d(
+                GeoCoordinate2d(Longitude(+135.1), Latitude(+45.1)),
+                GeoCoordinate2d(Longitude(+180.0), Latitude(+90.0))),
+            "262151")}) {
+    const auto& bbox = pair.first;
     GeoCoordinate2d ll(bbox.lower_left());
-    GeoCoordinate2d lr(bbox.upper_right().get_longitude(),
-                       bbox.lower_left().get_latitude());
+    GeoCoordinate2d lr(
+        bbox.upper_right().get_longitude(), bbox.lower_left().get_latitude());
     GeoCoordinate2d ur(bbox.upper_right());
-    GeoCoordinate2d ul(bbox.lower_left().get_longitude(),
-                       bbox.upper_right().get_latitude());
+    GeoCoordinate2d ul(
+        bbox.lower_left().get_longitude(), bbox.upper_right().get_latitude());
     QuadKey morton_key;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(Type::Morton,
-                                                                   ll, depth);
+    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+        Type::Morton, ll, depth);
     EXPECT_EQ(pair.second, morton_key.to_internal_string())
         << "ll: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(Type::Morton,
-                                                                   lr, depth);
+    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+        Type::Morton, lr, depth);
     EXPECT_EQ(pair.second, morton_key.to_internal_string())
         << "lr: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(Type::Morton,
-                                                                   ur, depth);
+    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+        Type::Morton, ur, depth);
     EXPECT_EQ(pair.second, morton_key.to_internal_string())
         << "ur: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(Type::Morton,
-                                                                   ul, depth);
+    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+        Type::Morton, ul, depth);
     EXPECT_EQ(pair.second, morton_key.to_internal_string())
         << "ul: " << pair.second << " " << pair.first;
     GeoCoordinateBoundingBox2d actual;
@@ -943,7 +1037,7 @@ TEST(MORTONSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
 }
 
 TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
-  for (const auto &data : {
+  for (const auto& data : {
            std::make_pair<GeoCoordinateBoundingBox2d, std::vector<QuadKey>>(
                GeoCoordinateBoundingBox2d(
                    GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
@@ -959,17 +1053,19 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
     expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
         Type::Morton, data.first, 0);
     EXPECT_EQ(data.second.size(), expected.size());
-    for (const QuadKey &quad_key : data.second) {
-      EXPECT_NE(std::find(data.second.begin(), data.second.end(), quad_key),
-                data.second.end());
+    for (const QuadKey& quad_key : data.second) {
+      EXPECT_NE(
+          std::find(data.second.begin(), data.second.end(), quad_key),
+          data.second.end());
     }
   }
-  for (const auto &data : {
+  for (const auto& data : {
            std::make_pair<GeoCoordinateBoundingBox2d, std::vector<QuadKey>>(
                GeoCoordinateBoundingBox2d(
                    GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
                    GeoCoordinate2d(Longitude(-0.1), Latitude(+90.0))),
-               {QuadKey(Type::Morton, 0, 0, 1), QuadKey(Type::Morton, 0, 1, 1),
+               {QuadKey(Type::Morton, 0, 0, 1),
+                QuadKey(Type::Morton, 0, 1, 1),
                 QuadKey(Type::Morton, 1, 0, 1),
                 QuadKey(Type::Morton, 1, 1, 1)}),
            std::make_pair<GeoCoordinateBoundingBox2d, std::vector<QuadKey>>(
@@ -1075,9 +1171,10 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
     expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
         Type::Morton, data.first, 1);
     EXPECT_EQ(data.second.size(), expected.size());
-    for (const QuadKey &quad_key : data.second) {
-      EXPECT_NE(std::find(data.second.begin(), data.second.end(), quad_key),
-                data.second.end())
+    for (const QuadKey& quad_key : data.second) {
+      EXPECT_NE(
+          std::find(data.second.begin(), data.second.end(), quad_key),
+          data.second.end())
           << quad_key;
     }
   }
@@ -1109,9 +1206,10 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
     expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
         Type::Morton, data.first, 2);
     EXPECT_EQ(data.second.size(), expected.size());
-    for (const QuadKey &quad_key : data.second) {
-      EXPECT_NE(std::find(data.second.begin(), data.second.end(), quad_key),
-                data.second.end())
+    for (const QuadKey& quad_key : data.second) {
+      EXPECT_NE(
+          std::find(data.second.begin(), data.second.end(), quad_key),
+          data.second.end())
           << quad_key;
     }
   }
@@ -1119,147 +1217,171 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
 
 TEST(MORTONSYSTEM, selected_cities) {
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(+2.29450000000000),
-                                           Latitude(+48.85822200000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(+2.29450000000000), Latitude(+48.85822200000000)));
     std::uint32_t tile =
         8428778 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(-74.04444400000000),
-                                           Latitude(+40.68916700000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(-74.04444400000000), Latitude(+40.68916700000000)));
     std::uint32_t tile =
         86924190 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(-43.15744400000000),
-                                           Latitude(-22.94865800000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(-43.15744400000000), Latitude(-22.94865800000000)));
     std::uint32_t tile =
         130726287 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(+151.21527800000000),
-                                           Latitude(-33.85611100000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(+151.21527800000000), Latitude(-33.85611100000000)));
     std::uint32_t tile =
         63372939 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(+0.00000000000000),
-                                           Latitude(+51.50300000000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(+0.00000000000000), Latitude(+51.50300000000000)));
     std::uint32_t tile =
         8521770 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(13, GeoCoordinate2d(Longitude(-78.45000000000000),
-                                           Latitude(+0.00000000000000)));
+    auto data = std::make_pair(
+        13,
+        GeoCoordinate2d(
+            Longitude(-78.45000000000000), Latitude(+0.00000000000000)));
     std::uint32_t tile =
         84148305 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(+2.29450000000000),
-                                           Latitude(+48.85822200000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(+2.29450000000000), Latitude(+48.85822200000000)));
     std::uint32_t tile =
         131699u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(-74.04444400000000),
-                                           Latitude(+40.68916700000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(-74.04444400000000), Latitude(+40.68916700000000)));
     std::uint32_t tile =
         1358190u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(-43.15744400000000),
-                                           Latitude(-22.94865800000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(-43.15744400000000), Latitude(-22.94865800000000)));
     std::uint32_t tile =
         2042598u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(+151.21527800000000),
-                                           Latitude(-33.85611100000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(+151.21527800000000), Latitude(-33.85611100000000)));
     std::uint32_t tile =
         990202u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(+0.00000000000000),
-                                           Latitude(+51.50300000000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(+0.00000000000000), Latitude(+51.50300000000000)));
     std::uint32_t tile =
         133152u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
   {
-    auto data =
-        std::make_pair(10, GeoCoordinate2d(Longitude(-78.45000000000000),
-                                           Latitude(+0.00000000000000)));
+    auto data = std::make_pair(
+        10,
+        GeoCoordinate2d(
+            Longitude(-78.45000000000000), Latitude(+0.00000000000000)));
     std::uint32_t tile =
         1314817u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    QuadKey morton_quad_key =
+        QuadKey::get_key_from_longitude_latitude_at_depth(
+            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
     EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
   }
 }

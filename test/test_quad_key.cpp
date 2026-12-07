@@ -7,7 +7,7 @@
 
 namespace quad_keys {
 class QuadKeyTest : public ::testing::Test {
- protected:
+protected:
   virtual void SetUp() {}
   virtual void TearDown() {}
 };
@@ -102,8 +102,13 @@ TEST(QUADKEY, is_root_key) {
 
 // Tests that outside of construction are agnostic of a system.
 TEST(QUADKEY, system_specific_ctor) {
-  auto types = {Type::Bing,   Type::LatLon, Type::UlpQnr,
-                Type::Morton, Type::None,   Type::OsGeo};
+  auto types = {
+      Type::Bing,
+      Type::LatLon,
+      Type::UlpQnr,
+      Type::Morton,
+      Type::None,
+      Type::OsGeo};
   for (auto type : types) {
     for (uint8_t depth = 0; depth < 10; ++depth) {
       uint32_t max_rows = QuadKey::max_rows(type, depth);
