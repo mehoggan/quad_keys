@@ -31,7 +31,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             autoconf automake libtool autoconf-archive pkg-config g++ make \
-            libgtest-dev libgmock-dev
+            libgtest-dev libgmock-dev \
+            clang-format
+
+      - name: Check formatting
+        run: |
+          git ls-files 'include/*' 'lib/*' 'test/*' 'bin/*' \
+            | grep -E '\.(h|hpp|cpp|cc)$' \
+            | xargs clang-format --style=file --dry-run --Werror
 
       - name: Build the library
         run: |
