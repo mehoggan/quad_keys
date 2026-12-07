@@ -92,7 +92,7 @@ jobs:
           dnf install -y epel-release
           dnf install -y --enablerepo=crb \
             autoconf automake libtool autoconf-archive pkgconf-pkg-config \
-            gcc-c++ make git curl rpm
+            gcc-c++ make git rpm
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0

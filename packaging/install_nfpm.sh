@@ -18,7 +18,7 @@ trap 'rm -rf "$tmp"' EXIT
 base="https://github.com/goreleaser/nfpm/releases/download/v${version}"
 file="nfpm_${version}_Linux_${arch}.tar.gz"
 curl -fsSL -o "$tmp/$file" "$base/$file"
-curl -fsSL -o "$tmp/checksums.txt" "$base/nfpm_${version}_checksums.txt"
+curl -fsSL -o "$tmp/checksums.txt" "$base/checksums.txt"
 (cd "$tmp" && grep " ${file}\$" checksums.txt | sha256sum -c -)
 tar -xzf "$tmp/$file" -C "$tmp" nfpm
 install -m 0755 "$tmp/nfpm" "$directory/nfpm"
