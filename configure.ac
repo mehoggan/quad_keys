@@ -37,6 +37,28 @@ case "${host_os}" in
 		AC_MSG_ERROR(["OS $host_os is not supported"])
 		;;
 esac
+# Google's S2 library, optional: only the reference test that checks the S2
+# cells against it uses it, and nothing in quad_keys links it.
+AC_ARG_WITH([s2],
+  [AS_HELP_STRING([--without-s2], [skip the optional S2 reference test])],
+  [], [with_s2=check])
+have_s2=no
+AS_IF([test "x$with_s2" != xno], [
+  AC_MSG_CHECKING([for Google's S2 library (reference test only)])
+  AC_LANG_PUSH([C++])
+  s2_saved_libs=$LIBS
+  LIBS="-ls2 $LIBS"
+  AC_LINK_IFELSE(
+    [AC_LANG_PROGRAM([[#include <s2/s2cell_id.h>]],
+      [[return S2CellId::FromFace(0).is_valid() ? 0 : 1;]])],
+    [have_s2=yes], [have_s2=no])
+  LIBS=$s2_saved_libs
+  AC_LANG_POP([C++])
+  AC_MSG_RESULT([$have_s2])
+  AS_IF([test "x$with_s2" = xyes && test "x$have_s2" = xno],
+    [AC_MSG_ERROR([--with-s2 was given but S2 was not found])])
+])
+AM_CONDITIONAL([HAVE_S2], [test "x$have_s2" = xyes])
 AM_CONDITIONAL([LINUX], [test "$build_linux" = "yes"])
 AM_CONDITIONAL([OSX], [test "$build_mac" = "yes"])
 LT_INIT()
