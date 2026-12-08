@@ -1,5 +1,21 @@
 # User Notes
 
+# S2 cells
+
+`quad_keys/S2Cell.h` is a cell of Google's S2 hierarchy: one of six cube
+faces, each divided into a quadtree, levels 0 to 30. A face is a
+row, column and level grid like a `QuadKey`, but a `QuadKey` has no face,
+so `S2Cell` is its own class. It is eight bytes, the S2 id (`get_id()`),
+and `get_token()` is S2's own token, so ids and tokens match what Google's
+S2 library writes. `to_quad_key(type)` and `from_quad_key(face, key)`
+convert a cell to and from the `QuadKey` on its face; only the grid carries
+over, and a type allows fewer levels than S2 (23 for Bing, 15 for Morton).
+
+The projection and the Hilbert curve are implemented here; quad_keys does
+not depend on Google's library. If `libs2-dev` is installed, `configure`
+finds it and the tests also compare every id, parent, child and center with
+it (`--without-s2` skips that).
+
 # Developer Notes
 
 ## Build Dependencies

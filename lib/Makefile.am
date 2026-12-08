@@ -16,6 +16,9 @@ libquad_keys_la_SOURCES = BingSystem.cpp \
 		OsgeoSystem.cpp \
 		QuadKey.cpp \
 		QuadKeyTypes.cpp \
+		S2Cell.cpp \
+		S2Hilbert.cpp \
+		S2Projection.cpp \
 		System.cpp \
 		UlpQnrSystem.cpp \
 		Utils.cpp
