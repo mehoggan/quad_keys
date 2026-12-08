@@ -16,10 +16,10 @@ public class QuadKeyTest {
   public void default_ctor_test() {
     QuadKey key = new QuadKey();
     assertNotNull(key);
-    assertEquals(0, key.get_row());
-    assertEquals(0, key.get_col());
-    assertEquals(0, key.get_depth());
-    assertEquals(Type.None, key.get_type());
+    assertEquals(0, key.getRow());
+    assertEquals(0, key.getCol());
+    assertEquals(0, key.getDepth());
+    assertEquals(Type.None, key.getType());
   }
 
   @Test
@@ -30,10 +30,10 @@ public class QuadKeyTest {
     for(Type type : types) {
       QuadKey key = new QuadKey(type);
       assertNotNull(key);
-      assertEquals(0, key.get_row());
-      assertEquals(0, key.get_col());
-      assertEquals(0, key.get_depth());
-      assertEquals(type, key.get_type());
+      assertEquals(0, key.getRow());
+      assertEquals(0, key.getCol());
+      assertEquals(0, key.getDepth());
+      assertEquals(type, key.getType());
     }
   }
 
@@ -44,16 +44,16 @@ public class QuadKeyTest {
     assertNotSame(key, key_copy);
     assertTrue(key.equalTo(key_copy));
     assertNotNull(key);
-    assertEquals(0, key_copy.get_row());
-    assertEquals(0, key_copy.get_col());
-    assertEquals(0, key_copy.get_depth());
-    assertEquals(Type.OsGeo, key_copy.get_type());
+    assertEquals(0, key_copy.getRow());
+    assertEquals(0, key_copy.getCol());
+    assertEquals(0, key_copy.getDepth());
+    assertEquals(Type.OsGeo, key_copy.getType());
   }
 
   @Test
   public void is_root_test() {
     QuadKey key = new QuadKey(Type.OsGeo);
-    assertTrue(key.is_root_key());
+    assertTrue(key.isRootKey());
   }
 
   @Test
@@ -63,8 +63,8 @@ public class QuadKeyTest {
 
     for (Type type : types) {
       for (short depth = 0; depth < 10; ++depth) {
-        long max_rows = QuadKey.max_rows(type, depth);
-        long max_cols = QuadKey.max_cols(type, depth);
+        long max_rows = QuadKey.maxRows(type, depth);
+        long max_cols = QuadKey.maxCols(type, depth);
 
         QuadKey invalid = new QuadKey(type, max_rows, max_cols, depth);
         assertTrue(invalid.equalTo(new QuadKey()));

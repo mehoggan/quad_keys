@@ -146,16 +146,16 @@ class GeoCoordinate2d(object):
     def __init__(self, *args):
         _quad_keys.GeoCoordinate2d_swiginit(self, _quad_keys.new_GeoCoordinate2d(*args))
 
-    def set_longitude(self, *args):
+    def setLongitude(self, *args):
         return _quad_keys.GeoCoordinate2d_set_longitude(self, *args)
 
-    def set_latitude(self, *args):
+    def setLatitude(self, *args):
         return _quad_keys.GeoCoordinate2d_set_latitude(self, *args)
 
-    def get_longitude(self):
+    def getLongitude(self):
         return _quad_keys.GeoCoordinate2d_get_longitude(self)
 
-    def get_latitude(self):
+    def getLatitude(self):
         return _quad_keys.GeoCoordinate2d_get_latitude(self)
 
     def near(self, *args):
@@ -180,25 +180,25 @@ class GeoCoordinateBoundingBox2d(object):
     def contains(self, coordinate):
         return _quad_keys.GeoCoordinateBoundingBox2d_contains(self, coordinate)
 
-    def grow_to_contain(self, coordinate):
+    def growToContain(self, coordinate):
         return _quad_keys.GeoCoordinateBoundingBox2d_grow_to_contain(self, coordinate)
 
-    def lower_left(self):
+    def lowerLeft(self):
         return _quad_keys.GeoCoordinateBoundingBox2d_lower_left(self)
 
-    def upper_right(self):
+    def upperRight(self):
         return _quad_keys.GeoCoordinateBoundingBox2d_upper_right(self)
 
-    def upper_left(self):
+    def upperLeft(self):
         return _quad_keys.GeoCoordinateBoundingBox2d_upper_left(self)
 
-    def lower_right(self):
+    def lowerRight(self):
         return _quad_keys.GeoCoordinateBoundingBox2d_lower_right(self)
 
     def __eq__(self, rhs):
         return _quad_keys.GeoCoordinateBoundingBox2d___eq__(self, rhs)
 
-    def is_valid(self):
+    def isValid(self):
         return _quad_keys.GeoCoordinateBoundingBox2d_is_valid(self)
     __swig_destroy__ = _quad_keys.delete_GeoCoordinateBoundingBox2d
 
@@ -211,8 +211,8 @@ Type__None = _quad_keys.Type__None
 Type_OsGeo = _quad_keys.Type_OsGeo
 Type_UlpQnr = _quad_keys.Type_UlpQnr
 
-def type_to_string(t):
-    return _quad_keys.type_to_string(t)
+def typeToString(t):
+    return _quad_keys.typeToString(t)
 class QuadKey(object):
     thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
     __repr__ = _swig_repr
@@ -224,80 +224,80 @@ class QuadKey(object):
     def __init__(self, *args):
         _quad_keys.QuadKey_swiginit(self, _quad_keys.new_QuadKey(*args))
 
-    def get_type(self):
+    def getType(self):
         return _quad_keys.QuadKey_get_type(self)
 
-    def type_as_string(self):
+    def typeAsString(self):
         return _quad_keys.QuadKey_type_as_string(self)
 
-    def get_row(self):
+    def getRow(self):
         return _quad_keys.QuadKey_get_row(self)
 
-    def get_col(self):
+    def getCol(self):
         return _quad_keys.QuadKey_get_col(self)
 
-    def get_depth(self):
+    def getDepth(self):
         return _quad_keys.QuadKey_get_depth(self)
 
-    def is_root_key(self):
+    def isRootKey(self):
         return _quad_keys.QuadKey_is_root_key(self)
 
-    def get_parent(self):
+    def getParent(self):
         return _quad_keys.QuadKey_get_parent(self)
 
-    def is_my_ancestor(self, quad_key):
+    def isMyAncestor(self, quad_key):
         return _quad_keys.QuadKey_is_my_ancestor(self, quad_key)
 
-    def get_ancestor(self, depth_delta):
+    def getAncestor(self, depth_delta):
         return _quad_keys.QuadKey_get_ancestor(self, depth_delta)
 
-    def get_child(self, quad_id):
+    def getChild(self, quad_id):
         return _quad_keys.QuadKey_get_child(self, quad_id)
 
-    def get_children(self):
+    def getChildren(self):
         return _quad_keys.QuadKey_get_children(self)
 
-    def get_descendants(self, depth_delta):
+    def getDescendants(self, depth_delta):
         return _quad_keys.QuadKey_get_descendants(self, depth_delta)
 
-    def get_siblings(self):
+    def getSiblings(self):
         return _quad_keys.QuadKey_get_siblings(self)
 
-    def get_neighbors(self):
+    def getNeighbors(self):
         return _quad_keys.QuadKey_get_neighbors(self)
 
-    def get_geo_coordinate_bounds2d(self, out_bounds):
+    def getGeoCoordinateBounds2d(self, out_bounds):
         return _quad_keys.QuadKey_get_geo_coordinate_bounds2d(self, out_bounds)
 
-    def to_internal_string(self):
+    def toInternalString(self):
         return _quad_keys.QuadKey_to_internal_string(self)
 
     @staticmethod
-    def from_internal_string(t, in_string):
+    def fromInternalString(t, in_string):
         return _quad_keys.QuadKey_from_internal_string(t, in_string)
 
     @staticmethod
-    def get_key_from_longitude_latitude_at_depth(t, coords, depth):
+    def getKeyFromLongitudeLatitudeAtDepth(t, coords, depth):
         return _quad_keys.QuadKey_get_key_from_longitude_latitude_at_depth(t, coords, depth)
 
     @staticmethod
-    def get_keys_from_longitude_latitude_bounding_box(t, bounds, depth):
+    def getKeysFromLongitudeLatitudeBoundingBox(t, bounds, depth):
         return _quad_keys.QuadKey_get_keys_from_longitude_latitude_bounding_box(t, bounds, depth)
 
     @staticmethod
-    def max_depth(t):
+    def maxDepth(t):
         return _quad_keys.QuadKey_max_depth(t)
 
     @staticmethod
-    def max_rows(t, depth):
+    def maxRows(t, depth):
         return _quad_keys.QuadKey_max_rows(t, depth)
 
     @staticmethod
-    def max_cols(t, depth):
+    def maxCols(t, depth):
         return _quad_keys.QuadKey_max_cols(t, depth)
 
     @staticmethod
-    def max_tiles(t, depth):
+    def maxTiles(t, depth):
         return _quad_keys.QuadKey_max_tiles(t, depth)
 
     def __lt__(self, rhs):

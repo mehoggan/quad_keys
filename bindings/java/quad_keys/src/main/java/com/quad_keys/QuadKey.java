@@ -68,95 +68,95 @@ public class QuadKey {
     return new QuadKey(quad_keys_javaJNI.QuadKey_assignQuadKey(swigCPtr, this, QuadKey.getCPtr(other), other), false);
   }
 
-  public Type get_type() {
+  public Type getType() {
     return Type.swigToEnum(quad_keys_javaJNI.QuadKey_get_type(swigCPtr, this));
   }
 
-  public String type_as_string() {
+  public String typeAsString() {
     return quad_keys_javaJNI.QuadKey_type_as_string(swigCPtr, this);
   }
 
-  public long get_row() {
+  public long getRow() {
     return quad_keys_javaJNI.QuadKey_get_row(swigCPtr, this);
   }
 
-  public long get_col() {
+  public long getCol() {
     return quad_keys_javaJNI.QuadKey_get_col(swigCPtr, this);
   }
 
-  public short get_depth() {
+  public short getDepth() {
     return quad_keys_javaJNI.QuadKey_get_depth(swigCPtr, this);
   }
 
-  public boolean is_root_key() {
+  public boolean isRootKey() {
     return quad_keys_javaJNI.QuadKey_is_root_key(swigCPtr, this);
   }
 
-  public QuadKey get_parent() {
+  public QuadKey getParent() {
     return new QuadKey(quad_keys_javaJNI.QuadKey_get_parent(swigCPtr, this), true);
   }
 
-  public boolean is_my_ancestor(QuadKey quad_key) {
+  public boolean isMyAncestor(QuadKey quad_key) {
     return quad_keys_javaJNI.QuadKey_is_my_ancestor(swigCPtr, this, QuadKey.getCPtr(quad_key), quad_key);
   }
 
-  public QuadKey get_ancestor(short depth_delta) {
+  public QuadKey getAncestor(short depth_delta) {
     return new QuadKey(quad_keys_javaJNI.QuadKey_get_ancestor(swigCPtr, this, depth_delta), true);
   }
 
-  public QuadKey get_child(QuadKey.quadrant quad_id) {
+  public QuadKey getChild(QuadKey.quadrant quad_id) {
     return new QuadKey(quad_keys_javaJNI.QuadKey_get_child(swigCPtr, this, quad_id.swigValue()), true);
   }
 
-  public QuadKeysVector get_children() {
+  public QuadKeysVector getChildren() {
     return new QuadKeysVector(quad_keys_javaJNI.QuadKey_get_children(swigCPtr, this), true);
   }
 
-  public QuadKeysVector get_descendants(short depth_delta) {
+  public QuadKeysVector getDescendants(short depth_delta) {
     return new QuadKeysVector(quad_keys_javaJNI.QuadKey_get_descendants(swigCPtr, this, depth_delta), true);
   }
 
-  public QuadKeysVector get_siblings() {
+  public QuadKeysVector getSiblings() {
     return new QuadKeysVector(quad_keys_javaJNI.QuadKey_get_siblings(swigCPtr, this), true);
   }
 
-  public QuadKeysVector get_neighbors() {
+  public QuadKeysVector getNeighbors() {
     return new QuadKeysVector(quad_keys_javaJNI.QuadKey_get_neighbors(swigCPtr, this), true);
   }
 
-  public void get_geo_coordinate_bounds2d(GeoCoordinateBoundingBox2d out_bounds) {
+  public void getGeoCoordinateBounds2d(GeoCoordinateBoundingBox2d out_bounds) {
     quad_keys_javaJNI.QuadKey_get_geo_coordinate_bounds2d(swigCPtr, this, GeoCoordinateBoundingBox2d.getCPtr(out_bounds), out_bounds);
   }
 
-  public String to_internal_string() {
+  public String toInternalString() {
     return quad_keys_javaJNI.QuadKey_to_internal_string(swigCPtr, this);
   }
 
-  public static QuadKey from_internal_string(Type t, String in_string) {
+  public static QuadKey fromInternalString(Type t, String in_string) {
     return new QuadKey(quad_keys_javaJNI.QuadKey_from_internal_string(t.swigValue(), in_string), true);
   }
 
-  public static QuadKey get_key_from_longitude_latitude_at_depth(Type t, GeoCoordinate2d coords, short depth) {
+  public static QuadKey getKeyFromLongitudeLatitudeAtDepth(Type t, GeoCoordinate2d coords, short depth) {
     return new QuadKey(quad_keys_javaJNI.QuadKey_get_key_from_longitude_latitude_at_depth(t.swigValue(), GeoCoordinate2d.getCPtr(coords), coords, depth), true);
   }
 
-  public static QuadKeysVector get_keys_from_longitude_latitude_bounding_box(Type t, GeoCoordinateBoundingBox2d bounds, short depth) {
+  public static QuadKeysVector getKeysFromLongitudeLatitudeBoundingBox(Type t, GeoCoordinateBoundingBox2d bounds, short depth) {
     return new QuadKeysVector(quad_keys_javaJNI.QuadKey_get_keys_from_longitude_latitude_bounding_box(t.swigValue(), GeoCoordinateBoundingBox2d.getCPtr(bounds), bounds, depth), true);
   }
 
-  public static short max_depth(Type t) {
+  public static short maxDepth(Type t) {
     return quad_keys_javaJNI.QuadKey_max_depth(t.swigValue());
   }
 
-  public static long max_rows(Type t, short depth) {
+  public static long maxRows(Type t, short depth) {
     return quad_keys_javaJNI.QuadKey_max_rows(t.swigValue(), depth);
   }
 
-  public static long max_cols(Type t, short depth) {
+  public static long maxCols(Type t, short depth) {
     return quad_keys_javaJNI.QuadKey_max_cols(t.swigValue(), depth);
   }
 
-  public static java.math.BigInteger max_tiles(Type t, short depth) {
+  public static java.math.BigInteger maxTiles(Type t, short depth) {
     return quad_keys_javaJNI.QuadKey_max_tiles(t.swigValue(), depth);
   }
 

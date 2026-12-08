@@ -21,14 +21,14 @@ struct FaceCoordinate {
 };
 
 /// Longitude and latitude in degrees to a face and its (s, t).
-FaceCoordinate face_coordinate_from_geo(const GeoCoordinate2d& coordinate);
+FaceCoordinate faceCoordinateFromGeo(const GeoCoordinate2d& coordinate);
 
-/// The inverse of face_coordinate_from_geo().
-GeoCoordinate2d geo_from_face_coordinate(const FaceCoordinate& coordinate);
+/// The inverse of faceCoordinateFromGeo().
+GeoCoordinate2d geoFromFaceCoordinate(const FaceCoordinate& coordinate);
 
 /// The column (or row) of the leaf-level grid, 2^30 across, that holds s
 /// (or t). Values outside [0, 1] are clamped to the edge.
-std::uint32_t leaf_index_from_st(double st);
+std::uint32_t leafIndexFromSt(double st);
 }  // namespace s2_projection
 }  // namespace quad_keys
 

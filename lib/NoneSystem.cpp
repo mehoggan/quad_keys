@@ -1,74 +1,73 @@
 #include "quad_keys/NoneSystem.h"
 
 namespace quad_keys {
-bool NoneSystem::is_valid(const QuadKey& /*key*/) const { return false; }
+bool NoneSystem::isValid(const QuadKey& /*key*/) const { return false; }
 
-bool NoneSystem::is_root_key(const QuadKey& /*self*/) const { return true; }
+bool NoneSystem::isRootKey(const QuadKey& /*self*/) const { return true; }
 
-QuadKey NoneSystem::get_parent(const QuadKey& /*self*/) const {
+QuadKey NoneSystem::getParent(const QuadKey& /*self*/) const {
   return QuadKey();
 }
 
-bool NoneSystem::is_my_ancestor(
+bool NoneSystem::isMyAncestor(
     const QuadKey& /*quadKey*/, const QuadKey& /*self*/) const {
   return false;
 }
 
-QuadKey NoneSystem::get_ancestor(
+QuadKey NoneSystem::getAncestor(
     std::uint8_t /*depthDelta*/, const QuadKey& /*self*/) const {
   return QuadKey();
 }
 
-QuadKey NoneSystem::get_child(
+QuadKey NoneSystem::getChild(
     QuadKey::quadrant /*quadrant*/, const QuadKey& /*self*/) const {
   return QuadKey();
 }
 
-std::vector<QuadKey> NoneSystem::get_children(const QuadKey& /*self*/) const {
+std::vector<QuadKey> NoneSystem::getChildren(const QuadKey& /*self*/) const {
   return std::vector<QuadKey>();
 }
 
-std::vector<QuadKey> NoneSystem::get_descendants(
+std::vector<QuadKey> NoneSystem::getDescendants(
     std::uint8_t /*depth_delta*/, const QuadKey& /*self*/) const {
   return std::vector<QuadKey>();
 }
 
-std::vector<QuadKey> NoneSystem::get_siblings(const QuadKey& /*self*/) const {
+std::vector<QuadKey> NoneSystem::getSiblings(const QuadKey& /*self*/) const {
   return std::vector<QuadKey>();
 }
 
-std::vector<QuadKey> NoneSystem::get_neighbors(const QuadKey& /*self*/) const {
+std::vector<QuadKey> NoneSystem::getNeighbors(const QuadKey& /*self*/) const {
   return std::vector<QuadKey>();
 }
 
-void NoneSystem::get_geo_coordinate_bounds2d(
+void NoneSystem::getGeoCoordinateBounds2d(
     GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& /*self*/) const {
   out_bounds = GeoCoordinateBoundingBox2d();
 }
 
-std::string NoneSystem::to_internal_string(const QuadKey& /*self*/) const {
+std::string NoneSystem::toInternalString(const QuadKey& /*self*/) const {
   return "";
 }
 
-QuadKey NoneSystem::from_internal_string(
-    const std::string& /*inString*/) const {
+QuadKey NoneSystem::fromInternalString(const std::string& /*inString*/) const {
   return QuadKey();
 }
 
-QuadKey NoneSystem::get_key_from_longitude_latitude_at_depth(
+QuadKey NoneSystem::getKeyFromLongitudeLatitudeAtDepth(
     const GeoCoordinate2d& /*coords*/, std::uint8_t /*depth*/) const {
   return QuadKey();
 }
 
-std::vector<QuadKey> NoneSystem::get_keys_from_longitude_latitude_bounding_box(
+std::vector<QuadKey> NoneSystem::getKeysFromLongitudeLatitudeBoundingBox(
     const GeoCoordinateBoundingBox2d& /*bounds*/,
     std::uint8_t /*depth*/) const {
   return std::vector<QuadKey>();
 }
 
-std::uint8_t NoneSystem::max_depth() const { return 0; }
+std::uint8_t NoneSystem::maxDepth() const { return 0; }
 
-std::uint32_t NoneSystem::max_rows(std::uint8_t /*depth*/) const { return 0; }
+std::uint32_t NoneSystem::maxRows(std::uint8_t /*depth*/) const { return 0; }
 
-std::uint32_t NoneSystem::max_cols(std::uint8_t /*depth*/) const { return 0; }
+std::uint32_t NoneSystem::maxCols(std::uint8_t /*depth*/) const { return 0; }
 }  // namespace quad_keys

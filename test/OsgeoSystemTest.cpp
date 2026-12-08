@@ -56,21 +56,21 @@ TEST(OSGEOSYSTEM, from_string_to_string) {
   // Same thing as OsGeo Except for it allows for negative 1 in both the
   // rows and the columns. depth/col/row.
   QuadKey qk(Type::OsGeo, 3, 3, 2);
-  std::string fmt = qk.to_internal_string();
+  std::string fmt = qk.toInternalString();
   EXPECT_EQ("2/3/3", fmt);
-  QuadKey qk_back = QuadKey::from_internal_string(Type::OsGeo, fmt);
+  QuadKey qk_back = QuadKey::fromInternalString(Type::OsGeo, fmt);
   EXPECT_EQ(qk, qk_back);
 
   fmt = "0/-1/-1";
-  qk_back = QuadKey::from_internal_string(Type::OsGeo, fmt);
+  qk_back = QuadKey::fromInternalString(Type::OsGeo, fmt);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk_back);
 
   fmt = "1/1/-1";
-  qk_back = QuadKey::from_internal_string(Type::OsGeo, fmt);
+  qk_back = QuadKey::fromInternalString(Type::OsGeo, fmt);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 1), qk_back);
 
   fmt = "1/-1/1";
-  qk_back = QuadKey::from_internal_string(Type::OsGeo, fmt);
+  qk_back = QuadKey::fromInternalString(Type::OsGeo, fmt);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 0, 1), qk_back);
 }
 
@@ -89,304 +89,304 @@ TEST(OSGEOSYSTEM, GetKeyFromlongitudelatitudeAtDepthToBounds) {
   //    X------X------X
   // Note that in this system bounds consist of all 4 sides, so two quads
   // will share the same boundary.
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(+85.05113877)),
       0);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(+85.05113877)),
       0);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(-85.05113877)),
       0);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
       0);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk);
-  qk.get_geo_coordinate_bounds2d(bbox);
-  EXPECT_TRUE(bbox.lower_left().near(
+  qk.getGeoCoordinateBounds2d(bbox);
+  EXPECT_TRUE(bbox.lowerLeft().near(
       GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)), 1e-4))
-      << "Actual = " << bbox.lower_left() << " for " << qk;
-  EXPECT_TRUE(bbox.upper_right().near(
+      << "Actual = " << bbox.lowerLeft() << " for " << qk;
+  EXPECT_TRUE(bbox.upperRight().near(
       GeoCoordinate2d(Longitude(+180.0), Latitude(+85.05113877)), 1e-4))
-      << "Actual = " << bbox.upper_right() << " for " << qk;
+      << "Actual = " << bbox.upperRight() << " for " << qk;
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(+0.00000000)), 0);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 0), qk);
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(+85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 0, 1), qk);
-  qk.get_geo_coordinate_bounds2d(bbox);
-  EXPECT_TRUE(bbox.lower_left().near(
+  qk.getGeoCoordinateBounds2d(bbox);
+  EXPECT_TRUE(bbox.lowerLeft().near(
       GeoCoordinate2d(Longitude(-180.0), Latitude(+0.00000000)), 1e-4))
-      << "Actual = " << bbox.lower_left() << " for " << qk;
-  EXPECT_TRUE(bbox.upper_right().near(
+      << "Actual = " << bbox.lowerLeft() << " for " << qk;
+  EXPECT_TRUE(bbox.upperRight().near(
       GeoCoordinate2d(Longitude(+0.0), Latitude(+85.05113877)), 1e-4))
-      << "Actual = " << bbox.upper_right() << " for " << qk;
+      << "Actual = " << bbox.upperRight() << " for " << qk;
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(+85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 1, 1), qk);
-  qk.get_geo_coordinate_bounds2d(bbox);
-  EXPECT_TRUE(bbox.lower_left().near(
+  qk.getGeoCoordinateBounds2d(bbox);
+  EXPECT_TRUE(bbox.lowerLeft().near(
       GeoCoordinate2d(Longitude(+0.0), Latitude(+0.00000000)), 1e-4))
-      << "Actual = " << bbox.lower_left() << " for " << qk;
-  EXPECT_TRUE(bbox.upper_right().near(
+      << "Actual = " << bbox.lowerLeft() << " for " << qk;
+  EXPECT_TRUE(bbox.upperRight().near(
       GeoCoordinate2d(Longitude(+180.0), Latitude(+85.05113877)), 1e-4))
-      << "Actual = " << bbox.upper_right() << " for " << qk;
+      << "Actual = " << bbox.upperRight() << " for " << qk;
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(-85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 1), qk);
-  qk.get_geo_coordinate_bounds2d(bbox);
-  EXPECT_TRUE(bbox.lower_left().near(
+  qk.getGeoCoordinateBounds2d(bbox);
+  EXPECT_TRUE(bbox.lowerLeft().near(
       GeoCoordinate2d(Longitude(+0.0), Latitude(-85.05113877)), 1e-4))
-      << "Actual = " << bbox.lower_left() << " for " << qk;
-  EXPECT_TRUE(bbox.upper_right().near(
+      << "Actual = " << bbox.lowerLeft() << " for " << qk;
+  EXPECT_TRUE(bbox.upperRight().near(
       GeoCoordinate2d(Longitude(+180.0), Latitude(+0.00000000)), 1e-4))
-      << "Actual = " << bbox.upper_right() << " for " << qk;
+      << "Actual = " << bbox.upperRight() << " for " << qk;
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 1), qk);
-  qk.get_geo_coordinate_bounds2d(bbox);
-  EXPECT_TRUE(bbox.lower_left().near(
+  qk.getGeoCoordinateBounds2d(bbox);
+  EXPECT_TRUE(bbox.lowerLeft().near(
       GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)), 1e-4))
-      << "Actual = " << bbox.lower_left() << " for " << qk;
-  EXPECT_TRUE(bbox.upper_right().near(
+      << "Actual = " << bbox.lowerLeft() << " for " << qk;
+  EXPECT_TRUE(bbox.upperRight().near(
       GeoCoordinate2d(Longitude(+0.0), Latitude(+0.00000000)), 1e-4))
-      << "Actual = " << bbox.upper_right() << " for " << qk;
+      << "Actual = " << bbox.upperRight() << " for " << qk;
 
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(+0.00000000)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 1), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.0), Latitude(+85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 0, 1), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(+0.00000000)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 1), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.0), Latitude(-85.05113877)),
       1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 1), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(+0.00000000)), 1);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 1), qk);
 
   // Note at depth 2 because of the Mercator projection the lines
   // of latitude are note perfect divisions by 2.
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-180.0), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-180.0), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-180.0), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-180.0), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-180.0), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-180.0), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-90.0), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-90.0), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-90.0), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-90.0), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-90.0), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-90.0), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-90.0), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 0, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-89.9), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-89.9), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-89.9), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-89.9), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-89.9), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(-89.9), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(-89.9), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.0), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.0), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.0), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 1, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.1), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.1), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.1), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.1), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.1), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+0.1), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+0.1), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+90.0), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.0), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.0), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.0), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.0), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.0), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+90.0), Latitude(+85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 2, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+90.1), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.1), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.1), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.1), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.1), Latitude(+66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+90.1), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(-85.05113877)),
       2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+180.0), Latitude(-66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 0, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+180.0), Latitude(-66.5132)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 1, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+180.0), Latitude(+0.1)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 2, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo, GeoCoordinate2d(Longitude(+180.0), Latitude(+66.5133)), 2);
   EXPECT_EQ(QuadKey(Type::OsGeo, 3, 3, 2), qk);
-  qk = QuadKey::get_key_from_longitude_latitude_at_depth(
+  qk = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       Type::OsGeo,
       GeoCoordinate2d(Longitude(+180.0), Latitude(+85.05113877)),
       2);
@@ -396,7 +396,7 @@ TEST(OSGEOSYSTEM, GetKeyFromlongitudelatitudeAtDepthToBounds) {
 TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
   std::vector<QuadKey> qks;
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(+0.0), Latitude(-0.10000000)),
@@ -407,7 +407,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 0, 0, 0)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
@@ -427,7 +427,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 1, 1, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
@@ -441,7 +441,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 0, 0, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(+0.1), Latitude(-85.05113877)),
@@ -455,7 +455,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 0, 1, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(-180.0), Latitude(-85.05113877)),
@@ -466,7 +466,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 0, 0, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(-180.0), Latitude(+0.10000000)),
@@ -477,7 +477,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 1, 0, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(+0.1), Latitude(-85.05113877)),
@@ -488,7 +488,7 @@ TEST(OSGEOSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
       std::find(qks.begin(), qks.end(), QuadKey(Type::OsGeo, 0, 1, 1)),
       qks.end());
 
-  qks = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  qks = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       Type::OsGeo,
       GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(+0.1), Latitude(+0.10000000)),

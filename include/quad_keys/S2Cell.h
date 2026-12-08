@@ -9,6 +9,7 @@
 #include "quad_keys/GeoCoordinate2d.h"
 #include "quad_keys/QuadKey.h"
 #include "quad_keys/QuadKeyTypes.h"
+#include "quad_keys/QuadTreeCell.h"
 
 namespace quad_keys {
 /// A cell of the S2 cell hierarchy: one of the six faces of a cube around
@@ -25,7 +26,7 @@ namespace quad_keys {
 /// as cheaply as an integer. A default-constructed cell, and anything built
 /// from out-of-range input, is not valid; every other function on it
 /// returns another invalid cell or a zero.
-class S2Cell {
+class S2Cell : public QuadTreeCell<S2Cell> {
 private:
   // The whole cell is its S2 id: the face, the level and the position along
   // the curve. Zero is no cell, and every other value held here is valid.
@@ -52,65 +53,77 @@ public:
       unsigned face, std::uint32_t row, std::uint32_t col, std::uint8_t level);
 
   /// The cell at the level that holds the coordinate.
-  static S2Cell from_geo_coordinate(
+  static S2Cell fromGeoCoordinate(
       const GeoCoordinate2d& coordinate, std::uint8_t level);
 
   /// The cell with the given S2 id, or an invalid cell.
-  static S2Cell from_id(std::uint64_t id);
+  static S2Cell fromId(std::uint64_t id);
 
   /// The cell with the given S2 token (the id in lower-case hexadecimal
   /// without trailing zeros), or an invalid cell.
-  static S2Cell from_token(const std::string& token);
+  static S2Cell fromToken(const std::string& token);
 
   /// The cell on the given face whose grid position is the key's. The
   /// key's depth is the level.
-  static S2Cell from_quad_key(unsigned face, const QuadKey& key);
+  static S2Cell fromQuadKey(unsigned face, const QuadKey& key);
 
-  bool is_valid() const { return m_id != 0; }
+  bool isValid() const { return m_id != 0; }
 
   /// The face, 0 to 5 (0 for an invalid cell). Read straight from the id.
-  unsigned get_face() const;
+  unsigned getFace() const;
 
   /// The level, 0 to 30 (0 for an invalid cell). Read straight from the id.
-  std::uint8_t get_level() const;
+  std::uint8_t getLevel() const;
+
+  /// The level again, under the name QuadKey and QuadTreeCell use.
+  std::uint8_t getDepth() const { return getLevel(); }
+
+  /// Whether the other cell is on the same face, so that one can contain
+  /// the other (what QuadTreeCell::contains() asks). Invalid cells are in
+  /// no tree.
+  bool isInSameTree(const S2Cell& other) const {
+    return isValid() && other.isValid() && getFace() == other.getFace();
+  }
 
   /// The row and column on the face. These walk the Hilbert curve down
   /// from the id, so they cost a step per level; keep the result if it is
   /// needed more than once.
-  std::uint32_t get_row() const;
-  std::uint32_t get_col() const;
+  std::uint32_t getRow() const;
+  std::uint32_t getCol() const;
 
   /// The S2 cell id, or 0 for an invalid cell.
-  std::uint64_t get_id() const { return m_id; }
+  std::uint64_t getId() const { return m_id; }
 
   /// The S2 token, or "X" for an invalid cell.
-  std::string get_token() const;
+  std::string getToken() const;
 
-  bool is_face() const { return is_valid() && get_level() == 0; }
+  bool isFace() const { return isValid() && getLevel() == 0; }
 
   /// The cell one level up, or an invalid cell for a face.
-  S2Cell get_parent() const;
+  S2Cell getParent() const;
 
   /// The ancestor at the given level, or an invalid cell if that is below
   /// this cell's own level.
-  S2Cell get_ancestor(std::uint8_t level) const;
+  S2Cell getAncestor(std::uint8_t level) const;
 
   /// The four cells one level down, in the order the curve visits them, or
   /// none for an invalid cell or one at level 30.
-  std::vector<S2Cell> get_children() const;
+  std::vector<S2Cell> getChildren() const;
 
-  /// Whether other is this cell or lies inside it.
+  /// Whether other is this cell or lies inside it. The same answer as
+  /// QuadTreeCell::contains(), but read off the two ids without walking the
+  /// curve to find rows and columns.
   bool contains(const S2Cell& other) const;
 
   /// The center of the cell.
-  GeoCoordinate2d get_center() const;
+  GeoCoordinate2d getCenter() const;
 
   /// The same grid position as a QuadKey of the given type. Only the grid
   /// is carried over, not the geometry: a QuadKey's bounds follow its own
   /// type's projection, not the cube's. A type allows fewer levels than S2
   /// (23 for Bing, 15 for Morton), so for a cell deeper than that the
   /// result is the default QuadKey, whose type is Type::None.
-  QuadKey to_quad_key(Type type) const;
+  QuadKey toQuadKey(Type type) const;
 
   bool operator==(const S2Cell& rhs) const { return m_id == rhs.m_id; }
 
@@ -120,9 +133,9 @@ public:
   bool operator<(const S2Cell& rhs) const { return m_id < rhs.m_id; }
 
   friend std::ostream& operator<<(std::ostream& out, const S2Cell& obj) {
-    return out << "face " << obj.get_face() << ", row " << obj.get_row()
-               << ", col " << obj.get_col() << ", level "
-               << static_cast<std::uint32_t>(obj.get_level());
+    return out << "face " << obj.getFace() << ", row " << obj.getRow()
+               << ", col " << obj.getCol() << ", level "
+               << static_cast<std::uint32_t>(obj.getLevel());
   }
 };
 }  // namespace quad_keys

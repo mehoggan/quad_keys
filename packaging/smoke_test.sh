@@ -21,12 +21,12 @@ cat >"$tmp/check.cpp" <<'CPP'
 // Central London at zoom 10 is column 511 of the slippy-map grid.
 int main() {
   const quad_keys::QuadKey key =
-      quad_keys::QuadKey::get_key_from_longitude_latitude_at_depth(
+      quad_keys::QuadKey::getKeyFromLongitudeLatitudeAtDepth(
           quad_keys::Type::Bing,
           quad_keys::GeoCoordinate2d(quad_keys::Longitude(-0.1278),
                                      quad_keys::Latitude(51.5074)),
           10);
-  return key.get_col() == 511 ? 0 : 1;
+  return key.getCol() == 511 ? 0 : 1;
 }
 CPP
 g++ -std=c++17 "$tmp/check.cpp" -o "$tmp/check" \

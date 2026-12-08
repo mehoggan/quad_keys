@@ -66,7 +66,7 @@ public class quad_keys_javaJNI {
   public final static native long GeoCoordinateBoundingBox2d_lower_right(long jarg1, GeoCoordinateBoundingBox2d jarg1_);
   public final static native boolean GeoCoordinateBoundingBox2d_is_valid(long jarg1, GeoCoordinateBoundingBox2d jarg1_);
   public final static native void delete_GeoCoordinateBoundingBox2d(long jarg1);
-  public final static native String type_to_string(int jarg1);
+  public final static native String typeToString(int jarg1);
   public final static native int QuadKey_quadrant_south_west_get();
   public final static native int QuadKey_quadrant_south_east_get();
   public final static native int QuadKey_quadrant_north_west_get();

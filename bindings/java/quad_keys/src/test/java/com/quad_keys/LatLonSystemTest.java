@@ -97,56 +97,56 @@ public class LatLonSystemTest {
 
     { // Depth 0
       key = new QuadKey(Type.LatLon, 0, 0, (short)0);
-      key.get_geo_coordinate_bounds2d(bbox);
+      key.getGeoCoordinateBounds2d(bbox);
       assertTrue(new GeoCoordinate2d(new Longitude(-180.0),
-        new Latitude(-90.0)).equalTo(bbox.lower_left()));
+        new Latitude(-90.0)).equalTo(bbox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(+180.0),
-        new Latitude(+90.0)).equalTo(bbox.upper_right()));
+        new Latitude(+90.0)).equalTo(bbox.upperRight()));
     }
 
     { // Depth 1
       key = new QuadKey(Type.LatLon, 0, 0, (short)1);
-      key.get_geo_coordinate_bounds2d(bbox);
-      assertTrue(bbox.lower_left().get_longitude().near(
+      key.getGeoCoordinateBounds2d(bbox);
+      assertTrue(bbox.lowerLeft().getLongitude().near(
         new Longitude(-180.0), 1e-6));
-      assertTrue(bbox.lower_left().get_latitude().near(
+      assertTrue(bbox.lowerLeft().getLatitude().near(
         new Latitude(-90.0), 1e-6));
-      assertTrue(bbox.upper_right().get_longitude().near(
+      assertTrue(bbox.upperRight().getLongitude().near(
         new Longitude(+0.0), 1e-6));
-      assertTrue(bbox.upper_right().get_latitude().near(
+      assertTrue(bbox.upperRight().getLatitude().near(
         new Latitude(+0.0), 1e-6));
 
       key = new QuadKey(Type.LatLon, 0, 1, (short)1);
-      key.get_geo_coordinate_bounds2d(bbox);
-      assertTrue(bbox.lower_left().get_longitude().near(
+      key.getGeoCoordinateBounds2d(bbox);
+      assertTrue(bbox.lowerLeft().getLongitude().near(
         new Longitude(+0.0), 1e-6));
-      assertTrue(bbox.lower_left().get_latitude().near(
+      assertTrue(bbox.lowerLeft().getLatitude().near(
         new Latitude(-90.0), 1e-6));
-      assertTrue(bbox.upper_right().get_longitude().near(
+      assertTrue(bbox.upperRight().getLongitude().near(
         new Longitude(+180.0), 1e-6));
-      assertTrue(bbox.upper_right().get_latitude().near(
+      assertTrue(bbox.upperRight().getLatitude().near(
         new Latitude(+0.0), 1e-6));
 
       key = new QuadKey(Type.LatLon, 1, 0, (short)1);
-      key.get_geo_coordinate_bounds2d(bbox);
-      assertTrue(bbox.lower_left().get_longitude().near(
+      key.getGeoCoordinateBounds2d(bbox);
+      assertTrue(bbox.lowerLeft().getLongitude().near(
         new Longitude(-180.0), 1e-6));
-      assertTrue(bbox.lower_left().get_latitude().near(
+      assertTrue(bbox.lowerLeft().getLatitude().near(
         new Latitude(+0.0), 1e-6));
-      assertTrue(bbox.upper_right().get_longitude().near(
+      assertTrue(bbox.upperRight().getLongitude().near(
         new Longitude(+0.0), 1e-6));
-      assertTrue(bbox.upper_right().get_latitude().near(
+      assertTrue(bbox.upperRight().getLatitude().near(
         new Latitude(+90.0), 1e-6));
 
       key = new QuadKey(Type.LatLon, 1, 1, (short)1);
-      key.get_geo_coordinate_bounds2d(bbox);
-      assertTrue(bbox.lower_left().get_longitude().near(
+      key.getGeoCoordinateBounds2d(bbox);
+      assertTrue(bbox.lowerLeft().getLongitude().near(
         new Longitude(+0.0), 1e-6));
-      assertTrue(bbox.lower_left().get_latitude().near(
+      assertTrue(bbox.lowerLeft().getLatitude().near(
         new Latitude(+0.0), 1e-6));
-      assertTrue(bbox.upper_right().get_longitude().near(
+      assertTrue(bbox.upperRight().getLongitude().near(
         new Longitude(+180.0), 1e-6));
-      assertTrue(bbox.upper_right().get_latitude().near(
+      assertTrue(bbox.upperRight().getLatitude().near(
         new Latitude(+90.0), 1e-6));
     }
   }
@@ -157,11 +157,11 @@ public class LatLonSystemTest {
     QuadKey key;
 
     { // Depth 0
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-180.0), new Latitude(-90)), (short)0);
       assertTrue(new QuadKey(Type.LatLon, 0, 0, (short)0).equalTo(key));
-      assertEquals("", key.to_internal_string());
+      assertEquals("", key.toInternalString());
     }
 
     // Inclusion here consists of lower left
@@ -173,89 +173,89 @@ public class LatLonSystemTest {
     //    |      |      |
     // ll X------X------X
     { // Depth 1
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-180.0), new Latitude(-90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 0, (short)1).equalTo(key));
-      assertEquals("2", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("2", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-0.1), new Latitude(-90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 0, (short)1).equalTo(key));
-      assertEquals("2", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("2", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-0.1), new Latitude(-0.1)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 0, (short)1).equalTo(key));
-      assertEquals("2", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("2", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-180.0), new Latitude(-0.1)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 0, (short)1).equalTo(key));
-      assertEquals("2", key.to_internal_string());
+      assertEquals("2", key.toInternalString());
 
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+0.0), new Latitude(-90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 1, (short)1).equalTo(key));
-      assertEquals("3", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("3", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+180.0), new Latitude(-90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 1, (short)1).equalTo(key));
-      assertEquals("3", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("3", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+180.0), new Latitude(-0.1)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 1, (short)1).equalTo(key));
-      assertEquals("3", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("3", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+0.0), new Latitude(-0.1)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 0, 1, (short)1).equalTo(key));
-      assertEquals("3", key.to_internal_string());
+      assertEquals("3", key.toInternalString());
 
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-180.0), new Latitude(+0.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 0, (short)1).equalTo(key));
-      assertEquals("0", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("0", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-0.1), new Latitude(+0.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 0, (short)1).equalTo(key));
-      assertEquals("0", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("0", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-180.0), new Latitude(+90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 0, (short)1).equalTo(key));
-      assertEquals("0", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("0", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(-0.1), new Latitude(+90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 0, (short)1).equalTo(key));
-      assertEquals("0", key.to_internal_string());
+      assertEquals("0", key.toInternalString());
 
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+0.0), new Latitude(+0.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 1, (short)1).equalTo(key));
-      assertEquals("1", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("1", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+180.0), new Latitude(+0.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 1, (short)1).equalTo(key));
-      assertEquals("1", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("1", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+0.0), new Latitude(+90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 1, (short)1).equalTo(key));
-      assertEquals("1", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("1", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(
           new Longitude(+180.0), new Latitude(+90.0)), (short)1);
       assertTrue(new QuadKey(Type.LatLon, 1, 1, (short)1).equalTo(key));
-      assertEquals("1", key.to_internal_string());
+      assertEquals("1", key.toInternalString());
     }
   }
 
@@ -263,7 +263,7 @@ public class LatLonSystemTest {
   public void get_keys_from_longitude_latitude_bounding_box_test() {
     {
       QuadKeysVector outKeys;
-      outKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      outKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.LatLon,
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(-180.0), new Latitude(+90.0)),
@@ -276,7 +276,7 @@ public class LatLonSystemTest {
 
     {
       QuadKeysVector outKeys;
-      outKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      outKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.LatLon,
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(-180.0), new Latitude(+90.0)),
@@ -295,7 +295,7 @@ public class LatLonSystemTest {
 
     {
       QuadKeysVector outKeys;
-      outKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      outKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.LatLon,
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-0.1)),
@@ -310,7 +310,7 @@ public class LatLonSystemTest {
 
     {
       QuadKeysVector outKeys;
-      outKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      outKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.LatLon,
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(+0.0), new Latitude(-0.1)),
@@ -325,7 +325,7 @@ public class LatLonSystemTest {
 
     {
       QuadKeysVector outKeys;
-      outKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      outKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.LatLon,
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(-0.1), new Latitude(-0.1)),
@@ -349,36 +349,36 @@ public class LatLonSystemTest {
     QuadKey key;
 
     {
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(-122.4183),
           new Latitude(37.7750)), (short)1);
-      assertEquals("0", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("0", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(-122.4183),
           new Latitude(37.7750)), (short)2);
-      assertEquals("02", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("02", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(-122.4183),
           new Latitude(37.7750)), (short)3);
-      assertEquals("021", key.to_internal_string());
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals("021", key.toInternalString());
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(-122.4183),
           new Latitude(37.7750)), (short)4);
-      assertEquals("0210", key.to_internal_string());
+      assertEquals("0210", key.toInternalString());
     }
 
     {
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(+134.9),
           new Latitude(-67.6)), (short)3);
       assertTrue(new QuadKey(Type.LatLon, 0, 6, (short)3).equalTo(key));
-      assertEquals("332", key.to_internal_string());
+      assertEquals("332", key.toInternalString());
 
-      key = QuadKey.get_key_from_longitude_latitude_at_depth(
+      key = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.LatLon, new GeoCoordinate2d(new Longitude(+135.0),
           new Latitude(-67.5)), (short)3);
       assertTrue(new QuadKey(Type.LatLon, 1, 7, (short)3).equalTo(key));
-      assertEquals("331", key.to_internal_string());
+      assertEquals("331", key.toInternalString());
     }
   }
 }

@@ -10,11 +10,11 @@ const double latitude_range = Latitude::max_latitude - Latitude::min_latitude;
 const std::uint32_t x_domain = 0xffffffff;
 const std::uint32_t y_domain = 0x7fffffff;
 
-std::int64_t position_to_morton_code(const Position& pos) {
+std::int64_t positionToMortonCode(const Position& pos) {
   std::int64_t morton_code = 0;
 
-  std::uint64_t x = spread_by_1_bit(pos.x);
-  std::uint64_t y = spread_by_1_bit(pos.y);
+  std::uint64_t x = spreadBy1Bit(pos.x);
+  std::uint64_t y = spreadBy1Bit(pos.y);
 
   morton_code |= x;
   morton_code |= (y << 1);
@@ -22,15 +22,15 @@ std::int64_t position_to_morton_code(const Position& pos) {
   return morton_code & (~0x8000000000000000ull);
 }
 
-Position morton_code_to_position(std::int64_t morton_code) {
-  int64_t x = compact_by_1_bit(morton_code);
-  int64_t y = compact_by_1_bit(morton_code >> 1);
+Position mortonCodeToPosition(std::int64_t morton_code) {
+  int64_t x = compactBy1Bit(morton_code);
+  int64_t y = compactBy1Bit(morton_code >> 1);
 
   return Position((std::int32_t)x, (std::int32_t)y);
 }
 
-GeoCoordinate2d position_to_lat_long(const Position& pos) {
-  std::int64_t morton_code = position_to_morton_code(pos);
+GeoCoordinate2d positionToLatLong(const Position& pos) {
+  std::int64_t morton_code = positionToMortonCode(pos);
 
   std::int32_t y = pos.y;
   // 0x(NotUsed)(East/West)(North/South)0 0000 0000 0000
@@ -49,12 +49,12 @@ GeoCoordinate2d position_to_lat_long(const Position& pos) {
   return GeoCoordinate2d(Longitude(lon), Latitude(lat));
 }
 
-Position lat_long_to_morton_position(const GeoCoordinate2d& coords) {
+Position latLongToMortonPosition(const GeoCoordinate2d& coords) {
   std::int32_t x = 0;
   std::int32_t y = 0;
 
-  double percent_x = coords.get_longitude().val() / (longitude_range);
-  double percent_y = coords.get_latitude().val() / (latitude_range);
+  double percent_x = coords.getLongitude().val() / (longitude_range);
+  double percent_y = coords.getLatitude().val() / (latitude_range);
 
   double lon = std::floor(percent_x * (double)x_domain);
   double lat = std::floor(percent_y * (double)y_domain);
@@ -66,7 +66,7 @@ Position lat_long_to_morton_position(const GeoCoordinate2d& coords) {
   return Position(x, y);
 }
 
-std::uint32_t morton_code_to_tile_id(std::int64_t morton, std::uint8_t depth) {
+std::uint32_t mortonCodeToTileId(std::int64_t morton, std::uint8_t depth) {
   morton &= (~0x8000000000000000ull);
   std::uint32_t morton_msb = (std::uint32_t)(morton >> (62ull - 2 * depth));
   std::uint32_t tile_depth = 1 << (depth + 16u);
@@ -74,16 +74,16 @@ std::uint32_t morton_code_to_tile_id(std::int64_t morton, std::uint8_t depth) {
   return tile_id;
 }
 
-std::uint8_t depth_from_morton_tile_id(std::uint32_t tile_id) {
+std::uint8_t depthFromMortonTileId(std::uint32_t tile_id) {
   std::uint32_t local_tile_id = tile_id;
   std::uint8_t depth = msb32(local_tile_id);
   depth -= 16u;
   return depth;
 }
 
-std::int64_t tile_id_to_morton_code(std::uint32_t tile_id) {
+std::int64_t tileIdToMortonCode(std::uint32_t tile_id) {
   std::uint32_t local_tile_id = tile_id;
-  std::uint8_t depth = depth_from_morton_tile_id(tile_id);
+  std::uint8_t depth = depthFromMortonTileId(tile_id);
   local_tile_id ^= 1 << (depth + 16u);
   std::int64_t morton_at_depth = ((std::int64_t)local_tile_id)
       << (62ull - 2 * depth);
@@ -110,21 +110,21 @@ std::int64_t tile_id_to_morton_code(std::uint32_t tile_id) {
 //
 // In the conversion back to c' and r' we % again to keep numbers
 // within range of tc and tr.
-Position QuadKey_to_morton_position(const QuadKey& key) {
-  std::uint8_t depth = key.get_depth();
+Position quadKeyToMortonPosition(const QuadKey& key) {
+  std::uint8_t depth = key.getDepth();
 
-  std::uint32_t col = key.get_col();
-  std::uint32_t total_cols = QuadKey::max_cols(Type::Morton, depth);
+  std::uint32_t col = key.getCol();
+  std::uint32_t total_cols = QuadKey::maxCols(Type::Morton, depth);
   std::uint32_t half_cols = total_cols >> 1;
   std::uint32_t col_prime = (col + half_cols) % total_cols;
 
-  std::uint32_t row = key.get_row();
-  std::uint32_t total_rows = QuadKey::max_rows(Type::Morton, depth);
+  std::uint32_t row = key.getRow();
+  std::uint32_t total_rows = QuadKey::maxRows(Type::Morton, depth);
   std::uint32_t half_rows = total_rows >> 1;
   std::uint32_t row_prime = (row + half_rows) % total_rows;
 
-  std::uint64_t x = spread_by_1_bit(col_prime);
-  std::uint64_t y = spread_by_1_bit(row_prime);
+  std::uint64_t x = spreadBy1Bit(col_prime);
+  std::uint64_t y = spreadBy1Bit(row_prime);
 
   std::int64_t interleave = 0;
   interleave |= x;
@@ -132,20 +132,20 @@ Position QuadKey_to_morton_position(const QuadKey& key) {
 
   std::uint32_t tile =
       (1 << (depth + 16u)) | static_cast<std::uint32_t>(interleave);
-  std::int64_t morton = tile_id_to_morton_code(tile);
-  Position pos = morton_code_to_position(morton);
+  std::int64_t morton = tileIdToMortonCode(tile);
+  Position pos = mortonCodeToPosition(morton);
   return pos;
 }
 
-QuadKey tile_id_to_quad_key(std::uint32_t tile, std::uint8_t depth) {
+QuadKey tileIdToQuadKey(std::uint32_t tile, std::uint8_t depth) {
   tile = tile ^ (1 << (depth + 16u));
 
-  int64_t col_prime = compact_by_1_bit(static_cast<int64_t>(tile));
-  std::uint32_t total_cols = QuadKey::max_cols(Type::Morton, depth);
+  int64_t col_prime = compactBy1Bit(static_cast<int64_t>(tile));
+  std::uint32_t total_cols = QuadKey::maxCols(Type::Morton, depth);
   std::uint32_t half_cols = total_cols >> 1;
 
-  int64_t row_prime = compact_by_1_bit(static_cast<int64_t>(tile >> 1));
-  std::uint32_t total_rows = QuadKey::max_rows(Type::Morton, depth);
+  int64_t row_prime = compactBy1Bit(static_cast<int64_t>(tile >> 1));
+  std::uint32_t total_rows = QuadKey::maxRows(Type::Morton, depth);
   std::uint32_t half_rows = total_rows >> 1;
 
   std::uint32_t col = (half_cols + col_prime) % total_cols;
@@ -154,13 +154,13 @@ QuadKey tile_id_to_quad_key(std::uint32_t tile, std::uint8_t depth) {
   return QuadKey(Type::Morton, row, col, depth);
 }
 
-QuadKey position_to_quad_key(const Position& pos, std::uint8_t depth) {
-  std::int64_t morton = position_to_morton_code(pos);
-  std::uint32_t tile = morton_code_to_tile_id(morton, depth);
-  return tile_id_to_quad_key(tile, depth);
+QuadKey positionToQuadKey(const Position& pos, std::uint8_t depth) {
+  std::int64_t morton = positionToMortonCode(pos);
+  std::uint32_t tile = mortonCodeToTileId(morton, depth);
+  return tileIdToQuadKey(tile, depth);
 }
 
-std::string tile_to_string(std::uint32_t tile) {
+std::string tileToString(std::uint32_t tile) {
   // 2,147,483,647'\0'
   const std::uint8_t buff_size = 11u;
   char buff[buff_size];
@@ -168,7 +168,7 @@ std::string tile_to_string(std::uint32_t tile) {
   return std::string(buff);
 }
 
-std::uint32_t string_to_morton_tile(
+std::uint32_t stringToMortonTile(
     const std::string& morton_str, bool* success) {
   char* endptr;
   std::uint32_t tile = std::strtol(morton_str.c_str(), &endptr, 0);
@@ -187,11 +187,11 @@ std::uint32_t string_to_morton_tile(
 }
 }  // namespace detail
 
-void MortonSystem::get_geo_coordinate_bounds2d(
+void MortonSystem::getGeoCoordinateBounds2d(
     GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const {
-  std::uint8_t depth = self.get_depth();
+  std::uint8_t depth = self.getDepth();
   if (depth == 0) {
-    if (self.get_col() == 0) {
+    if (self.getCol() == 0) {
       out_bounds = GeoCoordinateBoundingBox2d(
           GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
           GeoCoordinate2d(Longitude(-0.1), Latitude(+90.0)));
@@ -201,24 +201,24 @@ void MortonSystem::get_geo_coordinate_bounds2d(
           GeoCoordinate2d(Longitude(+180.0), Latitude(+90.0)));
     }
   } else {
-    Position pos_ll = detail::QuadKey_to_morton_position(self);
-    GeoCoordinate2d ll = detail::position_to_lat_long(pos_ll);
+    Position pos_ll = detail::quadKeyToMortonPosition(self);
+    GeoCoordinate2d ll = detail::positionToLatLong(pos_ll);
 
     std::int32_t delta_x = detail::x_domain >> (depth + 1);
     std::int32_t delta_y = detail::y_domain >> depth;
 
     Position pos_ur(pos_ll.x + delta_x, pos_ll.y + delta_y);
-    GeoCoordinate2d ur = detail::position_to_lat_long(pos_ur);
+    GeoCoordinate2d ur = detail::positionToLatLong(pos_ur);
 
     out_bounds = GeoCoordinateBoundingBox2d(ll, ur);
   }
 }
 
-std::string MortonSystem::to_internal_string(const QuadKey& self) const {
+std::string MortonSystem::toInternalString(const QuadKey& self) const {
   // Z-Order for depths 0 and 1 are reflected over Y-Axis
-  std::uint8_t depth = self.get_depth();
+  std::uint8_t depth = self.getDepth();
   if (depth == 0) {
-    std::size_t index = self.get_col();
+    std::size_t index = self.getCol();
     std::uint32_t tile = static_cast<std::uint32_t>(-1);
     switch (index) {
       case 0:
@@ -230,10 +230,10 @@ std::string MortonSystem::to_internal_string(const QuadKey& self) const {
       default:
         assert(false && "This is impossible!!!");
     }
-    std::string ret = detail::tile_to_string(tile);
+    std::string ret = detail::tileToString(tile);
     return ret;
   } else if (depth == 1) {
-    std::size_t index = (self.get_row() * 4) + (self.get_col() % 4);
+    std::size_t index = (self.getRow() * 4) + (self.getCol() % 4);
     std::uint32_t tile = static_cast<std::uint32_t>(-1);
     switch (index) {
       case 0:
@@ -263,27 +263,26 @@ std::string MortonSystem::to_internal_string(const QuadKey& self) const {
       default:
         assert(false && "This is impossible!!!");
     }
-    std::string ret = detail::tile_to_string(tile);
+    std::string ret = detail::tileToString(tile);
     return ret;
   } else {
-    Position pos = detail::QuadKey_to_morton_position(self);
-    std::int64_t morton = detail::position_to_morton_code(pos);
-    std::uint32_t tile = detail::morton_code_to_tile_id(morton, depth);
-    std::string ret = detail::tile_to_string(tile);
+    Position pos = detail::quadKeyToMortonPosition(self);
+    std::int64_t morton = detail::positionToMortonCode(pos);
+    std::uint32_t tile = detail::mortonCodeToTileId(morton, depth);
+    std::string ret = detail::tileToString(tile);
     return ret;
   }
 }
 
-QuadKey MortonSystem::from_internal_string(
-    const std::string& in_string) const {
+QuadKey MortonSystem::fromInternalString(const std::string& in_string) const {
   bool success = false;
-  std::uint32_t tile = detail::string_to_morton_tile(in_string, &success);
+  std::uint32_t tile = detail::stringToMortonTile(in_string, &success);
   if (!success) {
     return QuadKey();
   }
 
   // Z-Order for depths 0 and 1 are reflected over Y-Axis
-  std::uint8_t depth = detail::depth_from_morton_tile_id(tile);
+  std::uint8_t depth = detail::depthFromMortonTileId(tile);
   if (depth == 0) {
     return (tile == 65537) ? QuadKey(Type::Morton, 0, 0, depth)
                            : QuadKey(Type::Morton, 0, 1, depth);
@@ -310,44 +309,43 @@ QuadKey MortonSystem::from_internal_string(
         assert(index > 0 && "This is immpossible!!!");
     }
   } else {
-    QuadKey ret = detail::tile_id_to_quad_key(tile, depth);
+    QuadKey ret = detail::tileIdToQuadKey(tile, depth);
     return ret;
   }
 
   return QuadKey();
 }
 
-QuadKey MortonSystem::get_key_from_longitude_latitude_at_depth(
+QuadKey MortonSystem::getKeyFromLongitudeLatitudeAtDepth(
     const GeoCoordinate2d& coords, std::uint8_t depth) const {
-  Position pos = detail::lat_long_to_morton_position(coords);
-  QuadKey ret = detail::position_to_quad_key(pos, depth);
+  Position pos = detail::latLongToMortonPosition(coords);
+  QuadKey ret = detail::positionToQuadKey(pos, depth);
   return ret;
 }
 
-std::vector<QuadKey>
-MortonSystem::get_keys_from_longitude_latitude_bounding_box(
+std::vector<QuadKey> MortonSystem::getKeysFromLongitudeLatitudeBoundingBox(
     const GeoCoordinateBoundingBox2d& bou, std::uint8_t depth) const {
   std::vector<QuadKey> QuadKeys;
-  Position ll = detail::lat_long_to_morton_position(bou.lower_left());
-  Position ur = detail::lat_long_to_morton_position(bou.upper_right());
+  Position ll = detail::latLongToMortonPosition(bou.lowerLeft());
+  Position ur = detail::latLongToMortonPosition(bou.upperRight());
 
-  QuadKey ll_qk = detail::position_to_quad_key(ll, depth);
-  QuadKey ur_qk = detail::position_to_quad_key(ur, depth);
+  QuadKey ll_qk = detail::positionToQuadKey(ll, depth);
+  QuadKey ur_qk = detail::positionToQuadKey(ur, depth);
 
-  for (auto col = ll_qk.get_col(); col <= ur_qk.get_col(); ++col) {
-    for (auto row = ll_qk.get_row(); row <= ur_qk.get_row(); ++row) {
+  for (auto col = ll_qk.getCol(); col <= ur_qk.getCol(); ++col) {
+    for (auto row = ll_qk.getRow(); row <= ur_qk.getRow(); ++row) {
       QuadKey qk(Type::Morton, row, col, depth);
-      detail::insert_vector_if_valid_and_unique(QuadKeys, qk);
+      detail::insertVectorIfValidAndUnique(QuadKeys, qk);
     }
   }
 
   return QuadKeys;
 }
 
-std::uint8_t MortonSystem::max_depth() const { return 15u; }
+std::uint8_t MortonSystem::maxDepth() const { return 15u; }
 
-std::uint32_t MortonSystem::max_rows(std::uint8_t depth) const {
-  if (depth > max_depth()) {
+std::uint32_t MortonSystem::maxRows(std::uint8_t depth) const {
+  if (depth > maxDepth()) {
     return 0;
   }
   if (depth == 0) {
@@ -356,8 +354,8 @@ std::uint32_t MortonSystem::max_rows(std::uint8_t depth) const {
   return 1 << depth;
 }
 
-std::uint32_t MortonSystem::max_cols(std::uint8_t depth) const {
-  if (depth > max_depth()) {
+std::uint32_t MortonSystem::maxCols(std::uint8_t depth) const {
+  if (depth > maxDepth()) {
     return 0;
   }
   return 1 << (depth + 1);

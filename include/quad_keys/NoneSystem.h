@@ -17,48 +17,48 @@ private:
   friend class QuadKey;
 
 private:
-  virtual bool is_valid(const QuadKey& key) const;
+  virtual bool isValid(const QuadKey& key) const;
 
-  virtual bool is_root_key(const QuadKey& self) const;
+  virtual bool isRootKey(const QuadKey& self) const;
 
-  virtual QuadKey get_parent(const QuadKey& self) const;
+  virtual QuadKey getParent(const QuadKey& self) const;
 
-  virtual bool is_my_ancestor(
+  virtual bool isMyAncestor(
       const QuadKey& QuadKey, const class QuadKey& self) const;
 
-  virtual QuadKey get_ancestor(
+  virtual QuadKey getAncestor(
       std::uint8_t depth_delta, const QuadKey& self) const;
 
-  virtual QuadKey get_child(
+  virtual QuadKey getChild(
       QuadKey::quadrant quad_id, const QuadKey& self) const;
 
-  virtual std::vector<QuadKey> get_children(const QuadKey& self) const;
+  virtual std::vector<QuadKey> getChildren(const QuadKey& self) const;
 
-  virtual std::vector<QuadKey> get_descendants(
+  virtual std::vector<QuadKey> getDescendants(
       std::uint8_t depth_delta, const QuadKey& self) const;
 
-  virtual std::vector<QuadKey> get_siblings(const QuadKey& self) const;
+  virtual std::vector<QuadKey> getSiblings(const QuadKey& self) const;
 
-  virtual std::vector<QuadKey> get_neighbors(const QuadKey& self) const;
+  virtual std::vector<QuadKey> getNeighbors(const QuadKey& self) const;
 
-  virtual void get_geo_coordinate_bounds2d(
+  virtual void getGeoCoordinateBounds2d(
       GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const;
 
-  virtual std::string to_internal_string(const QuadKey& self) const;
+  virtual std::string toInternalString(const QuadKey& self) const;
 
-  virtual QuadKey from_internal_string(const std::string& in_string) const;
+  virtual QuadKey fromInternalString(const std::string& in_string) const;
 
-  virtual QuadKey get_key_from_longitude_latitude_at_depth(
+  virtual QuadKey getKeyFromLongitudeLatitudeAtDepth(
       const GeoCoordinate2d& coords, std::uint8_t depth) const;
 
-  virtual std::vector<QuadKey> get_keys_from_longitude_latitude_bounding_box(
+  virtual std::vector<QuadKey> getKeysFromLongitudeLatitudeBoundingBox(
       const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const;
 
-  virtual std::uint8_t max_depth() const;
+  virtual std::uint8_t maxDepth() const;
 
-  virtual std::uint32_t max_rows(std::uint8_t depth) const;
+  virtual std::uint32_t maxRows(std::uint8_t depth) const;
 
-  virtual std::uint32_t max_cols(std::uint8_t depth) const;
+  virtual std::uint32_t maxCols(std::uint8_t depth) const;
 };
 }  // namespace quad_keys
 #endif  // QUAD_KEYS_NONESYSTEM_H

@@ -21,11 +21,11 @@ constexpr unsigned face_count = 6;
 
 /// Returns the position along the curve, 2 * level bits wide, of the cell
 /// at column i and row j (both below 2^level) on the given face.
-std::uint64_t position_from_ij(
+std::uint64_t positionFromIj(
     unsigned face, std::uint32_t i, std::uint32_t j, unsigned level);
 
-/// The inverse of position_from_ij().
-void ij_from_position(
+/// The inverse of positionFromIj().
+void ijFromPosition(
     unsigned face,
     std::uint64_t position,
     unsigned level,

@@ -60,27 +60,27 @@ public class GeoCoordinateBoundingBox2d {
     return quad_keys_javaJNI.GeoCoordinateBoundingBox2d_contains(swigCPtr, this, GeoCoordinate2d.getCPtr(coordinate), coordinate);
   }
 
-  public void grow_to_contain(GeoCoordinate2d coordinate) {
+  public void growToContain(GeoCoordinate2d coordinate) {
     quad_keys_javaJNI.GeoCoordinateBoundingBox2d_grow_to_contain(swigCPtr, this, GeoCoordinate2d.getCPtr(coordinate), coordinate);
   }
 
-  public GeoCoordinate2d lower_left() {
+  public GeoCoordinate2d lowerLeft() {
     return new GeoCoordinate2d(quad_keys_javaJNI.GeoCoordinateBoundingBox2d_lower_left(swigCPtr, this), false);
   }
 
-  public GeoCoordinate2d upper_right() {
+  public GeoCoordinate2d upperRight() {
     return new GeoCoordinate2d(quad_keys_javaJNI.GeoCoordinateBoundingBox2d_upper_right(swigCPtr, this), false);
   }
 
-  public GeoCoordinate2d upper_left() {
+  public GeoCoordinate2d upperLeft() {
     return new GeoCoordinate2d(quad_keys_javaJNI.GeoCoordinateBoundingBox2d_upper_left(swigCPtr, this), true);
   }
 
-  public GeoCoordinate2d lower_right() {
+  public GeoCoordinate2d lowerRight() {
     return new GeoCoordinate2d(quad_keys_javaJNI.GeoCoordinateBoundingBox2d_lower_right(swigCPtr, this), true);
   }
 
-  public boolean is_valid() {
+  public boolean isValid() {
     return quad_keys_javaJNI.GeoCoordinateBoundingBox2d_is_valid(swigCPtr, this);
   }
 

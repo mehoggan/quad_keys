@@ -10,6 +10,7 @@
 #include "quad_keys/GeoCoordinate2d.h"
 #include "quad_keys/GeoCoordinateBoundingBox2d.h"
 #include "quad_keys/QuadKeyTypes.h"
+#include "quad_keys/QuadTreeCell.h"
 
 //                        0
 //      0                                        1
@@ -21,7 +22,7 @@
 namespace quad_keys {
 class System;
 
-class QuadKey {
+class QuadKey : public QuadTreeCell<QuadKey> {
 private:
   Type m_type;
   std::uint32_t m_row;
@@ -48,58 +49,63 @@ public:
   QuadKey& operator=(const QuadKey& other);
 
   // Function that can be implemented in row column space
-  Type get_type() const { return m_type; }
+  Type getType() const { return m_type; }
 
-  std::string type_as_string() const;
+  std::string typeAsString() const;
 
-  std::uint32_t get_row() const { return m_row; }
+  std::uint32_t getRow() const { return m_row; }
 
-  std::uint32_t get_col() const { return m_col; }
+  std::uint32_t getCol() const { return m_col; }
 
-  std::uint8_t get_depth() const { return m_depth; }
+  std::uint8_t getDepth() const { return m_depth; }
 
   // Functions that cannot be implemented in row column space generically
-  bool is_root_key() const;
+  bool isRootKey() const;
 
-  QuadKey get_parent() const;
+  /// Whether the other key is of the same type, so that one can contain the
+  /// other (what QuadTreeCell::contains() asks).
+  bool isInSameTree(const QuadKey& other) const {
+    return m_type == other.m_type;
+  }
 
-  bool is_my_ancestor(const QuadKey& quad_key) const;
+  QuadKey getParent() const;
 
-  QuadKey get_ancestor(std::uint8_t depth_delta) const;
+  bool isMyAncestor(const QuadKey& quad_key) const;
 
-  QuadKey get_child(quadrant quad_id) const;
+  QuadKey getAncestor(std::uint8_t depth_delta) const;
 
-  std::vector<QuadKey> get_children() const;
+  QuadKey getChild(quadrant quad_id) const;
 
-  std::vector<QuadKey> get_descendants(std::uint8_t depth_delta) const;
+  std::vector<QuadKey> getChildren() const;
 
-  std::vector<QuadKey> get_siblings() const;
+  std::vector<QuadKey> getDescendants(std::uint8_t depth_delta) const;
 
-  std::vector<QuadKey> get_neighbors() const;
+  std::vector<QuadKey> getSiblings() const;
+
+  std::vector<QuadKey> getNeighbors() const;
 
   // Functions that are unique to a given System's implementation.
-  void get_geo_coordinate_bounds2d(
-      GeoCoordinateBoundingBox2d& out_bounds) const;
+  void getGeoCoordinateBounds2d(GeoCoordinateBoundingBox2d& out_bounds) const;
 
-  std::string to_internal_string() const;
+  std::string toInternalString() const;
 
   // Static functions that cannot be implemented in row column space at
   // all
-  static QuadKey from_internal_string(Type t, const std::string& in_string);
+  static QuadKey fromInternalString(Type t, const std::string& in_string);
 
-  static QuadKey get_key_from_longitude_latitude_at_depth(
+  static QuadKey getKeyFromLongitudeLatitudeAtDepth(
       Type t, const GeoCoordinate2d& coords, std::uint8_t depth);
 
-  static std::vector<QuadKey> get_keys_from_longitude_latitude_bounding_box(
+  static std::vector<QuadKey> getKeysFromLongitudeLatitudeBoundingBox(
       Type t, const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth);
 
-  static std::uint8_t max_depth(Type t);
+  static std::uint8_t maxDepth(Type t);
 
-  static std::uint32_t max_rows(Type t, std::uint8_t depth);
+  static std::uint32_t maxRows(Type t, std::uint8_t depth);
 
-  static std::uint32_t max_cols(Type t, std::uint8_t depth);
+  static std::uint32_t maxCols(Type t, std::uint8_t depth);
 
-  static std::uint64_t max_tiles(Type t, std::uint8_t depth);
+  static std::uint64_t maxTiles(Type t, std::uint8_t depth);
 
   bool operator<(const QuadKey& rhs) const {
     return m_row < rhs.m_row || (!(m_row < rhs.m_row) && m_col < rhs.m_col) ||
@@ -115,9 +121,9 @@ public:
   bool operator!=(const QuadKey& rhs) const { return !((*this) == rhs); }
 
   friend std::ostream& operator<<(std::ostream& out, const QuadKey& obj) {
-    return out << obj.type_as_string() << ", " << obj.get_row() << ", "
-               << obj.get_col() << ", "
-               << static_cast<std::uint32_t>(obj.get_depth());
+    return out << obj.typeAsString() << ", " << obj.getRow() << ", "
+               << obj.getCol() << ", "
+               << static_cast<std::uint32_t>(obj.getDepth());
   }
 };
 }  // namespace quad_keys

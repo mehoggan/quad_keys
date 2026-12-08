@@ -15,6 +15,7 @@ gtest_libquad_keys_SOURCES = main.cpp \
 		MortonSystemTest.cpp \
 		OsgeoSystemTest.cpp \
 		QuadKeyTest.cpp \
+		QuadTreeCellTest.cpp \
 		S2CellTest.cpp \
 		S2HilbertTest.cpp \
 		S2ProjectionTest.cpp \
