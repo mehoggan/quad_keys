@@ -2,8 +2,8 @@
 
 namespace quad_keys {
 namespace detail {
-UPosition geopt32_from_lat_lon(const GeoCoordinate2d& coords) {
-  double lon = coords.get_longitude().val();
+UPosition geopt32FromLatLon(const GeoCoordinate2d& coords) {
+  double lon = coords.getLongitude().val();
   lon += 180.0;
   while (lon < 0.0) {
     lon += 360.0;
@@ -13,7 +13,7 @@ UPosition geopt32_from_lat_lon(const GeoCoordinate2d& coords) {
   }
   lon /= 360.0;
 
-  double lat = coords.get_latitude().val();
+  double lat = coords.getLatitude().val();
   lat += 90.0;
   while (lat < 0.0) {
     lat += 360.0;
@@ -28,7 +28,7 @@ UPosition geopt32_from_lat_lon(const GeoCoordinate2d& coords) {
       static_cast<std::uint32_t>(lat * 0xffffffff));
 }
 
-GeoCoordinate2d lat_lon_from_geopt32(const UPosition& geopt) {
+GeoCoordinate2d latLonFromGeopt32(const UPosition& geopt) {
   double lon = static_cast<double>(geopt.x) / 0xffffffff * 360.0;
   double lat = static_cast<double>(geopt.y) / 0xffffffff * 360.0;
 
@@ -38,7 +38,7 @@ GeoCoordinate2d lat_lon_from_geopt32(const UPosition& geopt) {
   return GeoCoordinate2d(Longitude(lon), Latitude(lat));
 }
 
-std::uint64_t qnr_from_geopt32(const UPosition& geopt, std::uint8_t depth) {
+std::uint64_t qnrFromGeopt32(const UPosition& geopt, std::uint8_t depth) {
   const std::uint64_t mask = (1 << depth) - 1;
   const std::uint8_t shift = 32u - depth;
 
@@ -50,7 +50,7 @@ std::uint64_t qnr_from_geopt32(const UPosition& geopt, std::uint8_t depth) {
   return qnr;
 }
 
-std::uint8_t compute_depth_ulp_qnr(std::uint64_t qnr) {
+std::uint8_t computeDepthUlpQnr(std::uint64_t qnr) {
   std::uint64_t mask = 0x0000ffff00000000;
 
   std::uint8_t depth = 0;
@@ -86,8 +86,8 @@ std::uint8_t compute_depth_ulp_qnr(std::uint64_t qnr) {
   return depth;
 }
 
-UPosition geopt32_from_qnr(std::uint64_t qnr) {
-  const std::uint8_t depth = compute_depth_ulp_qnr(qnr);
+UPosition geopt32FromQnr(std::uint64_t qnr) {
+  const std::uint8_t depth = computeDepthUlpQnr(qnr);
   const std::uint64_t mask = (1 << depth) - 1;
   const std::uint32_t shift = 32u - depth;
 
@@ -99,8 +99,8 @@ UPosition geopt32_from_qnr(std::uint64_t qnr) {
   return result;
 }
 
-QuadKey mos_qnr_to_quad_key(std::uint64_t qnr, std::uint8_t depth) {
-  UPosition pos = geopt32_from_qnr(qnr);
+QuadKey mosQnrToQuadKey(std::uint64_t qnr, std::uint8_t depth) {
+  UPosition pos = geopt32FromQnr(qnr);
   std::uint32_t col_step = 0xffffffff >> depth;
   std::uint32_t row_step =
       (depth > 1) ? (0x7fffffff >> (depth - 1)) : (0x7fffffff);
@@ -109,18 +109,17 @@ QuadKey mos_qnr_to_quad_key(std::uint64_t qnr, std::uint8_t depth) {
   return QuadKey(Type::UlpQnr, row, col, depth);
 }
 
-std::uint64_t quad_key_to_ulp_qnr(const QuadKey& key) {
-  std::uint8_t depth = key.get_depth();
+std::uint64_t quadKeyToUlpQnr(const QuadKey& key) {
+  std::uint8_t depth = key.getDepth();
   std::uint32_t col_step = 0xffffffff >> depth;
   std::uint32_t row_step =
       (depth > 1) ? (0x7fffffff >> (depth - 1)) : (0x7fffffff);
-  UPosition pos(
-      key.get_col() * (col_step + 1), key.get_row() * (row_step + 1));
-  std::uint64_t qnr = qnr_from_geopt32(pos, depth);
+  UPosition pos(key.getCol() * (col_step + 1), key.getRow() * (row_step + 1));
+  std::uint64_t qnr = qnrFromGeopt32(pos, depth);
   return qnr;
 }
 
-std::string qnr_to_string(std::uint64_t qnr) {
+std::string qnrToString(std::uint64_t qnr) {
   // 18,446,744,073,709,551,615'\0'
   const std::uint8_t buff_size = 21u;
   char buff[buff_size];
@@ -128,7 +127,7 @@ std::string qnr_to_string(std::uint64_t qnr) {
   return std::string(buff);
 }
 
-std::uint64_t string_to_qnr(const std::string& qnr_str, bool* success) {
+std::uint64_t stringToQnr(const std::string& qnr_str, bool* success) {
   char* endptr;
   std::uint64_t qnr = std::strtoull(qnr_str.c_str(), &endptr, 0);
   if (*endptr == '\0' && qnr != 0) {
@@ -145,57 +144,55 @@ std::uint64_t string_to_qnr(const std::string& qnr_str, bool* success) {
 }
 }  // namespace detail
 
-void UlpQnrSystem::get_geo_coordinate_bounds2d(
+void UlpQnrSystem::getGeoCoordinateBounds2d(
     GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& self) const {
   GeoCoordinateBoundingBox2d ret;
-  std::uint8_t depth = self.get_depth();
+  std::uint8_t depth = self.getDepth();
   double lon_step = 360.0 / static_cast<double>(1 << depth);
   double lat_step = 360.0 / static_cast<double>(1 << depth);
-  std::uint64_t qnr = detail::quad_key_to_ulp_qnr(self);
-  UPosition sw = detail::geopt32_from_qnr(qnr);
-  GeoCoordinate2d sw_coord = detail::lat_lon_from_geopt32(sw);
+  std::uint64_t qnr = detail::quadKeyToUlpQnr(self);
+  UPosition sw = detail::geopt32FromQnr(qnr);
+  GeoCoordinate2d sw_coord = detail::latLonFromGeopt32(sw);
   GeoCoordinate2d ne_coord(
-      Longitude(sw_coord.get_longitude().val() + lon_step),
-      Latitude(sw_coord.get_latitude().val() + lat_step));
+      Longitude(sw_coord.getLongitude().val() + lon_step),
+      Latitude(sw_coord.getLatitude().val() + lat_step));
 
   ret = GeoCoordinateBoundingBox2d(sw_coord, ne_coord);
 
   out_bounds = ret;
 }
 
-std::string UlpQnrSystem::to_internal_string(const QuadKey& self) const {
-  std::uint64_t qnr = detail::quad_key_to_ulp_qnr(self);
-  std::string ret = detail::qnr_to_string(qnr);
+std::string UlpQnrSystem::toInternalString(const QuadKey& self) const {
+  std::uint64_t qnr = detail::quadKeyToUlpQnr(self);
+  std::string ret = detail::qnrToString(qnr);
   return ret;
 }
 
-QuadKey UlpQnrSystem::from_internal_string(
-    const std::string& in_string) const {
+QuadKey UlpQnrSystem::fromInternalString(const std::string& in_string) const {
   bool success = false;
-  std::uint64_t qnr = detail::string_to_qnr(in_string, &success);
+  std::uint64_t qnr = detail::stringToQnr(in_string, &success);
   if (!success) {
     return QuadKey();
   }
-  std::uint8_t depth = detail::compute_depth_ulp_qnr(qnr);
-  QuadKey ret = detail::mos_qnr_to_quad_key(qnr, depth);
+  std::uint8_t depth = detail::computeDepthUlpQnr(qnr);
+  QuadKey ret = detail::mosQnrToQuadKey(qnr, depth);
   return ret;
 }
 
-QuadKey UlpQnrSystem::get_key_from_longitude_latitude_at_depth(
+QuadKey UlpQnrSystem::getKeyFromLongitudeLatitudeAtDepth(
     const GeoCoordinate2d& coords, std::uint8_t depth) const {
-  UPosition pos = detail::geopt32_from_lat_lon(coords);
-  std::uint64_t qnr = detail::qnr_from_geopt32(pos, depth);
-  QuadKey ret = detail::mos_qnr_to_quad_key(qnr, depth);
+  UPosition pos = detail::geopt32FromLatLon(coords);
+  std::uint64_t qnr = detail::qnrFromGeopt32(pos, depth);
+  QuadKey ret = detail::mosQnrToQuadKey(qnr, depth);
   return ret;
 }
 
-std::vector<QuadKey>
-UlpQnrSystem::get_keys_from_longitude_latitude_bounding_box(
+std::vector<QuadKey> UlpQnrSystem::getKeysFromLongitudeLatitudeBoundingBox(
     const GeoCoordinateBoundingBox2d& bounds, std::uint8_t depth) const {
   std::vector<QuadKey> ret;
 
-  UPosition sw = detail::geopt32_from_lat_lon(bounds.lower_left());
-  UPosition ne = detail::geopt32_from_lat_lon(bounds.upper_right());
+  UPosition sw = detail::geopt32FromLatLon(bounds.lowerLeft());
+  UPosition ne = detail::geopt32FromLatLon(bounds.upperRight());
 
   std::uint32_t col_step = (0xffffffff >> depth);
   std::uint32_t row_step =
@@ -221,19 +218,19 @@ UlpQnrSystem::get_keys_from_longitude_latitude_bounding_box(
     for (std::uint32_t yStep = 0; yStep < rows; ++yStep) {
       std::uint32_t currentY = sw.y + (yStep * (row_step + 1));
       UPosition pos(currentX, currentY);
-      std::uint64_t qnr = detail::qnr_from_geopt32(pos, depth);
-      QuadKey key = detail::mos_qnr_to_quad_key(qnr, depth);
-      detail::insert_vector_if_valid_and_unique(ret, key);
+      std::uint64_t qnr = detail::qnrFromGeopt32(pos, depth);
+      QuadKey key = detail::mosQnrToQuadKey(qnr, depth);
+      detail::insertVectorIfValidAndUnique(ret, key);
     }
   }
 
   return ret;
 }
 
-std::uint8_t UlpQnrSystem::max_depth() const { return 23u; }
+std::uint8_t UlpQnrSystem::maxDepth() const { return 23u; }
 
-std::uint32_t UlpQnrSystem::max_rows(std::uint8_t depth) const {
-  if (depth > max_depth()) {
+std::uint32_t UlpQnrSystem::maxRows(std::uint8_t depth) const {
+  if (depth > maxDepth()) {
     return 0;
   }
   if (depth == 0) {
@@ -242,8 +239,8 @@ std::uint32_t UlpQnrSystem::max_rows(std::uint8_t depth) const {
   return 1 << (depth - 1);
 }
 
-std::uint32_t UlpQnrSystem::max_cols(std::uint8_t depth) const {
-  if (depth > max_depth()) {
+std::uint32_t UlpQnrSystem::maxCols(std::uint8_t depth) const {
+  if (depth > maxDepth()) {
     return 0;
   }
   return 1 << depth;

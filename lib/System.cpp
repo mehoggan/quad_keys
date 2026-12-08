@@ -17,7 +17,7 @@ static OsGeoSystem osgeo_system;
 
 System::System() {}
 
-System& System::get_system_from_enum(Type t) {
+System& System::getSystemFromEnum(Type t) {
   switch (t) {
     case Type::Bing:
       return bing_system;
@@ -35,83 +35,83 @@ System& System::get_system_from_enum(Type t) {
   }
 }
 
-bool System::is_valid(const QuadKey& key) const {
+bool System::isValid(const QuadKey& key) const {
   bool valid = true;
 
-  valid &= (key.get_depth() <= max_depth());
-  valid &= (key.get_row() < max_rows(key.get_depth()));
-  valid &= (key.get_col() < max_cols(key.get_depth()));
+  valid &= (key.getDepth() <= maxDepth());
+  valid &= (key.getRow() < maxRows(key.getDepth()));
+  valid &= (key.getCol() < maxCols(key.getDepth()));
 
   return valid;
 }
 
-bool System::is_root_key(const QuadKey& self) const {
+bool System::isRootKey(const QuadKey& self) const {
   return (
-      ((self.get_row() == 0) && (self.get_col() == 0)) &&
-      (self.get_depth() == 0));
+      ((self.getRow() == 0) && (self.getCol() == 0)) &&
+      (self.getDepth() == 0));
 }
 
-QuadKey System::get_parent(const QuadKey& self) const {
-  if (self.is_root_key() || self.get_type() == Type::None) {
+QuadKey System::getParent(const QuadKey& self) const {
+  if (self.isRootKey() || self.getType() == Type::None) {
     return QuadKey();
   }
 
-  std::uint32_t row = self.get_row() >> 1u;
-  std::uint32_t col = self.get_col() >> 1u;
-  std::uint8_t depth = self.get_depth() - 1;
+  std::uint32_t row = self.getRow() >> 1u;
+  std::uint32_t col = self.getCol() >> 1u;
+  std::uint8_t depth = self.getDepth() - 1;
 
-  return QuadKey(self.get_type(), row, col, depth);
+  return QuadKey(self.getType(), row, col, depth);
 }
 
-bool System::is_my_ancestor(
+bool System::isMyAncestor(
     const QuadKey& quad_key, const class QuadKey& self) const {
   bool check = false;
 
-  if (quad_key.get_depth() >= self.get_depth() ||
-      quad_key.get_type() != self.get_type() ||
-      quad_key.get_type() == Type::None) {
+  if (quad_key.getDepth() >= self.getDepth() ||
+      quad_key.getType() != self.getType() ||
+      quad_key.getType() == Type::None) {
     check = false;
   } else {
-    std::uint8_t delta_depth = self.get_depth() - quad_key.get_depth();
-    class QuadKey tmp = get_ancestor(delta_depth, self);
+    std::uint8_t delta_depth = self.getDepth() - quad_key.getDepth();
+    class QuadKey tmp = getAncestor(delta_depth, self);
     check = (tmp == quad_key);
   }
 
   return check;
 }
 
-QuadKey System::get_ancestor(
+QuadKey System::getAncestor(
     std::uint8_t depth_delta, const QuadKey& self) const {
-  if (static_cast<std::int8_t>(self.get_depth()) -
+  if (static_cast<std::int8_t>(self.getDepth()) -
           static_cast<std::int8_t>(depth_delta) <
       0) {
     return QuadKey();
   }
 
-  if (self.get_type() == Type::None || depth_delta == 0) {
+  if (self.getType() == Type::None || depth_delta == 0) {
     return QuadKey();
   }
 
   std::uint32_t shift = depth_delta;
-  std::uint32_t row = self.get_row() >> shift;
-  std::uint32_t col = self.get_col() >> shift;
-  std::uint8_t depth = self.get_depth() - depth_delta;
+  std::uint32_t row = self.getRow() >> shift;
+  std::uint32_t col = self.getCol() >> shift;
+  std::uint8_t depth = self.getDepth() - depth_delta;
 
-  return QuadKey(self.get_type(), row, col, depth);
+  return QuadKey(self.getType(), row, col, depth);
 }
 
-QuadKey System::get_child(
+QuadKey System::getChild(
     QuadKey::quadrant quad_id, const QuadKey& self) const {
-  std::uint8_t depth = self.get_depth() + 1;
-  if (depth > QuadKey::max_depth(self.get_type())) {
+  std::uint8_t depth = self.getDepth() + 1;
+  if (depth > QuadKey::maxDepth(self.getType())) {
     return QuadKey();
   }
 
-  if (self.get_type() == Type::None) {
+  if (self.getType() == Type::None) {
     return QuadKey();
   } else {
-    std::uint32_t row = (self.get_row() << 1);
-    std::uint32_t col = (self.get_col() << 1);
+    std::uint32_t row = (self.getRow() << 1);
+    std::uint32_t col = (self.getCol() << 1);
 
     switch (quad_id) {
       case QuadKey::quadrant::north_west:
@@ -128,214 +128,178 @@ QuadKey System::get_child(
         break;
     }
 
-    return QuadKey(self.get_type(), row, col, depth);
+    return QuadKey(self.getType(), row, col, depth);
   }
 }
 
-std::vector<QuadKey> System::get_children(const QuadKey& self) const {
+std::vector<QuadKey> System::getChildren(const QuadKey& self) const {
   std::vector<QuadKey> out_keys;
 
   for (std::uint8_t quad_id = 0; quad_id < 4; ++quad_id) {
-    QuadKey child = get_child(static_cast<QuadKey::quadrant>(quad_id), self);
-    detail::insert_vector_if_valid_and_unique(out_keys, child);
+    QuadKey child = getChild(static_cast<QuadKey::quadrant>(quad_id), self);
+    detail::insertVectorIfValidAndUnique(out_keys, child);
   }
 
   return out_keys;
 }
 
-std::vector<QuadKey> System::get_descendants(
+std::vector<QuadKey> System::getDescendants(
     std::uint8_t depth_delta, const QuadKey& self) const {
   std::vector<QuadKey> out_keys;
 
-  if (self.get_type() == Type::None || depth_delta == 0) {
+  if (self.getType() == Type::None || depth_delta == 0) {
     return out_keys;
   }
 
-  const std::uint8_t max = QuadKey::max_depth(self.get_type());
-  if (static_cast<std::int8_t>(self.get_depth()) +
+  const std::uint8_t max = QuadKey::maxDepth(self.getType());
+  if (static_cast<std::int8_t>(self.getDepth()) +
           static_cast<std::int8_t>(depth_delta) >
       max) {
     return out_keys;
   }
 
   std::uint32_t shift = depth_delta;
-  std::uint32_t row = self.get_row() << shift;
-  std::uint32_t col = self.get_col() << shift;
-  std::uint8_t depth = self.get_depth() + depth_delta;
+  std::uint32_t row = self.getRow() << shift;
+  std::uint32_t col = self.getCol() << shift;
+  std::uint8_t depth = self.getDepth() + depth_delta;
 
-  std::uint32_t rows = QuadKey::max_rows(self.get_type(), depth_delta);
-  std::uint32_t cols = QuadKey::max_cols(self.get_type(), depth_delta);
+  std::uint32_t rows = QuadKey::maxRows(self.getType(), depth_delta);
+  std::uint32_t cols = QuadKey::maxCols(self.getType(), depth_delta);
 
   for (std::uint32_t r = row; r < rows; ++r) {
     for (std::uint32_t c = col; c < cols; ++c) {
-      QuadKey descendant(self.get_type(), r, c, depth);
-      detail::insert_vector_if_valid_and_unique(out_keys, descendant);
+      QuadKey descendant(self.getType(), r, c, depth);
+      detail::insertVectorIfValidAndUnique(out_keys, descendant);
     }
   }
 
   return out_keys;
 }
 
-std::vector<QuadKey> System::get_siblings(const QuadKey& self) const {
+std::vector<QuadKey> System::getSiblings(const QuadKey& self) const {
   std::vector<QuadKey> out_keys;
 
-  if (self.is_root_key()) {
+  if (self.isRootKey()) {
     return out_keys;
   } else {
-    QuadKey parent = self.get_parent();
+    QuadKey parent = self.getParent();
     std::vector<QuadKey> children;
-    children = parent.get_children();
+    children = parent.getChildren();
     children.erase(
         std::remove(children.begin(), children.end(), self), children.end());
     for (auto key : children) {
-      detail::insert_vector_if_valid_and_unique(out_keys, key);
+      detail::insertVectorIfValidAndUnique(out_keys, key);
     }
   }
 
   return out_keys;
 }
 
-std::vector<QuadKey> System::get_neighbors(const QuadKey& self) const {
+std::vector<QuadKey> System::getNeighbors(const QuadKey& self) const {
   std::vector<QuadKey> out_keys;
 
-  if (self.is_root_key()) {
+  if (self.isRootKey()) {
     return out_keys;
   } else {
     QuadKey n(
-        self.get_type(),
-        self.get_row() + 1,
-        self.get_col() + 0,
-        self.get_depth());
+        self.getType(), self.getRow() + 1, self.getCol() + 0, self.getDepth());
     QuadKey ne(
-        self.get_type(),
-        self.get_row() + 1,
-        self.get_col() + 1,
-        self.get_depth());
+        self.getType(), self.getRow() + 1, self.getCol() + 1, self.getDepth());
     QuadKey e(
-        self.get_type(),
-        self.get_row() + 0,
-        self.get_col() + 1,
-        self.get_depth());
+        self.getType(), self.getRow() + 0, self.getCol() + 1, self.getDepth());
     QuadKey se(
-        self.get_type(),
-        self.get_row() - 1,
-        self.get_col() + 1,
-        self.get_depth());
+        self.getType(), self.getRow() - 1, self.getCol() + 1, self.getDepth());
     QuadKey s(
-        self.get_type(),
-        self.get_row() - 1,
-        self.get_col() + 0,
-        self.get_depth());
+        self.getType(), self.getRow() - 1, self.getCol() + 0, self.getDepth());
     QuadKey sw(
-        self.get_type(),
-        self.get_row() - 1,
-        self.get_col() - 1,
-        self.get_depth());
+        self.getType(), self.getRow() - 1, self.getCol() - 1, self.getDepth());
     QuadKey w(
-        self.get_type(),
-        self.get_row() + 0,
-        self.get_col() - 1,
-        self.get_depth());
+        self.getType(), self.getRow() + 0, self.getCol() - 1, self.getDepth());
     QuadKey nw(
-        self.get_type(),
-        self.get_row() + 1,
-        self.get_col() - 1,
-        self.get_depth());
+        self.getType(), self.getRow() + 1, self.getCol() - 1, self.getDepth());
 
     uint32_t max_col_index =
-        QuadKey::max_cols(self.get_type(), self.get_depth()) - 1;
+        QuadKey::maxCols(self.getType(), self.getDepth()) - 1;
 
     // These two conditionals deal with wrap around in the Longitudinal
     // direction.
-    if (e.get_type() == Type::None) {
-      e = QuadKey(self.get_type(), self.get_row(), 0, self.get_depth());
+    if (e.getType() == Type::None) {
+      e = QuadKey(self.getType(), self.getRow(), 0, self.getDepth());
 
-      if (n.get_type() == Type::None) {
-        se = QuadKey(self.get_type(), self.get_row() - 1, 0, self.get_depth());
+      if (n.getType() == Type::None) {
+        se = QuadKey(self.getType(), self.getRow() - 1, 0, self.getDepth());
       } else {
-        ne = QuadKey(self.get_type(), self.get_row() + 1, 0, self.get_depth());
+        ne = QuadKey(self.getType(), self.getRow() + 1, 0, self.getDepth());
       }
 
-      if (s.get_type() == Type::None) {
-        ne = QuadKey(self.get_type(), self.get_row() + 1, 0, self.get_depth());
+      if (s.getType() == Type::None) {
+        ne = QuadKey(self.getType(), self.getRow() + 1, 0, self.getDepth());
       } else {
-        se = QuadKey(self.get_type(), self.get_row() - 1, 0, self.get_depth());
+        se = QuadKey(self.getType(), self.getRow() - 1, 0, self.getDepth());
       }
     }
 
-    if (w.get_type() == Type::None) {
+    if (w.getType() == Type::None) {
       w = QuadKey(
-          self.get_type(), self.get_row(), max_col_index, self.get_depth());
+          self.getType(), self.getRow(), max_col_index, self.getDepth());
 
-      if (n.get_type() == Type::None) {
+      if (n.getType() == Type::None) {
         sw = QuadKey(
-            self.get_type(),
-            self.get_row() - 1,
-            max_col_index,
-            self.get_depth());
+            self.getType(), self.getRow() - 1, max_col_index, self.getDepth());
       } else {
         nw = QuadKey(
-            self.get_type(),
-            self.get_row() + 1,
-            max_col_index,
-            self.get_depth());
+            self.getType(), self.getRow() + 1, max_col_index, self.getDepth());
       }
 
-      if (s.get_type() == Type::None) {
+      if (s.getType() == Type::None) {
         nw = QuadKey(
-            self.get_type(),
-            self.get_row() + 1,
-            max_col_index,
-            self.get_depth());
+            self.getType(), self.getRow() + 1, max_col_index, self.getDepth());
       } else {
         sw = QuadKey(
-            self.get_type(),
-            self.get_row() - 1,
-            max_col_index,
-            self.get_depth());
+            self.getType(), self.getRow() - 1, max_col_index, self.getDepth());
       }
     }
 
-    detail::insert_vector_if_valid_and_unique(out_keys, n);
-    detail::insert_vector_if_valid_and_unique(out_keys, ne);
-    detail::insert_vector_if_valid_and_unique(out_keys, e);
-    detail::insert_vector_if_valid_and_unique(out_keys, se);
-    detail::insert_vector_if_valid_and_unique(out_keys, s);
-    detail::insert_vector_if_valid_and_unique(out_keys, sw);
-    detail::insert_vector_if_valid_and_unique(out_keys, w);
-    detail::insert_vector_if_valid_and_unique(out_keys, nw);
+    detail::insertVectorIfValidAndUnique(out_keys, n);
+    detail::insertVectorIfValidAndUnique(out_keys, ne);
+    detail::insertVectorIfValidAndUnique(out_keys, e);
+    detail::insertVectorIfValidAndUnique(out_keys, se);
+    detail::insertVectorIfValidAndUnique(out_keys, s);
+    detail::insertVectorIfValidAndUnique(out_keys, sw);
+    detail::insertVectorIfValidAndUnique(out_keys, w);
+    detail::insertVectorIfValidAndUnique(out_keys, nw);
   }
 
   return out_keys;
 }
 
-void System::get_geo_coordinate_bounds2d(
+void System::getGeoCoordinateBounds2d(
     GeoCoordinateBoundingBox2d& out_bounds, const QuadKey& /*self*/) const {
   out_bounds = GeoCoordinateBoundingBox2d();
 }
 
-std::string System::to_internal_string(const QuadKey& /*self*/) const {
+std::string System::toInternalString(const QuadKey& /*self*/) const {
   return "";
 }
 
-QuadKey System::from_internal_string(const std::string& /*in_string*/) const {
+QuadKey System::fromInternalString(const std::string& /*in_string*/) const {
   return QuadKey();
 }
 
-QuadKey System::get_key_from_longitude_latitude_at_depth(
+QuadKey System::getKeyFromLongitudeLatitudeAtDepth(
     const GeoCoordinate2d& /*coords*/, std::uint8_t /*depth*/) const {
   return QuadKey();
 }
 
-std::vector<QuadKey> System::get_keys_from_longitude_latitude_bounding_box(
+std::vector<QuadKey> System::getKeysFromLongitudeLatitudeBoundingBox(
     const GeoCoordinateBoundingBox2d& /*bounds*/,
     std::uint8_t /*depth*/) const {
   return std::vector<QuadKey>();
 }
 
-std::uint8_t System::max_depth() const { return 0; }
+std::uint8_t System::maxDepth() const { return 0; }
 
-uint32_t System::max_rows(std::uint8_t /*depth*/) const { return 0; }
+uint32_t System::maxRows(std::uint8_t /*depth*/) const { return 0; }
 
-uint32_t System::max_cols(std::uint8_t /*depth*/) const { return 0; }
+uint32_t System::maxCols(std::uint8_t /*depth*/) const { return 0; }
 }  // namespace quad_keys

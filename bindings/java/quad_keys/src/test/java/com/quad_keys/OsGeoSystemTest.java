@@ -81,23 +81,23 @@ public class OsGeoSystemTest {
     // Same thing as osgeo Except for it allows for negative 1 in both the
     // rows and the columns. depth/col/row.
     QuadKey quadKey = new QuadKey(Type.OsGeo, 3, 3, (short)2);
-    String fmt = quadKey.to_internal_string();
+    String fmt = quadKey.toInternalString();
     assertEquals("2/3/3", fmt);
-    QuadKey quadKeyBack = QuadKey.from_internal_string(Type.OsGeo, fmt);
+    QuadKey quadKeyBack = QuadKey.fromInternalString(Type.OsGeo, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
 
     fmt = "0/-1/-1";
-    quadKeyBack = QuadKey.from_internal_string(Type.OsGeo, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.OsGeo, fmt);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0,(short)0).equalTo(
       quadKeyBack));
 
     fmt = "1/1/-1";
-    quadKeyBack = QuadKey.from_internal_string(Type.OsGeo, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.OsGeo, fmt);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)1).equalTo(
       quadKeyBack));
 
     fmt = "1/-1/1";
-    quadKeyBack = QuadKey.from_internal_string(Type.OsGeo, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.OsGeo, fmt);
     assertTrue(new QuadKey(Type.OsGeo, 1, 0, (short)1).equalTo(
       quadKeyBack));
   }
@@ -108,16 +108,16 @@ public class OsGeoSystemTest {
     GeoCoordinateBoundingBox2d bbox = new GeoCoordinateBoundingBox2d();
 
     { // Depth 0
-      quadKey = QuadKey.from_internal_string(Type.OsGeo, "0/0/0");
-      quadKey.get_geo_coordinate_bounds2d(bbox);
+      quadKey = QuadKey.fromInternalString(Type.OsGeo, "0/0/0");
+      quadKey.getGeoCoordinateBounds2d(bbox);
       assertTrue(new Longitude(-180.0f).near(
-        bbox.lower_left().get_longitude(), 1e-4));
+        bbox.lowerLeft().getLongitude(), 1e-4));
       assertTrue(new Latitude(-85.051132).near(
-        bbox.lower_left().get_latitude(), 1e-4));
+        bbox.lowerLeft().getLatitude(), 1e-4));
       assertTrue(new Longitude(+180.0).near(
-        bbox.upper_right().get_longitude(), 1e-4));
+        bbox.upperRight().getLongitude(), 1e-4));
       assertTrue(new Latitude(+85.051132).near(
-        bbox.upper_right().get_latitude(), 1e-4));
+        bbox.upperRight().getLatitude(), 1e-4));
     }
   }
 
@@ -137,317 +137,317 @@ public class OsGeoSystemTest {
     //    X------X------X
     // Note that in this system bounds consist of all 4 sides, so two quads
     // will share the same boundary.
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+85.05113877)), (short)0);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)0).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+85.05113877)), (short)0);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)0).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(-85.05113877)), (short)0);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)0).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-85.05113877)), (short)0);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)0).equalTo(quadKey));
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(-85.05113877)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+85.05113877)), 1e-4));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+0.00000000)), (short)0);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)0).equalTo(quadKey));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 1, 0, (short)1).equalTo(quadKey));
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(+0.00000000)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+85.05113877)), 1e-4));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 1, 1,(short)1).equalTo(quadKey));
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+0.00000000)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+85.05113877)), 1e-4));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(-85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)1).equalTo(quadKey));
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(-85.05113877)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+0.00000000)), 1e-4));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0,(short)1).equalTo(quadKey));
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(-85.05113877)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+0.00000000)), 1e-4));
 
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+0.00000000)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)1).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 1, 0, (short)1).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+0.00000000)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)1).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(-85.05113877)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)1).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+0.00000000)), (short)1);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)1).equalTo(quadKey));
 
     // Note at depth 2 because of the Mercator projection the lines
     // of latitude are note perfect divisions by 2.
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-90.0),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 0, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(-89.9),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.0),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 1, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.0),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 2, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+90.1),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(-85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(-66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 0, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(-66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 1, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+0.1)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+66.5132)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 2, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+66.5133)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 3, (short)2).equalTo(quadKey));
-    quadKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.OsGeo,
+    quadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.OsGeo,
       new GeoCoordinate2d(new Longitude(+180.0),
         new Latitude(+85.05113877)), (short)2);
     assertTrue(new QuadKey(Type.OsGeo, 3, 3, (short)2).equalTo(quadKey));
@@ -457,7 +457,7 @@ public class OsGeoSystemTest {
   public void get_keys_from_longitude_latitude_bounding_box_test() {
     QuadKeysVector quadKeys;
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(+0.0),
           new Latitude(-0.10000000)),
@@ -467,7 +467,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 0, 0,
       (short)0)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(-180.0),
           new Latitude(-85.05113877)),
@@ -483,7 +483,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 1, 1,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(-180.0),
           new Latitude(-85.05113877)),
@@ -495,7 +495,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 0, 0,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(+0.1),
           new Latitude(-85.05113877)),
@@ -507,7 +507,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 0, 1,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(-180.0),
           new Latitude(-85.05113877)),
@@ -517,7 +517,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 0, 0,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(-180.0),
           new Latitude(+0.10000000)),
@@ -527,7 +527,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 1, 0,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(+0.1),
           new Latitude(-85.05113877)),
@@ -537,7 +537,7 @@ public class OsGeoSystemTest {
     assertTrue(vectorContains(quadKeys, new QuadKey(Type.OsGeo, 0, 1,
       (short)1)));
 
-    quadKeys = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+    quadKeys = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
       Type.OsGeo, new GeoCoordinateBoundingBox2d(
         new GeoCoordinate2d(new Longitude(+0.1),
           new Latitude(+0.10000000)),

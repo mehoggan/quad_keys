@@ -34,33 +34,33 @@ const double mercator_min_latitude = -85.05112878;
 const double mercator_max_latitude = 85.05112878;
 const double pi = 4.0 * std::atan(1.0);
 
-void insert_vector_if_valid_and_unique(
+void insertVectorIfValidAndUnique(
     std::vector<QuadKey>& outkeys, const QuadKey& key) {
   if (std::find(outkeys.begin(), outkeys.end(), key) == outkeys.end() &&
-      key.get_type() != Type::None) {
+      key.getType() != Type::None) {
     outkeys.push_back(key);
   }
 }
 
-Latitude mercator_latitude_clamp(const Latitude& lat) {
+Latitude mercatorLatitudeClamp(const Latitude& lat) {
   double latit = lat.val();
   latit = std::max(mercator_min_latitude, latit);
   latit = std::min(mercator_max_latitude, latit);
   return Latitude(latit);
 }
 
-double mercator_tangent_half_angle_formula(const Latitude& latitude) {
-  double radians = degrees_to_radians(latitude.val());
+double mercatorTangentHalfAngleFormula(const Latitude& latitude) {
+  double radians = degreesToRadians(latitude.val());
   return std::log(std::tan((pi / 4.0) + (radians / 2.0)));
 }
 
-Latitude inverse_mercator_tangent_half_angle_formula(double radians) {
-  return Latitude(radians_to_degrees(std::atan(std::sinh(radians))));
+Latitude inverseMercatorTangentHalfAngleFormula(double radians) {
+  return Latitude(radiansToDegrees(std::atan(std::sinh(radians))));
 }
 
-double degrees_to_radians(double degrees) { return degrees * (pi / 180.0); }
+double degreesToRadians(double degrees) { return degrees * (pi / 180.0); }
 
-double radians_to_degrees(double radians) { return radians * (180.0 / pi); }
+double radiansToDegrees(double radians) { return radians * (180.0 / pi); }
 
 std::uint8_t msb32(std::uint32_t x) {
   std::uint32_t depth = (~0u);
@@ -83,7 +83,7 @@ std::uint8_t msb32(std::uint32_t x) {
   return static_cast<std::uint8_t>(depth);
 }
 
-std::uint64_t spread_by_1_bit(std::int64_t x) {
+std::uint64_t spreadBy1Bit(std::int64_t x) {
   x &= 0x00000000ffffffffull;
   x = (x | (x << 16)) & 0x0000ffff0000ffffull;
   x = (x | (x << 8)) & 0x00ff00ff00ff00ffull;
@@ -94,7 +94,7 @@ std::uint64_t spread_by_1_bit(std::int64_t x) {
   return x;
 }
 
-std::int64_t compact_by_1_bit(std::int64_t x) {
+std::int64_t compactBy1Bit(std::int64_t x) {
   x &= 0x5555555555555555ull;
   x = (x | (x >> 1)) & 0x3333333333333333ull;
   x = (x | (x >> 2)) & 0x0f0f0f0f0f0f0f0full;

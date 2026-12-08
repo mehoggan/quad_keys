@@ -9,8 +9,8 @@
 package com.quad_keys;
 
 public class quad_key_java {
-  public static String type_to_string(Type t) {
-    return quad_key_javaJNI.type_to_string(t.swigValue());
+  public static String typeToString(Type t) {
+    return quad_key_javaJNI.typeToString(t.swigValue());
   }
 
 }

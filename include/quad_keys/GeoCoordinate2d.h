@@ -94,13 +94,13 @@ public:
   GeoCoordinate2d(const GeoCoordinate2d& other);
   GeoCoordinate2d& operator=(const GeoCoordinate2d& rhs);
 
-  void set_longitude(double longit);
-  void set_latitude(double latit);
-  void set_longitude(const struct Longitude& longit) { m_longitude = longit; }
-  void set_latitude(const struct Latitude& latit) { m_latitude = latit; }
+  void setLongitude(double longit);
+  void setLatitude(double latit);
+  void setLongitude(const struct Longitude& longit) { m_longitude = longit; }
+  void setLatitude(const struct Latitude& latit) { m_latitude = latit; }
 
-  const struct Longitude& get_longitude() const { return m_longitude; }
-  const struct Latitude& get_latitude() const { return m_latitude; }
+  const struct Longitude& getLongitude() const { return m_longitude; }
+  const struct Latitude& getLatitude() const { return m_latitude; }
 
   bool near(
       const GeoCoordinate2d& other,

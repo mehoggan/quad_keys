@@ -15,8 +15,8 @@ public class GeoCoordinate2dTest {
   @Test
   public void default_ctor_test() {
     GeoCoordinate2d empty = new GeoCoordinate2d();
-    assertTrue(new Longitude(0.0).equalTo(empty.get_longitude()));
-    assertTrue(new Latitude(0.0).equalTo(empty.get_latitude()));
+    assertTrue(new Longitude(0.0).equalTo(empty.getLongitude()));
+    assertTrue(new Latitude(0.0).equalTo(empty.getLatitude()));
   }
 
   @Test
@@ -24,38 +24,38 @@ public class GeoCoordinate2dTest {
     {
       GeoCoordinate2d coord = new GeoCoordinate2d(new Longitude(0.0),
         new Latitude(0.0));
-      assertTrue(new Longitude(0.0).equalTo(coord.get_longitude()));
-      assertTrue(new Latitude(0.0).equalTo(coord.get_latitude()));
+      assertTrue(new Longitude(0.0).equalTo(coord.getLongitude()));
+      assertTrue(new Latitude(0.0).equalTo(coord.getLatitude()));
     }
 
     {
       GeoCoordinate2d coord = new GeoCoordinate2d(
         new Longitude(-180.001), new Latitude(-95.0));
       assertTrue(new Longitude(-180.0).equalTo(
-        coord.get_longitude()));
-      assertTrue(new Latitude(-90.0).equalTo(coord.get_latitude()));
+        coord.getLongitude()));
+      assertTrue(new Latitude(-90.0).equalTo(coord.getLatitude()));
     }
 
     {
       GeoCoordinate2d coord = new GeoCoordinate2d(
         new Longitude(-180.001), new Latitude(95.0));
       assertTrue(new Longitude(-180.0).equalTo(
-        coord.get_longitude()));
-      assertTrue(new Latitude(90.0).equalTo(coord.get_latitude()));
+        coord.getLongitude()));
+      assertTrue(new Latitude(90.0).equalTo(coord.getLatitude()));
     }
 
     {
       GeoCoordinate2d coord = new GeoCoordinate2d(
         new Longitude(180.001), new Latitude(95.0));
-      assertTrue(new Longitude(180.0).equalTo(coord.get_longitude()));
-      assertTrue(new Latitude(90.0).equalTo(coord.get_latitude()));
+      assertTrue(new Longitude(180.0).equalTo(coord.getLongitude()));
+      assertTrue(new Latitude(90.0).equalTo(coord.getLatitude()));
     }
 
     {
       GeoCoordinate2d coord = new GeoCoordinate2d(
         new Longitude(180.001), new Latitude(-95.0));
-      assertTrue(new Longitude(180.0).equalTo(coord.get_longitude()));
-      assertTrue(new Latitude(-90.0).equalTo(coord.get_latitude()));
+      assertTrue(new Longitude(180.0).equalTo(coord.getLongitude()));
+      assertTrue(new Latitude(-90.0).equalTo(coord.getLatitude()));
     }
   }
 
@@ -110,8 +110,8 @@ public class GeoCoordinate2dTest {
     GeoCoordinate2d ne = new GeoCoordinate2d(new Longitude(+0.1),
       new Latitude(+0.1));
 
-    assertTrue(sw.get_longitude().lessThan(ne.get_longitude()));
-    assertTrue(sw.get_latitude().lessThan(ne.get_latitude()));
+    assertTrue(sw.getLongitude().lessThan(ne.getLongitude()));
+    assertTrue(sw.getLatitude().lessThan(ne.getLatitude()));
   }
 
   @Test
@@ -122,8 +122,8 @@ public class GeoCoordinate2dTest {
       GeoCoordinate2d ne = new GeoCoordinate2d(new Longitude(+0.1),
         new Latitude(+0.1));
 
-      assertTrue(sw.get_longitude().lessThanOrEqual(ne.get_longitude()));
-      assertTrue(sw.get_latitude().lessThanOrEqual(ne.get_latitude()));
+      assertTrue(sw.getLongitude().lessThanOrEqual(ne.getLongitude()));
+      assertTrue(sw.getLatitude().lessThanOrEqual(ne.getLatitude()));
     }
 
     {
@@ -132,8 +132,8 @@ public class GeoCoordinate2dTest {
       GeoCoordinate2d ne = new GeoCoordinate2d(new Longitude(-0.1),
         new Latitude(-0.1));
 
-      assertTrue(sw.get_longitude().lessThanOrEqual(ne.get_longitude()));
-      assertTrue(sw.get_latitude().lessThanOrEqual(ne.get_latitude()));
+      assertTrue(sw.getLongitude().lessThanOrEqual(ne.getLongitude()));
+      assertTrue(sw.getLatitude().lessThanOrEqual(ne.getLatitude()));
     }
   }
 
@@ -144,7 +144,7 @@ public class GeoCoordinate2dTest {
     GeoCoordinate2d ne = new GeoCoordinate2d(new Longitude(-0.1),
       new Latitude(-0.1));
 
-    assertTrue(sw.get_longitude().equalTo(ne.get_longitude()));
-    assertTrue(sw.get_latitude().equalTo(ne.get_latitude()));
+    assertTrue(sw.getLongitude().equalTo(ne.getLongitude()));
+    assertTrue(sw.getLatitude().equalTo(ne.getLatitude()));
   }
 }

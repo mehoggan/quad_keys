@@ -17,7 +17,7 @@ public class GeoCoordinateBoundingBox2dTest {
   public void default_ctor_test() {
     GeoCoordinateBoundingBox2d empty =
       new GeoCoordinateBoundingBox2d();
-    assertFalse(empty.is_valid());
+    assertFalse(empty.isValid());
     assertFalse(empty.contains(new GeoCoordinate2d(new Longitude(0.0),
       new Latitude(0.0))));
   }
@@ -31,10 +31,10 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(180.0), new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(0.0)).equalTo(geoBox.lower_left()));
+        new Latitude(0.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
 
     { // Upper Left / Lower Right Construction
@@ -45,11 +45,11 @@ public class GeoCoordinateBoundingBox2dTest {
 
       assertTrue(new GeoCoordinate2d(
         new Longitude(0.0), new Latitude(0.0)).equalTo(
-        geoBox.lower_left()));
+        geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(
         new Longitude(180.0), new Latitude(90.0)).equalTo(
-        geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
 
     { // Upper Right / Lower Left Construction
@@ -59,10 +59,10 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(0.0), new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(0.0)).equalTo(geoBox.lower_left()));
+        new Latitude(0.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
 
     { // Lower Right / Upper Left Construction
@@ -72,10 +72,10 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(0.0), new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(0.0)).equalTo(geoBox.lower_left()));
+        new Latitude(0.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
   }
 
@@ -88,10 +88,10 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(0.0), new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(0.0)).equalTo(geoBox.lower_left()));
+        new Latitude(0.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
 
     { // Vertical
@@ -101,10 +101,10 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(180.0), new Latitude(0.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.0),
-        new Latitude(0.0)).equalTo(geoBox.lower_left()));
+        new Latitude(0.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(0.0)).equalTo(geoBox.upper_right()));
-      assertTrue(geoBox.is_valid());
+        new Latitude(0.0)).equalTo(geoBox.upperRight()));
+      assertTrue(geoBox.isValid());
     }
 
     { // Point
@@ -112,7 +112,7 @@ public class GeoCoordinateBoundingBox2dTest {
         new GeoCoordinateBoundingBox2d(
           new GeoCoordinate2d(new Longitude(0.0), new Latitude(0.0)),
           new GeoCoordinate2d(new Longitude(0.0), new Latitude(0.0)));
-      assertTrue(geoBox.is_valid());
+      assertTrue(geoBox.isValid());
     }
   }
 
@@ -124,7 +124,7 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)),
           new GeoCoordinate2d(new Longitude(-90.0), new Latitude(-45.0)));
 
-      assertTrue(geoBox.is_valid());
+      assertTrue(geoBox.isValid());
 
       assertTrue(geoBox.contains(new GeoCoordinate2d(
               new Longitude(0.0), new Latitude(0.0))));
@@ -155,11 +155,11 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(0.1), new Latitude(0.1)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(0.1),
-        new Latitude(0.1)).equalTo(geoBox.lower_left()));
+        new Latitude(0.1)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      assertTrue(geoBox.is_valid());
+      assertTrue(geoBox.isValid());
 
       assertTrue(geoBox.contains(new GeoCoordinate2d(
         new Longitude(90.0), new Latitude(45.0))));
@@ -190,17 +190,17 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      geoBox.grow_to_contain(new GeoCoordinate2d(new Longitude(180.0),
+      geoBox.growToContain(new GeoCoordinate2d(new Longitude(180.0),
         new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
     }
 
     {
@@ -210,17 +210,17 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      geoBox.grow_to_contain(new GeoCoordinate2d(new Longitude(-180.0),
+      geoBox.growToContain(new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(-90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-180.0),
-        new Latitude(-90.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-90.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
     }
 
     {
@@ -230,17 +230,17 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      geoBox.grow_to_contain(new GeoCoordinate2d(new Longitude(-180.0),
+      geoBox.growToContain(new GeoCoordinate2d(new Longitude(-180.0),
         new Latitude(90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-180.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(90.0)).equalTo(geoBox.upper_right()));
+        new Latitude(90.0)).equalTo(geoBox.upperRight()));
     }
 
     {
@@ -250,17 +250,17 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      geoBox.grow_to_contain(new GeoCoordinate2d(new Longitude(180.0),
+      geoBox.growToContain(new GeoCoordinate2d(new Longitude(180.0),
         new Latitude(-90.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-90.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-90.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(180.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
     }
 
     {
@@ -270,17 +270,17 @@ public class GeoCoordinateBoundingBox2dTest {
           new GeoCoordinate2d(new Longitude(90.0), new Latitude(45.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
 
-      geoBox.grow_to_contain(new GeoCoordinate2d(new Longitude(0.0),
+      geoBox.growToContain(new GeoCoordinate2d(new Longitude(0.0),
         new Latitude(0.0)));
 
       assertTrue(new GeoCoordinate2d(new Longitude(-90.0),
-        new Latitude(-45.0)).equalTo(geoBox.lower_left()));
+        new Latitude(-45.0)).equalTo(geoBox.lowerLeft()));
       assertTrue(new GeoCoordinate2d(new Longitude(90.0),
-        new Latitude(45.0)).equalTo(geoBox.upper_right()));
+        new Latitude(45.0)).equalTo(geoBox.upperRight()));
     }
   }
 }

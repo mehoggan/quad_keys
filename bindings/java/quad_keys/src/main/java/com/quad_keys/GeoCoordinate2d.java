@@ -64,27 +64,27 @@ public class GeoCoordinate2d {
     return new GeoCoordinate2d(quad_keys_javaJNI.GeoCoordinate2d_assignGeoCoordinate2d(swigCPtr, this, GeoCoordinate2d.getCPtr(rhs), rhs), false);
   }
 
-  public void set_longitude(double longit) {
+  public void setLongitude(double longit) {
     quad_keys_javaJNI.GeoCoordinate2d_set_longitude__SWIG_0(swigCPtr, this, longit);
   }
 
-  public void set_latitude(double latit) {
+  public void setLatitude(double latit) {
     quad_keys_javaJNI.GeoCoordinate2d_set_latitude__SWIG_0(swigCPtr, this, latit);
   }
 
-  public void set_longitude(Longitude longit) {
+  public void setLongitude(Longitude longit) {
     quad_keys_javaJNI.GeoCoordinate2d_set_longitude__SWIG_1(swigCPtr, this, Longitude.getCPtr(longit), longit);
   }
 
-  public void set_latitude(Latitude latit) {
+  public void setLatitude(Latitude latit) {
     quad_keys_javaJNI.GeoCoordinate2d_set_latitude__SWIG_1(swigCPtr, this, Latitude.getCPtr(latit), latit);
   }
 
-  public Longitude get_longitude() {
+  public Longitude getLongitude() {
     return new Longitude(quad_keys_javaJNI.GeoCoordinate2d_get_longitude(swigCPtr, this), false);
   }
 
-  public Latitude get_latitude() {
+  public Latitude getLatitude() {
     return new Latitude(quad_keys_javaJNI.GeoCoordinate2d_get_latitude(swigCPtr, this), false);
   }
 

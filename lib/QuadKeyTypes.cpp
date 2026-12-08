@@ -1,7 +1,7 @@
 #include "quad_keys/QuadKeyTypes.h"
 
 namespace quad_keys {
-std::string type_to_string(Type t) {
+std::string typeToString(Type t) {
   switch (t) {
     case Type::Bing:
       return "bing";

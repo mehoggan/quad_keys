@@ -15,7 +15,7 @@ constexpr std::uint64_t below_face_mask = (std::uint64_t{1} << face_shift) - 1;
 constexpr std::size_t token_digits = 16;
 
 // The place of the marker bit, 0 to 60, or 61 when there is none.
-unsigned marker_place(std::uint64_t id) {
+unsigned markerPlace(std::uint64_t id) {
   const std::uint64_t below_face = id & below_face_mask;
   if (below_face == 0) {
     return face_shift;
@@ -37,11 +37,11 @@ std::uint64_t encode(unsigned face, std::uint64_t position, unsigned level) {
 // The row and column of a valid id.
 void decode(std::uint64_t id, std::uint32_t& out_row, std::uint32_t& out_col) {
   const unsigned face = static_cast<unsigned>(id >> face_shift);
-  const unsigned marker = marker_place(id);
+  const unsigned marker = markerPlace(id);
   const unsigned level = S2Cell::max_level - marker / 2;
   const std::uint64_t position = ((id & below_face_mask) >> (marker + 1)) &
       ((std::uint64_t{1} << (2 * level)) - 1);
-  s2_hilbert::ij_from_position(face, position, level, out_col, out_row);
+  s2_hilbert::ijFromPosition(face, position, level, out_col, out_row);
 }
 }  // namespace
 
@@ -59,37 +59,37 @@ S2Cell::S2Cell(
     return;
   }
   m_id =
-      encode(face, s2_hilbert::position_from_ij(face, col, row, level), level);
+      encode(face, s2_hilbert::positionFromIj(face, col, row, level), level);
 }
 
-S2Cell S2Cell::from_geo_coordinate(
+S2Cell S2Cell::fromGeoCoordinate(
     const GeoCoordinate2d& coordinate, std::uint8_t level) {
   if (level > max_level) {
     return S2Cell();
   }
   const s2_projection::FaceCoordinate face_coordinate =
-      s2_projection::face_coordinate_from_geo(coordinate);
+      s2_projection::faceCoordinateFromGeo(coordinate);
   const unsigned drop = max_level - level;
   const std::uint32_t col =
-      s2_projection::leaf_index_from_st(face_coordinate.m_s) >> drop;
+      s2_projection::leafIndexFromSt(face_coordinate.m_s) >> drop;
   const std::uint32_t row =
-      s2_projection::leaf_index_from_st(face_coordinate.m_t) >> drop;
+      s2_projection::leafIndexFromSt(face_coordinate.m_t) >> drop;
   return S2Cell(face_coordinate.m_face, row, col, level);
 }
 
-S2Cell S2Cell::from_id(std::uint64_t id) {
+S2Cell S2Cell::fromId(std::uint64_t id) {
   if ((id >> face_shift) >= face_count) {
     return S2Cell();
   }
   // The marker bit must exist and sit at an even place.
-  const unsigned marker = marker_place(id);
+  const unsigned marker = markerPlace(id);
   if (marker >= face_shift || (marker & 1u) != 0) {
     return S2Cell();
   }
   return S2Cell(id, IdTag());
 }
 
-S2Cell S2Cell::from_token(const std::string& token) {
+S2Cell S2Cell::fromToken(const std::string& token) {
   if (token.empty() || token.size() > token_digits) {
     return S2Cell();
   }
@@ -110,47 +110,47 @@ S2Cell S2Cell::from_token(const std::string& token) {
     }
     id = (id << 4) | digit;
   }
-  return from_id(id);
+  return fromId(id);
 }
 
-S2Cell S2Cell::from_quad_key(unsigned face, const QuadKey& key) {
-  if (key.get_type() == Type::None) {
+S2Cell S2Cell::fromQuadKey(unsigned face, const QuadKey& key) {
+  if (key.getType() == Type::None) {
     return S2Cell();
   }
-  return S2Cell(face, key.get_row(), key.get_col(), key.get_depth());
+  return S2Cell(face, key.getRow(), key.getCol(), key.getDepth());
 }
 
-unsigned S2Cell::get_face() const {
+unsigned S2Cell::getFace() const {
   return static_cast<unsigned>(m_id >> face_shift);
 }
 
-std::uint8_t S2Cell::get_level() const {
-  if (!is_valid()) {
+std::uint8_t S2Cell::getLevel() const {
+  if (!isValid()) {
     return 0;
   }
-  return static_cast<std::uint8_t>(max_level - marker_place(m_id) / 2);
+  return static_cast<std::uint8_t>(max_level - markerPlace(m_id) / 2);
 }
 
-std::uint32_t S2Cell::get_row() const {
+std::uint32_t S2Cell::getRow() const {
   std::uint32_t row = 0;
   std::uint32_t col = 0;
-  if (is_valid()) {
+  if (isValid()) {
     decode(m_id, row, col);
   }
   return row;
 }
 
-std::uint32_t S2Cell::get_col() const {
+std::uint32_t S2Cell::getCol() const {
   std::uint32_t row = 0;
   std::uint32_t col = 0;
-  if (is_valid()) {
+  if (isValid()) {
     decode(m_id, row, col);
   }
   return col;
 }
 
-std::string S2Cell::get_token() const {
-  if (!is_valid()) {
+std::string S2Cell::getToken() const {
+  if (!isValid()) {
     return "X";
   }
   static const char digits[] = "0123456789abcdef";
@@ -164,15 +164,15 @@ std::string S2Cell::get_token() const {
   return token;
 }
 
-S2Cell S2Cell::get_parent() const {
-  if (!is_valid() || get_level() == 0) {
+S2Cell S2Cell::getParent() const {
+  if (!isValid() || getLevel() == 0) {
     return S2Cell();
   }
-  return get_ancestor(static_cast<std::uint8_t>(get_level() - 1));
+  return getAncestor(static_cast<std::uint8_t>(getLevel() - 1));
 }
 
-S2Cell S2Cell::get_ancestor(std::uint8_t level) const {
-  if (!is_valid() || level > get_level()) {
+S2Cell S2Cell::getAncestor(std::uint8_t level) const {
+  if (!isValid() || level > getLevel()) {
     return S2Cell();
   }
   // Keep the bits above the ancestor's marker, set the marker, clear the rest.
@@ -180,9 +180,9 @@ S2Cell S2Cell::get_ancestor(std::uint8_t level) const {
   return S2Cell((m_id & (~marker + 1)) | marker, IdTag());
 }
 
-std::vector<S2Cell> S2Cell::get_children() const {
+std::vector<S2Cell> S2Cell::getChildren() const {
   std::vector<S2Cell> children;
-  if (!is_valid() || get_level() >= max_level) {
+  if (!isValid() || getLevel() >= max_level) {
     return children;
   }
   // The children's markers are two bits lower than this cell's; the four of
@@ -197,34 +197,34 @@ std::vector<S2Cell> S2Cell::get_children() const {
 }
 
 bool S2Cell::contains(const S2Cell& other) const {
-  return is_valid() && other.is_valid() && other.get_level() >= get_level() &&
-      other.get_ancestor(get_level()) == *this;
+  return isValid() && other.isValid() && other.getLevel() >= getLevel() &&
+      other.getAncestor(getLevel()) == *this;
 }
 
-GeoCoordinate2d S2Cell::get_center() const {
-  if (!is_valid()) {
+GeoCoordinate2d S2Cell::getCenter() const {
+  if (!isValid()) {
     return GeoCoordinate2d();
   }
   std::uint32_t row = 0;
   std::uint32_t col = 0;
   decode(m_id, row, col);
   const double cells_across =
-      static_cast<double>(std::uint64_t{1} << get_level());
+      static_cast<double>(std::uint64_t{1} << getLevel());
   s2_projection::FaceCoordinate face_coordinate = {
-      get_face(),
+      getFace(),
       (static_cast<double>(col) + 0.5) / cells_across,
       (static_cast<double>(row) + 0.5) / cells_across};
-  return s2_projection::geo_from_face_coordinate(face_coordinate);
+  return s2_projection::geoFromFaceCoordinate(face_coordinate);
 }
 
-QuadKey S2Cell::to_quad_key(Type type) const {
-  if (!is_valid()) {
+QuadKey S2Cell::toQuadKey(Type type) const {
+  if (!isValid()) {
     return QuadKey();
   }
   std::uint32_t row = 0;
   std::uint32_t col = 0;
   decode(m_id, row, col);
-  const QuadKey key(type, row, col, get_level());
-  return key.get_type() == type ? key : QuadKey();
+  const QuadKey key(type, row, col, getLevel());
+  return key.getType() == type ? key : QuadKey();
 }
 }  // namespace quad_keys

@@ -1,5 +1,43 @@
 # Release notes
 
+## v0.1.0
+
+Package versions follow the tag (`0.1.0`), and development builds after it
+are `0.1.0+N.g<commit>`.
+
+### Functions and methods are camelBack
+
+From this tag on, every function and member function in quad_keys is
+`camelBack`, matching vulkan_graphix. The repository name stays
+`quad_keys`, and so do namespaces, variables, parameters and enumerators.
+
+**This breaks existing code.** The rule is mechanical: drop the underscores
+and capitalise each following word. The Java and Python bindings are
+generated from the same names, so they change too.
+
+| Before | From v0.1.0 |
+|---|---|
+| `QuadKey::get_row()` / `get_col()` / `get_depth()` / `get_type()` | `getRow()` / `getCol()` / `getDepth()` / `getType()` |
+| `QuadKey::get_parent()` / `get_children()` / `get_siblings()` / `get_neighbors()` | `getParent()` / `getChildren()` / `getSiblings()` / `getNeighbors()` |
+| `QuadKey::is_my_ancestor()` / `is_root_key()` | `isMyAncestor()` / `isRootKey()` |
+| `QuadKey::get_key_from_longitude_latitude_at_depth()` | `QuadKey::getKeyFromLongitudeLatitudeAtDepth()` |
+| `QuadKey::to_internal_string()` / `from_internal_string()` | `toInternalString()` / `fromInternalString()` |
+| `QuadKey::max_depth()` / `max_rows()` / `max_cols()` / `max_tiles()` | `maxDepth()` / `maxRows()` / `maxCols()` / `maxTiles()` |
+| `GeoCoordinate2d::get_latitude()` / `get_longitude()` | `getLatitude()` / `getLongitude()` |
+| `GeoCoordinateBoundingBox2d::lower_left()` / `upper_right()` / `is_valid()` | `lowerLeft()` / `upperRight()` / `isValid()` |
+| `S2Cell::from_geo_coordinate()` / `get_id()` / `get_token()` | `fromGeoCoordinate()` / `getId()` / `getToken()` |
+
+### New
+
+- `QuadTreeCell<Derived>`, a base class that `QuadKey` and `S2Cell` share
+  for the grid logic they have in common (`getCellsAcross()`,
+  `isRootCell()`, `getAncestorRow()`, `getAncestorCol()`, `contains()`).
+  It has no data and no virtual functions, so `sizeof(QuadKey)` is
+  unchanged; a test fails the build if that ever stops being true.
+- `S2Cell::getDepth()`, the same value as `getLevel()`, so both classes
+  answer the questions the base class asks.
+- `QuadKey::contains()`, inherited from the base class.
+
 ## v0.0.1
 
 First tagged release. Package versions follow the tag (`0.0.1`), and

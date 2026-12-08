@@ -13,39 +13,39 @@ protected:
 
 TEST(GEOCOORDINATE2D, default_ctor) {
   GeoCoordinate2d empty;
-  EXPECT_EQ(Longitude(0.0), empty.get_longitude());
-  EXPECT_EQ(Latitude(0.0), empty.get_latitude());
+  EXPECT_EQ(Longitude(0.0), empty.getLongitude());
+  EXPECT_EQ(Latitude(0.0), empty.getLatitude());
 }
 
 TEST(GEOCOORDINATE2D, ctor) {
   {
     GeoCoordinate2d coord(Longitude(0.0), Latitude(0.0));
-    EXPECT_EQ(Longitude(0.0), coord.get_longitude());
-    EXPECT_EQ(Latitude(0.0), coord.get_latitude());
+    EXPECT_EQ(Longitude(0.0), coord.getLongitude());
+    EXPECT_EQ(Latitude(0.0), coord.getLatitude());
   }
 
   {
     GeoCoordinate2d coord(Longitude(-180.001), Latitude(-95.0));
-    EXPECT_EQ(Longitude(-180.0), coord.get_longitude());
-    EXPECT_EQ(Latitude(-90.0), coord.get_latitude());
+    EXPECT_EQ(Longitude(-180.0), coord.getLongitude());
+    EXPECT_EQ(Latitude(-90.0), coord.getLatitude());
   }
 
   {
     GeoCoordinate2d coord(Longitude(-180.001), Latitude(95.0));
-    EXPECT_EQ(Longitude(-180.0), coord.get_longitude());
-    EXPECT_EQ(Latitude(90.0), coord.get_latitude());
+    EXPECT_EQ(Longitude(-180.0), coord.getLongitude());
+    EXPECT_EQ(Latitude(90.0), coord.getLatitude());
   }
 
   {
     GeoCoordinate2d coord(Longitude(180.001), Latitude(95.0));
-    EXPECT_EQ(Longitude(180.0), coord.get_longitude());
-    EXPECT_EQ(Latitude(90.0), coord.get_latitude());
+    EXPECT_EQ(Longitude(180.0), coord.getLongitude());
+    EXPECT_EQ(Latitude(90.0), coord.getLatitude());
   }
 
   {
     GeoCoordinate2d coord(Longitude(180.001), Latitude(-95.0));
-    EXPECT_EQ(Longitude(180.0), coord.get_longitude());
-    EXPECT_EQ(Latitude(-90.0), coord.get_latitude());
+    EXPECT_EQ(Longitude(180.0), coord.getLongitude());
+    EXPECT_EQ(Latitude(-90.0), coord.getLatitude());
   }
 }
 
@@ -93,8 +93,8 @@ TEST(GEOCOORDINATE2D, operator_lt) {
   GeoCoordinate2d sw(Longitude(-0.1), Latitude(-0.1));
   GeoCoordinate2d ne(Longitude(+0.1), Latitude(+0.1));
 
-  EXPECT_TRUE(sw.get_longitude() < ne.get_longitude());
-  EXPECT_TRUE(sw.get_latitude() < ne.get_latitude());
+  EXPECT_TRUE(sw.getLongitude() < ne.getLongitude());
+  EXPECT_TRUE(sw.getLatitude() < ne.getLatitude());
 }
 
 TEST(GEOCOORDINATE2D, operator_lteq) {
@@ -102,16 +102,16 @@ TEST(GEOCOORDINATE2D, operator_lteq) {
     GeoCoordinate2d sw(Longitude(-0.1), Latitude(-0.1));
     GeoCoordinate2d ne(Longitude(+0.1), Latitude(+0.1));
 
-    EXPECT_TRUE(sw.get_longitude() <= ne.get_longitude());
-    EXPECT_TRUE(sw.get_latitude() <= ne.get_latitude());
+    EXPECT_TRUE(sw.getLongitude() <= ne.getLongitude());
+    EXPECT_TRUE(sw.getLatitude() <= ne.getLatitude());
   }
 
   {
     GeoCoordinate2d sw(Longitude(-0.1), Latitude(-0.1));
     GeoCoordinate2d ne(Longitude(-0.1), Latitude(-0.1));
 
-    EXPECT_TRUE(sw.get_longitude() <= ne.get_longitude());
-    EXPECT_TRUE(sw.get_latitude() <= ne.get_latitude());
+    EXPECT_TRUE(sw.getLongitude() <= ne.getLongitude());
+    EXPECT_TRUE(sw.getLatitude() <= ne.getLatitude());
   }
 }
 
@@ -119,7 +119,7 @@ TEST(GEOCOORDINATE2D, operator_eq) {
   GeoCoordinate2d sw(Longitude(-0.1), Latitude(-0.1));
   GeoCoordinate2d ne(Longitude(-0.1), Latitude(-0.1));
 
-  EXPECT_TRUE(sw.get_longitude() == ne.get_longitude());
-  EXPECT_TRUE(sw.get_latitude() == ne.get_latitude());
+  EXPECT_TRUE(sw.getLongitude() == ne.getLongitude());
+  EXPECT_TRUE(sw.getLatitude() == ne.getLatitude());
 }
 }  // namespace quad_keys

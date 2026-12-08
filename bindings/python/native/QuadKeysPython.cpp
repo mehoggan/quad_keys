@@ -7496,7 +7496,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_set_longitude__SWIG_0(
         "'");
   }
   arg2 = static_cast<double>(val2);
-  (arg1)->set_longitude(arg2);
+  (arg1)->setLongitude(arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -7542,7 +7542,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_set_latitude__SWIG_0(
         "'");
   }
   arg2 = static_cast<double>(val2);
-  (arg1)->set_latitude(arg2);
+  (arg1)->setLatitude(arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -7601,7 +7601,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_set_longitude__SWIG_1(
         "'");
   }
   arg2 = reinterpret_cast<quad_keys::Longitude*>(argp2);
-  (arg1)->set_longitude((const quad_keys::Longitude&)*arg2);
+  (arg1)->setLongitude((const quad_keys::Longitude&)*arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -7657,8 +7657,8 @@ fail:
       "Wrong number or type of arguments for overloaded function "
       "'GeoCoordinate2d_set_longitude'.\n"
       "  Possible C/C++ prototypes are:\n"
-      "    quad_keys::GeoCoordinate2d::set_longitude(double)\n"
-      "    quad_keys::GeoCoordinate2d::set_longitude(quad_keys::Longitude "
+      "    quad_keys::GeoCoordinate2d::setLongitude(double)\n"
+      "    quad_keys::GeoCoordinate2d::setLongitude(quad_keys::Longitude "
       "const &)\n");
   return 0;
 }
@@ -7715,7 +7715,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_set_latitude__SWIG_1(
         "'");
   }
   arg2 = reinterpret_cast<quad_keys::Latitude*>(argp2);
-  (arg1)->set_latitude((const quad_keys::Latitude&)*arg2);
+  (arg1)->setLatitude((const quad_keys::Latitude&)*arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -7771,8 +7771,8 @@ fail:
       "Wrong number or type of arguments for overloaded function "
       "'GeoCoordinate2d_set_latitude'.\n"
       "  Possible C/C++ prototypes are:\n"
-      "    quad_keys::GeoCoordinate2d::set_latitude(double)\n"
-      "    quad_keys::GeoCoordinate2d::set_latitude(quad_keys::Latitude const "
+      "    quad_keys::GeoCoordinate2d::setLatitude(double)\n"
+      "    quad_keys::GeoCoordinate2d::setLatitude(quad_keys::Latitude const "
       "&)\n");
   return 0;
 }
@@ -7804,7 +7804,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_get_longitude(
   }
   arg1 = reinterpret_cast<quad_keys::GeoCoordinate2d*>(argp1);
   result = (quad_keys::Longitude*)&((const quad_keys::GeoCoordinate2d*)arg1)
-               ->get_longitude();
+               ->getLongitude();
   resultobj = SWIG_NewPointerObj(
       SWIG_as_voidptr(result), SWIGTYPE_p_quad_keys__Longitude, 0 | 0);
   return resultobj;
@@ -7839,7 +7839,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinate2d_get_latitude(
   }
   arg1 = reinterpret_cast<quad_keys::GeoCoordinate2d*>(argp1);
   result = (quad_keys::Latitude*)&((const quad_keys::GeoCoordinate2d*)arg1)
-               ->get_latitude();
+               ->getLatitude();
   resultobj = SWIG_NewPointerObj(
       SWIG_as_voidptr(result), SWIGTYPE_p_quad_keys__Latitude, 0 | 0);
   return resultobj;
@@ -8581,7 +8581,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_grow_to_contain(
         "'");
   }
   arg2 = reinterpret_cast<quad_keys::GeoCoordinate2d*>(argp2);
-  (arg1)->grow_to_contain((const quad_keys::GeoCoordinate2d&)*arg2);
+  (arg1)->growToContain((const quad_keys::GeoCoordinate2d&)*arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -8620,7 +8620,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_lower_left(
   arg1 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp1);
   result = (quad_keys::GeoCoordinate2d*)&(
                (const quad_keys::GeoCoordinateBoundingBox2d*)arg1)
-               ->lower_left();
+               ->lowerLeft();
   resultobj = SWIG_NewPointerObj(
       SWIG_as_voidptr(result), SWIGTYPE_p_quad_keys__GeoCoordinate2d, 0 | 0);
   return resultobj;
@@ -8660,7 +8660,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_upper_right(
   arg1 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp1);
   result = (quad_keys::GeoCoordinate2d*)&(
                (const quad_keys::GeoCoordinateBoundingBox2d*)arg1)
-               ->upper_right();
+               ->upperRight();
   resultobj = SWIG_NewPointerObj(
       SWIG_as_voidptr(result), SWIGTYPE_p_quad_keys__GeoCoordinate2d, 0 | 0);
   return resultobj;
@@ -8698,7 +8698,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_upper_left(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp1);
-  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->upper_left();
+  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->upperLeft();
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::GeoCoordinate2d(result)),
       SWIGTYPE_p_quad_keys__GeoCoordinate2d,
@@ -8738,7 +8738,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_lower_right(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp1);
-  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->lower_right();
+  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->lowerRight();
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::GeoCoordinate2d(result)),
       SWIGTYPE_p_quad_keys__GeoCoordinate2d,
@@ -8937,7 +8937,7 @@ SWIGINTERN PyObject* _wrap_GeoCoordinateBoundingBox2d_is_valid(
   }
   arg1 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp1);
   result =
-      (bool)((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->is_valid();
+      (bool)((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->isValid();
   resultobj = SWIG_From_bool(static_cast<bool>(result));
   return resultobj;
 fail:
@@ -9019,7 +9019,7 @@ SWIGINTERN PyObject* _wrap_type_to_string(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = static_cast<quad_keys::Type>(val1);
-  result = quad_keys::type_to_string(arg1);
+  result = quad_keys::typeToString(arg1);
   resultobj = SWIG_From_std_string(static_cast<std::string>(result));
   return resultobj;
 fail:
@@ -9302,7 +9302,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_type(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = (quad_keys::Type)((const quad_keys::QuadKey*)arg1)->get_type();
+  result = (quad_keys::Type)((const quad_keys::QuadKey*)arg1)->getType();
   resultobj = SWIG_From_int(static_cast<int>(result));
   return resultobj;
 fail:
@@ -9335,7 +9335,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_type_as_string(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->type_as_string();
+  result = ((const quad_keys::QuadKey*)arg1)->typeAsString();
   resultobj = SWIG_From_std_string(static_cast<std::string>(result));
   return resultobj;
 fail:
@@ -9367,7 +9367,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_row(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->get_row();
+  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->getRow();
   resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
   return resultobj;
 fail:
@@ -9399,7 +9399,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_col(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->get_col();
+  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->getCol();
   resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
   return resultobj;
 fail:
@@ -9431,7 +9431,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_depth(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = (std::uint8_t)((const quad_keys::QuadKey*)arg1)->get_depth();
+  result = (std::uint8_t)((const quad_keys::QuadKey*)arg1)->getDepth();
   resultobj = SWIG_From_unsigned_SS_char(static_cast<unsigned char>(result));
   return resultobj;
 fail:
@@ -9464,7 +9464,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_is_root_key(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = (bool)((const quad_keys::QuadKey*)arg1)->is_root_key();
+  result = (bool)((const quad_keys::QuadKey*)arg1)->isRootKey();
   resultobj = SWIG_From_bool(static_cast<bool>(result));
   return resultobj;
 fail:
@@ -9496,7 +9496,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_parent(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->get_parent();
+  result = ((const quad_keys::QuadKey*)arg1)->getParent();
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::QuadKey(result)),
       SWIGTYPE_p_quad_keys__QuadKey,
@@ -9562,7 +9562,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_is_my_ancestor(
   }
   arg2 = reinterpret_cast<quad_keys::QuadKey*>(argp2);
   result = (bool)((const quad_keys::QuadKey*)arg1)
-               ->is_my_ancestor((const quad_keys::QuadKey&)*arg2);
+               ->isMyAncestor((const quad_keys::QuadKey&)*arg2);
   resultobj = SWIG_From_bool(static_cast<bool>(result));
   return resultobj;
 fail:
@@ -9611,7 +9611,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_ancestor(
         "'");
   }
   arg2 = static_cast<std::uint8_t>(val2);
-  result = ((const quad_keys::QuadKey*)arg1)->get_ancestor(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getAncestor(arg2);
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::QuadKey(result)),
       SWIGTYPE_p_quad_keys__QuadKey,
@@ -9662,7 +9662,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_child(PyObject* self, PyObject* args) {
         "'");
   }
   arg2 = static_cast<quad_keys::QuadKey::quadrant>(val2);
-  result = ((const quad_keys::QuadKey*)arg1)->get_child(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getChild(arg2);
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::QuadKey(result)),
       SWIGTYPE_p_quad_keys__QuadKey,
@@ -9698,7 +9698,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_children(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->get_children();
+  result = ((const quad_keys::QuadKey*)arg1)->getChildren();
   resultobj = SWIG_NewPointerObj(
       (new std::
            vector<quad_keys::QuadKey, std::allocator<quad_keys::QuadKey> >(
@@ -9753,7 +9753,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_descendants(
         "'");
   }
   arg2 = static_cast<std::uint8_t>(val2);
-  result = ((const quad_keys::QuadKey*)arg1)->get_descendants(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getDescendants(arg2);
   resultobj = SWIG_NewPointerObj(
       (new std::
            vector<quad_keys::QuadKey, std::allocator<quad_keys::QuadKey> >(
@@ -9791,7 +9791,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_siblings(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->get_siblings();
+  result = ((const quad_keys::QuadKey*)arg1)->getSiblings();
   resultobj = SWIG_NewPointerObj(
       (new std::
            vector<quad_keys::QuadKey, std::allocator<quad_keys::QuadKey> >(
@@ -9829,7 +9829,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_neighbors(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->get_neighbors();
+  result = ((const quad_keys::QuadKey*)arg1)->getNeighbors();
   resultobj = SWIG_NewPointerObj(
       (new std::
            vector<quad_keys::QuadKey, std::allocator<quad_keys::QuadKey> >(
@@ -9899,7 +9899,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_geo_coordinate_bounds2d(
         "'");
   }
   arg2 = reinterpret_cast<quad_keys::GeoCoordinateBoundingBox2d*>(argp2);
-  ((const quad_keys::QuadKey*)arg1)->get_geo_coordinate_bounds2d(*arg2);
+  ((const quad_keys::QuadKey*)arg1)->getGeoCoordinateBounds2d(*arg2);
   resultobj = SWIG_Py_Void();
   return resultobj;
 fail:
@@ -9932,7 +9932,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_to_internal_string(
         "'");
   }
   arg1 = reinterpret_cast<quad_keys::QuadKey*>(argp1);
-  result = ((const quad_keys::QuadKey*)arg1)->to_internal_string();
+  result = ((const quad_keys::QuadKey*)arg1)->toInternalString();
   resultobj = SWIG_From_std_string(static_cast<std::string>(result));
   return resultobj;
 fail:
@@ -9995,8 +9995,8 @@ SWIGINTERN PyObject* _wrap_QuadKey_from_internal_string(
     }
     arg2 = ptr;
   }
-  result = quad_keys::QuadKey::from_internal_string(
-      arg1, (const std::string&)*arg2);
+  result =
+      quad_keys::QuadKey::fromInternalString(arg1, (const std::string&)*arg2);
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::QuadKey(result)),
       SWIGTYPE_p_quad_keys__QuadKey,
@@ -10083,7 +10083,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_get_key_from_longitude_latitude_at_depth(
         "'");
   }
   arg3 = static_cast<std::uint8_t>(val3);
-  result = quad_keys::QuadKey::get_key_from_longitude_latitude_at_depth(
+  result = quad_keys::QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       arg1, (const quad_keys::GeoCoordinate2d&)*arg2, arg3);
   resultobj = SWIG_NewPointerObj(
       (new quad_keys::QuadKey(result)),
@@ -10173,7 +10173,7 @@ _wrap_QuadKey_get_keys_from_longitude_latitude_bounding_box(
         "'");
   }
   arg3 = static_cast<std::uint8_t>(val3);
-  result = quad_keys::QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  result = quad_keys::QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       arg1, (const quad_keys::GeoCoordinateBoundingBox2d&)*arg2, arg3);
   resultobj = SWIG_NewPointerObj(
       (new std::
@@ -10210,7 +10210,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_max_depth(PyObject* self, PyObject* args) {
         "'");
   }
   arg1 = static_cast<quad_keys::Type>(val1);
-  result = (std::uint8_t)quad_keys::QuadKey::max_depth(arg1);
+  result = (std::uint8_t)quad_keys::QuadKey::maxDepth(arg1);
   resultobj = SWIG_From_unsigned_SS_char(static_cast<unsigned char>(result));
   return resultobj;
 fail:
@@ -10257,7 +10257,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_max_rows(PyObject* self, PyObject* args) {
         "'");
   }
   arg2 = static_cast<std::uint8_t>(val2);
-  result = (std::uint32_t)quad_keys::QuadKey::max_rows(arg1, arg2);
+  result = (std::uint32_t)quad_keys::QuadKey::maxRows(arg1, arg2);
   resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
   return resultobj;
 fail:
@@ -10304,7 +10304,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_max_cols(PyObject* self, PyObject* args) {
         "'");
   }
   arg2 = static_cast<std::uint8_t>(val2);
-  result = (std::uint32_t)quad_keys::QuadKey::max_cols(arg1, arg2);
+  result = (std::uint32_t)quad_keys::QuadKey::maxCols(arg1, arg2);
   resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
   return resultobj;
 fail:
@@ -10351,7 +10351,7 @@ SWIGINTERN PyObject* _wrap_QuadKey_max_tiles(PyObject* self, PyObject* args) {
         "'");
   }
   arg2 = static_cast<std::uint8_t>(val2);
-  result = (std::uint64_t)quad_keys::QuadKey::max_tiles(arg1, arg2);
+  result = (std::uint64_t)quad_keys::QuadKey::maxTiles(arg1, arg2);
   resultobj = SWIG_From_unsigned_SS_long_SS_long(
       static_cast<unsigned long long>(result));
   return resultobj;

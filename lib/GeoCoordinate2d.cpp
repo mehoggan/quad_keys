@@ -57,12 +57,12 @@ GeoCoordinate2d::GeoCoordinate2d(
     m_longitude(longit),
     m_latitude(latit) {}
 
-void GeoCoordinate2d::set_longitude(double longit) {
+void GeoCoordinate2d::setLongitude(double longit) {
   struct Longitude l(longit);
   m_longitude = l;
 }
 
-void GeoCoordinate2d::set_latitude(double latit) {
+void GeoCoordinate2d::setLatitude(double latit) {
   struct Latitude l(latit);
   m_latitude = l;
 }

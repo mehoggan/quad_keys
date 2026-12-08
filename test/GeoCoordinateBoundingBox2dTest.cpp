@@ -14,7 +14,7 @@ protected:
 
 TEST(GEOCOORDINATEBOUNDINGBOX2D, default_ctor) {
   GeoCoordinateBoundingBox2d empty;
-  ASSERT_FALSE(empty.is_valid());
+  ASSERT_FALSE(empty.isValid());
   ASSERT_FALSE(empty.contains(GeoCoordinate2d(Longitude(0.0), Latitude(0.0))));
 }
 
@@ -25,11 +25,11 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_standard_construction) {
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 
   {  // Upper Left / Lower Right Construction
@@ -38,11 +38,11 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_standard_construction) {
         GeoCoordinate2d(Longitude(180.0), Latitude(0.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 
   {  // Upper Right / Lower Left Construction
@@ -51,11 +51,11 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_standard_construction) {
         GeoCoordinate2d(Longitude(0.0), Latitude(90.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 
   {  // Lower Right / Upper Left Construction
@@ -64,11 +64,11 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_standard_construction) {
         GeoCoordinate2d(Longitude(0.0), Latitude(90.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 }
 
@@ -79,11 +79,10 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_linear_box_and_point) {
         GeoCoordinate2d(Longitude(0.0), Latitude(90.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(90.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        GeoCoordinate2d(Longitude(0.0), Latitude(90.0)), geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 
   {  // Vertical
@@ -92,11 +91,11 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_linear_box_and_point) {
         GeoCoordinate2d(Longitude(180.0), Latitude(0.0)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.0), Latitude(0.0)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(0.0)),
-        geo_box.upper_right());
-    EXPECT_TRUE(geo_box.is_valid());
+        geo_box.upperRight());
+    EXPECT_TRUE(geo_box.isValid());
   }
 
   {  // Point
@@ -104,7 +103,7 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, ctor_linear_box_and_point) {
         GeoCoordinate2d(Longitude(0.0), Latitude(0.0)),
         GeoCoordinate2d(Longitude(0.0), Latitude(0.0)));
 
-    EXPECT_TRUE(geo_box.is_valid());
+    EXPECT_TRUE(geo_box.isValid());
   }
 }
 
@@ -114,7 +113,7 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, contains_or_not) {
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)));
 
-    EXPECT_TRUE(geo_box.is_valid());
+    EXPECT_TRUE(geo_box.isValid());
 
     EXPECT_TRUE(
         geo_box.contains(GeoCoordinate2d(Longitude(0.0), Latitude(0.0))));
@@ -144,12 +143,12 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, contains_or_not) {
         GeoCoordinate2d(Longitude(0.1), Latitude(0.1)));
 
     EXPECT_EQ(
-        GeoCoordinate2d(Longitude(0.1), Latitude(0.1)), geo_box.lower_left());
+        GeoCoordinate2d(Longitude(0.1), Latitude(0.1)), geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    EXPECT_TRUE(geo_box.is_valid());
+    EXPECT_TRUE(geo_box.isValid());
 
     EXPECT_TRUE(
         geo_box.contains(GeoCoordinate2d(Longitude(90.0), Latitude(45.0))));
@@ -179,19 +178,19 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, grow_to_contain) {
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    geo_box.grow_to_contain(GeoCoordinate2d(Longitude(180.0), Latitude(90.0)));
+    geo_box.growToContain(GeoCoordinate2d(Longitude(180.0), Latitude(90.0)));
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(90.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
   }
 
   {
@@ -201,20 +200,19 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, grow_to_contain) {
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    geo_box.grow_to_contain(
-        GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)));
+    geo_box.growToContain(GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)));
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
   }
 
   {
@@ -224,20 +222,19 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, grow_to_contain) {
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    geo_box.grow_to_contain(
-        GeoCoordinate2d(Longitude(-180.0), Latitude(90.0)));
+    geo_box.growToContain(GeoCoordinate2d(Longitude(-180.0), Latitude(90.0)));
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-180.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(90.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
   }
 
   {
@@ -247,20 +244,19 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, grow_to_contain) {
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    geo_box.grow_to_contain(
-        GeoCoordinate2d(Longitude(180.0), Latitude(-90.0)));
+    geo_box.growToContain(GeoCoordinate2d(Longitude(180.0), Latitude(-90.0)));
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-90.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(180.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
   }
 
   {
@@ -270,19 +266,19 @@ TEST(GEOCOORDINATEBOUNDINGBOX2D, grow_to_contain) {
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
 
-    geo_box.grow_to_contain(GeoCoordinate2d(Longitude(0.0), Latitude(0.0)));
+    geo_box.growToContain(GeoCoordinate2d(Longitude(0.0), Latitude(0.0)));
 
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(-90.0), Latitude(-45.0)),
-        geo_box.lower_left());
+        geo_box.lowerLeft());
     EXPECT_EQ(
         GeoCoordinate2d(Longitude(90.0), Latitude(45.0)),
-        geo_box.upper_right());
+        geo_box.upperRight());
   }
 }
 }  // namespace quad_keys

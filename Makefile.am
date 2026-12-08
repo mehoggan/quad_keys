@@ -14,6 +14,7 @@ quad_keys_HEADERS = \
 	include/quad_keys/OsgeoSystem.h \
 	include/quad_keys/QuadKey.h \
 	include/quad_keys/QuadKeyTypes.h \
+	include/quad_keys/QuadTreeCell.h \
 	include/quad_keys/S2Cell.h \
 	include/quad_keys/S2Hilbert.h \
 	include/quad_keys/S2Projection.h \

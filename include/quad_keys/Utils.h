@@ -73,24 +73,24 @@ extern const double mercator_min_latitude;
 extern const double mercator_max_latitude;
 extern const double pi;
 
-void insert_vector_if_valid_and_unique(
+void insertVectorIfValidAndUnique(
     std::vector<QuadKey>& out_keys, const QuadKey& key);
 
-Latitude mercator_latitude_clamp(const Latitude& coords);
+Latitude mercatorLatitudeClamp(const Latitude& coords);
 
-double mercator_tangent_half_angle_formula(const Latitude& latitude);
+double mercatorTangentHalfAngleFormula(const Latitude& latitude);
 
-Latitude inverse_mercator_tangent_half_angle_formula(double radians);
+Latitude inverseMercatorTangentHalfAngleFormula(double radians);
 
-double degrees_to_radians(double degrees);
+double degreesToRadians(double degrees);
 
-double radians_to_degrees(double radians);
+double radiansToDegrees(double radians);
 
 std::uint8_t msb32(std::uint32_t x);
 
-std::uint64_t spread_by_1_bit(std::int64_t x);
+std::uint64_t spreadBy1Bit(std::int64_t x);
 
-std::int64_t compact_by_1_bit(std::int64_t x);
+std::int64_t compactBy1Bit(std::int64_t x);
 }  // namespace detail
 }  // namespace quad_keys
 

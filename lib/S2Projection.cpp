@@ -18,7 +18,7 @@ struct Point {
 
 // Which face a direction points at most directly: the axis its largest
 // component lies on, and the negative face if that component is negative.
-unsigned face_of(const Point& point) {
+unsigned faceOf(const Point& point) {
   const double abs_x = std::fabs(point.m_x);
   const double abs_y = std::fabs(point.m_y);
   const double abs_z = std::fabs(point.m_z);
@@ -37,7 +37,7 @@ unsigned face_of(const Point& point) {
 }
 
 // Where the direction crosses the plane of the face, as (u, v).
-void uv_from_point(unsigned face, const Point& p, double& u, double& v) {
+void uvFromPoint(unsigned face, const Point& p, double& u, double& v) {
   switch (face) {
     case 0:
       u = p.m_y / p.m_x;
@@ -67,7 +67,7 @@ void uv_from_point(unsigned face, const Point& p, double& u, double& v) {
 }
 
 // A direction through (u, v) on the plane of the face, not normalized.
-Point point_from_uv(unsigned face, double u, double v) {
+Point pointFromUv(unsigned face, double u, double v) {
   switch (face) {
     case 0:
       return {1.0, u, v};
@@ -85,41 +85,39 @@ Point point_from_uv(unsigned face, double u, double v) {
 }
 
 // The quadratic curve that evens out cell areas, and its inverse.
-double st_from_uv(double u) {
+double stFromUv(double u) {
   return u >= 0.0 ? 0.5 * std::sqrt(1.0 + 3.0 * u)
                   : 1.0 - 0.5 * std::sqrt(1.0 - 3.0 * u);
 }
 
-double uv_from_st(double s) {
+double uvFromSt(double s) {
   return s >= 0.5 ? (1.0 / 3.0) * (4.0 * s * s - 1.0)
                   : (1.0 / 3.0) * (1.0 - 4.0 * (1.0 - s) * (1.0 - s));
 }
 }  // namespace
 
-FaceCoordinate face_coordinate_from_geo(const GeoCoordinate2d& coordinate) {
+FaceCoordinate faceCoordinateFromGeo(const GeoCoordinate2d& coordinate) {
   const double longitude =
-      coordinate.get_longitude().val() / degrees_per_radian;
-  const double latitude = coordinate.get_latitude().val() / degrees_per_radian;
+      coordinate.getLongitude().val() / degrees_per_radian;
+  const double latitude = coordinate.getLatitude().val() / degrees_per_radian;
   const double horizontal = std::cos(latitude);
   const Point point = {
       horizontal * std::cos(longitude),
       horizontal * std::sin(longitude),
       std::sin(latitude)};
 
-  FaceCoordinate result = {face_of(point), 0.0, 0.0};
+  FaceCoordinate result = {faceOf(point), 0.0, 0.0};
   double u = 0.0;
   double v = 0.0;
-  uv_from_point(result.m_face, point, u, v);
-  result.m_s = st_from_uv(u);
-  result.m_t = st_from_uv(v);
+  uvFromPoint(result.m_face, point, u, v);
+  result.m_s = stFromUv(u);
+  result.m_t = stFromUv(v);
   return result;
 }
 
-GeoCoordinate2d geo_from_face_coordinate(const FaceCoordinate& coordinate) {
-  const Point point = point_from_uv(
-      coordinate.m_face,
-      uv_from_st(coordinate.m_s),
-      uv_from_st(coordinate.m_t));
+GeoCoordinate2d geoFromFaceCoordinate(const FaceCoordinate& coordinate) {
+  const Point point = pointFromUv(
+      coordinate.m_face, uvFromSt(coordinate.m_s), uvFromSt(coordinate.m_t));
   const double longitude = std::atan2(point.m_y, point.m_x);
   const double latitude =
       std::atan2(point.m_z, std::hypot(point.m_x, point.m_y));
@@ -128,7 +126,7 @@ GeoCoordinate2d geo_from_face_coordinate(const FaceCoordinate& coordinate) {
       Latitude(latitude * degrees_per_radian));
 }
 
-std::uint32_t leaf_index_from_st(double st) {
+std::uint32_t leafIndexFromSt(double st) {
   if (!(st > 0.0)) {
     return 0;
   }

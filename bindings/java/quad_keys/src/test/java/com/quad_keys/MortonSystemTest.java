@@ -70,31 +70,31 @@ public class MortonSystemTest {
     {
       QuadKey quadKey = new QuadKey(Type.Morton, 0, 1, (short)1);
       QuadKey ancestor = new QuadKey(Type.Morton, 0, 0, (short)0);
-      assertTrue(ancestor.equalTo(quadKey.get_ancestor((short)1)));
-      assertTrue(quadKey.get_parent().equalTo(quadKey.get_ancestor(
+      assertTrue(ancestor.equalTo(quadKey.getAncestor((short)1)));
+      assertTrue(quadKey.getParent().equalTo(quadKey.getAncestor(
         (short)1)));
     }
     {
       QuadKey quadKey = new QuadKey(Type.Morton, 0, 0, (short)1);
       QuadKey ancestor = new QuadKey(Type.Morton, 0, 0, (short)0);
-      assertTrue(ancestor.equalTo(quadKey.get_ancestor((short)1)));
-      assertTrue(quadKey.get_parent().equalTo(quadKey.get_ancestor(
+      assertTrue(ancestor.equalTo(quadKey.getAncestor((short)1)));
+      assertTrue(quadKey.getParent().equalTo(quadKey.getAncestor(
         (short)1)));
     }
     {
       QuadKey quadKey = new QuadKey(Type.Morton, 1, 1, (short)1);
       QuadKey ancestor = new QuadKey(Type.Morton, 0, 0, (short)0);
-      assertTrue(ancestor.equalTo(quadKey.get_ancestor((short)1)));
+      assertTrue(ancestor.equalTo(quadKey.getAncestor((short)1)));
     }
     {
       QuadKey quadKey = new QuadKey(Type.Morton, 1, 2, (short)1);
       QuadKey ancestor = new QuadKey(Type.Morton, 0, 1, (short)0);
-      assertTrue(ancestor.equalTo(quadKey.get_ancestor((short)1)));
+      assertTrue(ancestor.equalTo(quadKey.getAncestor((short)1)));
     }
     {
       QuadKey quadKey = new QuadKey(Type.Morton, 0, 2, (short)1);
       QuadKey ancestor = new QuadKey(Type.Morton, 0, 1, (short)0);
-      assertTrue(ancestor.equalTo(quadKey.get_ancestor((short)1)));
+      assertTrue(ancestor.equalTo(quadKey.getAncestor((short)1)));
     }
   }
 
@@ -116,7 +116,7 @@ public class MortonSystemTest {
   @Test
   public void get_siblings_test() {
     QuadKeysVector testKeys;
-    testKeys = new QuadKey(Type.Morton, 0, 0, (short)1).get_siblings();
+    testKeys = new QuadKey(Type.Morton, 0, 0, (short)1).getSiblings();
     assertEquals(3, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 1, 0, (short)1)));
@@ -124,7 +124,7 @@ public class MortonSystemTest {
       new QuadKey(Type.Morton, 1, 1, (short)1)));
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 1, (short)1)));
-    testKeys = new QuadKey(Type.Morton, 1, 3, (short)1).get_siblings();
+    testKeys = new QuadKey(Type.Morton, 1, 3, (short)1).getSiblings();
     assertEquals(3, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 1, 2, (short)1)));
@@ -138,10 +138,10 @@ public class MortonSystemTest {
   public void get_neighbors_test() {
     // Same as bing_system but just to be safe
     QuadKeysVector testKeys;
-    testKeys = new QuadKey().get_neighbors();
+    testKeys = new QuadKey().getNeighbors();
     assertTrue(testKeys.isEmpty());
 
-    testKeys = new QuadKey(Type.Morton, 0, 0, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 0, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 1, (short)2)));
@@ -154,7 +154,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 1, 7, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 0, 1, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 1, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 0, (short)2)));
@@ -167,7 +167,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 2, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 0, 2, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 2, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 1, (short)2)));
@@ -180,7 +180,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 3, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 0, 3, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 3, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 2, (short)2)));
@@ -193,7 +193,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 4, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 0, 0, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 0, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 1, (short)2)));
@@ -206,7 +206,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 0, 7, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 3, 1, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 3, 1, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 0, (short)2)));
@@ -219,7 +219,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 2, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 3, 2, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 3, 2, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 1, (short)2)));
@@ -232,7 +232,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 3, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 3, 3, (short)2).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 3, 3, (short)2).getNeighbors();
     assertEquals(5, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 2, (short)2)));
@@ -245,7 +245,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 4, (short)2)));
 
-    testKeys = new QuadKey(Type.Morton, 4, 7, (short)3).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 4, 7, (short)3).getNeighbors();
     assertEquals(8, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 7, (short)3)));
@@ -264,7 +264,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 8, (short)3)));
 
-    testKeys = new QuadKey(Type.Morton, 4, 0, (short)3).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 4, 0, (short)3).getNeighbors();
     assertEquals(8, testKeys.size());
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 0, (short)3)));
@@ -283,7 +283,7 @@ public class MortonSystemTest {
     assertTrue(vectorContains(testKeys,
       new QuadKey(Type.Morton, 3, 15, (short)3)));
 
-    testKeys = new QuadKey(Type.Morton, 0, 0, (short)0).get_neighbors();
+    testKeys = new QuadKey(Type.Morton, 0, 0, (short)0).getNeighbors();
     assertEquals(0, testKeys.size());
   }
 
@@ -293,214 +293,214 @@ public class MortonSystemTest {
     // O ==> Used but never set
     // (0,1) ==> Binary digits
     QuadKey quadKey = new QuadKey(Type.Morton, 0, 0, (short)0);
-    String fmt = quadKey.to_internal_string();
+    String fmt = quadKey.toInternalString();
     assertEquals("65537", fmt); // XXXX XXXX XXXX XXX1 XXXX XXXX XXXX XXO1
-    QuadKey quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    QuadKey quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 1, (short)0);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("65536", fmt); // XXXX XXXX XXXX XXX1 XXXX XXXX XXXX XXO0
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 0, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131078", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O110
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 1, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131079", fmt); // XXXX XXXX XXXX XX1O OOOO OOOO OOOO O111
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 2, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131074", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O010
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 3, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131075", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O011
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 0, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131076", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O100
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 1, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131077", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O101
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 2, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131072", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O000
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 3, (short)1);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("131073", fmt); // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O001
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 0, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262168", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1000
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 1, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262169", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1001
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 2, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262172", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1100
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 3, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262173", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1101
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 4, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262152", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1000
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 5, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262153", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1001
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 6, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262156", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1100
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 0, 7, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262157", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1101
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 0, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262170", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1010
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 1, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262171", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1011
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 2, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262174", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1110
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 3, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262175", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1111
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 4, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262154", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1010
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 5, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262155", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1011
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 6, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262158", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1110
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 1, 7, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262159", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1111
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 0, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262160", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0000
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 1, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262161", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0001
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 2, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262164", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0100
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 3, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262165", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0101
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 4, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262144", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0000
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 5, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262145", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0001
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 6, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262148", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0100
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 2, 7, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262149", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0101
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 0, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262162", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0010
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 1, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262163", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0011
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 2, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262166", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0110
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 3, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262167", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0111
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 4, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262146", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0010
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 5, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262147", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0011
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 6, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262150", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0110
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
     quadKey = new QuadKey(Type.Morton, 3, 7, (short)2);
-    fmt = quadKey.to_internal_string();
+    fmt = quadKey.toInternalString();
     assertEquals("262151", fmt); // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0111
-    quadKeyBack = QuadKey.from_internal_string(Type.Morton, fmt);
+    quadKeyBack = QuadKey.fromInternalString(Type.Morton, fmt);
     assertTrue(quadKey.equalTo(quadKeyBack));
   }
 
@@ -509,73 +509,73 @@ public class MortonSystemTest {
     QuadKey quadKey;
     GeoCoordinateBoundingBox2d bbox = new GeoCoordinateBoundingBox2d();
     quadKey = new QuadKey(Type.Morton, 0, 0, (short)0);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(-0.1), new Latitude(+90.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 0, 1, (short)0);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+90.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 0, 0, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(-90.0), new Latitude(+0.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 0, 1, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-90.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+0.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 0, 2, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+90.0), new Latitude(+0.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 0, 3, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+90.0), new Latitude(-90.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+0.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 1, 0, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-180.0), new Latitude(+0.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(-90.0), new Latitude(+90.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 1, 1, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(-90.0), new Latitude(+0.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+90.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 1, 2, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+0.0), new Latitude(+0.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+90.0), new Latitude(+90.0)), 1e-4));
 
     quadKey = new QuadKey(Type.Morton, 1, 3, (short)1);
-    quadKey.get_geo_coordinate_bounds2d(bbox);
-    assertTrue(bbox.lower_left().near(new GeoCoordinate2d(
+    quadKey.getGeoCoordinateBounds2d(bbox);
+    assertTrue(bbox.lowerLeft().near(new GeoCoordinate2d(
       new Longitude(+90.0), new Latitude(+0.0)), 1e-4));
-    assertTrue(bbox.upper_right().near(new GeoCoordinate2d(
+    assertTrue(bbox.upperRight().near(new GeoCoordinate2d(
       new Longitude(+180.0), new Latitude(+90.0)), 1e-4));
   }
 
@@ -586,195 +586,195 @@ public class MortonSystemTest {
     { // West
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(-0.1), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.Morton,
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.Morton,
         coords, depth);
-      assertEquals("65537", mortonKey.to_internal_string());
+      assertEquals("65537", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.Morton,
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.Morton,
         coords, depth);
-      assertEquals("65537", mortonKey.to_internal_string());
+      assertEquals("65537", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.Morton,
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.Morton,
         coords, depth);
-      assertEquals("65537", mortonKey.to_internal_string());
+      assertEquals("65537", mortonKey.toInternalString());
       GeoCoordinateBoundingBox2d actual =
         new GeoCoordinateBoundingBox2d();
-      mortonKey.get_geo_coordinate_bounds2d(actual);
-      assertTrue(new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-90.0)).near(actual.lower_left(), 1));
-      assertTrue(new GeoCoordinate2d(new Longitude(-0.1), new Latitude(+90.0)).near(actual.upper_right(), 1));
+      mortonKey.getGeoCoordinateBounds2d(actual);
+      assertTrue(new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-90.0)).near(actual.lowerLeft(), 1));
+      assertTrue(new GeoCoordinate2d(new Longitude(-0.1), new Latitude(+90.0)).near(actual.upperRight(), 1));
     }
     { // East
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(0.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(Type.Morton,
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.Morton,
         coords, depth);
-      assertEquals("65536", mortonKey.to_internal_string());
+      assertEquals("65536", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("65536", mortonKey.to_internal_string());
+      assertEquals("65536", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("65536", mortonKey.to_internal_string());
+      assertEquals("65536", mortonKey.toInternalString());
       GeoCoordinateBoundingBox2d actual =
         new GeoCoordinateBoundingBox2d();
-      mortonKey.get_geo_coordinate_bounds2d(actual);
-      assertTrue(new GeoCoordinate2d(new Longitude(+0.0), new Latitude(-90.0)).near(actual.lower_left(), 1));
-      assertTrue(new GeoCoordinate2d(new Longitude(+180.0), new Latitude(+90.0)).near(actual.upper_right(), 1));
+      mortonKey.getGeoCoordinateBounds2d(actual);
+      assertTrue(new GeoCoordinate2d(new Longitude(+0.0), new Latitude(-90.0)).near(actual.lowerLeft(), 1));
+      assertTrue(new GeoCoordinate2d(new Longitude(+180.0), new Latitude(+90.0)).near(actual.upperRight(), 1));
     }
     depth = 1;
     { // 0x6
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131078", mortonKey.to_internal_string());
+      assertEquals("131078", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131078", mortonKey.to_internal_string());
+      assertEquals("131078", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.1), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131078", mortonKey.to_internal_string());
+      assertEquals("131078", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.1), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131078", mortonKey.to_internal_string());
+      assertEquals("131078", mortonKey.toInternalString());
     }
     { // 0x7
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(-90.0), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131079", mortonKey.to_internal_string());
+      assertEquals("131079", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131079", mortonKey.to_internal_string());
+      assertEquals("131079", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-0.1), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131079", mortonKey.to_internal_string());
+      assertEquals("131079", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-0.1), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131079", mortonKey.to_internal_string());
+      assertEquals("131079", mortonKey.toInternalString());
     }
     { // 0x2
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(0.0), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131074", mortonKey.to_internal_string());
+      assertEquals("131074", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(0.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131074", mortonKey.to_internal_string());
+      assertEquals("131074", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131074", mortonKey.to_internal_string());
+      assertEquals("131074", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.0), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131074", mortonKey.to_internal_string());
+      assertEquals("131074", mortonKey.toInternalString());
     }
     { // 0x3
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(90.1), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131075", mortonKey.to_internal_string());
+      assertEquals("131075", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.1), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131075", mortonKey.to_internal_string());
+      assertEquals("131075", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(-90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131075", mortonKey.to_internal_string());
+      assertEquals("131075", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(-0.1));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131075", mortonKey.to_internal_string());
+      assertEquals("131075", mortonKey.toInternalString());
     }
     { // 0x4
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131076", mortonKey.to_internal_string());
+      assertEquals("131076", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-180.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, coords, depth);
-      assertEquals("131076", mortonKey.to_internal_string());
+      assertEquals("131076", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.1), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131076", mortonKey.to_internal_string());
+      assertEquals("131076", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.1), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131076", mortonKey.to_internal_string());
+      assertEquals("131076", mortonKey.toInternalString());
     }
     { // 0x5
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(-90.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131077", mortonKey.to_internal_string());
+      assertEquals("131077", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-90.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131077", mortonKey.to_internal_string());
+      assertEquals("131077", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-0.1), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131077", mortonKey.to_internal_string());
+      assertEquals("131077", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(-0.1), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131077", mortonKey.to_internal_string());
+      assertEquals("131077", mortonKey.toInternalString());
     }
     { // 0x0
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(0.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131072", mortonKey.to_internal_string());
+      assertEquals("131072", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(0.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131072", mortonKey.to_internal_string());
+      assertEquals("131072", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131072", mortonKey.to_internal_string());
+      assertEquals("131072", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131072", mortonKey.to_internal_string());
+      assertEquals("131072", mortonKey.toInternalString());
     }
     { // 0x1
       QuadKey mortonKey;
       coords = new GeoCoordinate2d(new Longitude(90.1), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131073", mortonKey.to_internal_string());
+      assertEquals("131073", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(90.1), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131073", mortonKey.to_internal_string());
+      assertEquals("131073", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(0.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131073", mortonKey.to_internal_string());
+      assertEquals("131073", mortonKey.toInternalString());
       coords = new GeoCoordinate2d(new Longitude(180.0), new Latitude(90.0));
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, coords, depth);
-      assertEquals("131073", mortonKey.to_internal_string());
+      assertEquals("131073", mortonKey.toInternalString());
     }
     depth = 2;
     List<Pair<GeoCoordinateBoundingBox2d, String>> tests =
@@ -943,32 +943,32 @@ public class MortonSystemTest {
 
     for (Pair<GeoCoordinateBoundingBox2d, String> pair : tests) {
       GeoCoordinateBoundingBox2d bbox = pair.first();
-      GeoCoordinate2d ll = new GeoCoordinate2d(bbox.lower_left());
+      GeoCoordinate2d ll = new GeoCoordinate2d(bbox.lowerLeft());
       GeoCoordinate2d lr = new GeoCoordinate2d(
-        bbox.upper_right().get_longitude(),
-        bbox.lower_left().get_latitude());
-      GeoCoordinate2d ur = new GeoCoordinate2d(bbox.upper_right());
+        bbox.upperRight().getLongitude(),
+        bbox.lowerLeft().getLatitude());
+      GeoCoordinate2d ur = new GeoCoordinate2d(bbox.upperRight());
       GeoCoordinate2d ul = new GeoCoordinate2d(
-        bbox.lower_left().get_longitude(),
-        bbox.upper_right().get_latitude());
+        bbox.lowerLeft().getLongitude(),
+        bbox.upperRight().getLatitude());
       QuadKey mortonKey;
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, ll, depth);
-      assertEquals(pair.second(), mortonKey.to_internal_string());
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals(pair.second(), mortonKey.toInternalString());
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, lr, depth);
-      assertEquals(pair.second(), mortonKey.to_internal_string());
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals(pair.second(), mortonKey.toInternalString());
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, ur, depth);
-      assertEquals(pair.second(), mortonKey.to_internal_string());
-      mortonKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      assertEquals(pair.second(), mortonKey.toInternalString());
+      mortonKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
         Type.Morton, ul, depth);
-      assertEquals(pair.second(), mortonKey.to_internal_string());
+      assertEquals(pair.second(), mortonKey.toInternalString());
       GeoCoordinateBoundingBox2d actual =
         new GeoCoordinateBoundingBox2d();
-      mortonKey.get_geo_coordinate_bounds2d(actual);
-      assertTrue(ll.near(actual.lower_left(), 1));
-      assertTrue(ur.near(actual.upper_right(), 1));
+      mortonKey.getGeoCoordinateBounds2d(actual);
+      assertTrue(ll.near(actual.lowerLeft(), 1));
+      assertTrue(ur.near(actual.upperRight(), 1));
     }
   }
 
@@ -990,7 +990,7 @@ public class MortonSystemTest {
 
     for (Pair<GeoCoordinateBoundingBox2d, QuadKeysVector> pair : tests) {
       QuadKeysVector actual;
-      actual = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      actual = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.Morton, pair.first(), (short)0);
       assertEquals(pair.second().size(), actual.size());
       for (int i = 0; i < actual.size(); ++i) {
@@ -1083,7 +1083,7 @@ public class MortonSystemTest {
 
     for (Pair<GeoCoordinateBoundingBox2d, QuadKeysVector> pair : tests) {
       QuadKeysVector actual;
-      actual = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      actual = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.Morton, pair.first(), (short)1);
       assertEquals(pair.second().size(), actual.size());
       for (int i = 0; i < actual.size(); ++i) {
@@ -1114,7 +1114,7 @@ public class MortonSystemTest {
       test.second().add(new QuadKey(Type.Morton, 2, 4, (short)2));
 
       QuadKeysVector actual;
-      actual = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+      actual = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
         Type.Morton, test.first(), (short)2);
       assertEquals(test.second().size(), actual.size());
       for (int i = 0; i < actual.size(); ++i) {
@@ -1132,9 +1132,9 @@ public class MortonSystemTest {
       int tile = 8428778 | (1 << (data.first() + 16));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 13,
@@ -1143,9 +1143,9 @@ public class MortonSystemTest {
       int tile = 86924190 | (1 << (data.first() + 16));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(Type.Morton,
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(Type.Morton,
           data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 13,
@@ -1154,9 +1154,9 @@ public class MortonSystemTest {
       int tile = 130726287 | (1 << (data.first() + 16));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 13,
@@ -1165,9 +1165,9 @@ public class MortonSystemTest {
       int tile = 63372939 | (1 << (data.first() + 16));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 13,
@@ -1175,9 +1175,9 @@ public class MortonSystemTest {
                       new Latitude(+51.50300000000000)));
       int tile = 8521770 | (1 << (data.first() + 16));
       String ss = "" + tile;
-      QuadKey mortonQuadKey = QuadKey.get_key_from_longitude_latitude_at_depth(
+      QuadKey mortonQuadKey = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
       Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 13,
@@ -1186,9 +1186,9 @@ public class MortonSystemTest {
       int tile = 84148305 | (1 << (data.first() + 16));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1197,9 +1197,9 @@ public class MortonSystemTest {
       int tile = 131699 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1208,9 +1208,9 @@ public class MortonSystemTest {
       int tile = 1358190 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1219,9 +1219,9 @@ public class MortonSystemTest {
       int tile = 2042598 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1230,9 +1230,9 @@ public class MortonSystemTest {
       int tile = 990202 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1241,9 +1241,9 @@ public class MortonSystemTest {
       int tile = 133152 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
     {
       Pair<Short, GeoCoordinate2d> data = new Pair<>((short) 10,
@@ -1252,9 +1252,9 @@ public class MortonSystemTest {
       int tile = 1314817 | (1 << (16 + data.first()));
       String ss = "" + tile;
       QuadKey mortonQuadKey =
-        QuadKey.get_key_from_longitude_latitude_at_depth(
+        QuadKey.getKeyFromLongitudeLatitudeAtDepth(
           Type.Morton, data.second(), data.first());
-      assertEquals(ss, mortonQuadKey.to_internal_string());
+      assertEquals(ss, mortonQuadKey.toInternalString());
     }
   }
 }

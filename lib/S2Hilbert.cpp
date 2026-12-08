@@ -18,7 +18,7 @@ constexpr int canonical_order[4] = {0, 1, 3, 2};
 constexpr int orientation_change[4] = {
     swap_flag, 0, 0, swap_flag | invert_flag};
 
-constexpr int apply_orientation(int ij, int orientation) {
+constexpr int applyOrientation(int ij, int orientation) {
   if ((orientation & swap_flag) != 0) {
     ij = ((ij & 1) << 1) | (ij >> 1);
   }
@@ -29,52 +29,52 @@ constexpr int apply_orientation(int ij, int orientation) {
 }
 
 // The child at the given number along the curve, as ij.
-constexpr int child_ij(int orientation, int number) {
-  return apply_orientation(canonical_order[number], orientation);
+constexpr int childIj(int orientation, int number) {
+  return applyOrientation(canonical_order[number], orientation);
 }
 
 // The number along the curve of the child at ij.
-constexpr int child_number(int orientation, int ij) {
+constexpr int childNumber(int orientation, int ij) {
   for (int number = 0; number < 4; ++number) {
-    if (child_ij(orientation, number) == ij) {
+    if (childIj(orientation, number) == ij) {
       return number;
     }
   }
   return 0;
 }
 
-constexpr int starting_orientation(unsigned face) {
+constexpr int startingOrientation(unsigned face) {
   return static_cast<int>(face & 1u) * swap_flag;
 }
 }  // namespace
 
-std::uint64_t position_from_ij(
+std::uint64_t positionFromIj(
     unsigned face, std::uint32_t i, std::uint32_t j, unsigned level) {
-  int orientation = starting_orientation(face);
+  int orientation = startingOrientation(face);
   std::uint64_t position = 0;
   for (unsigned bit = level; bit > 0; --bit) {
     const unsigned shift = bit - 1;
     const int ij = static_cast<int>(((i >> shift) & 1u) << 1) |
         static_cast<int>((j >> shift) & 1u);
-    const int number = child_number(orientation, ij);
+    const int number = childNumber(orientation, ij);
     position = (position << 2) | static_cast<std::uint64_t>(number);
     orientation ^= orientation_change[number];
   }
   return position;
 }
 
-void ij_from_position(
+void ijFromPosition(
     unsigned face,
     std::uint64_t position,
     unsigned level,
     std::uint32_t& out_i,
     std::uint32_t& out_j) {
-  int orientation = starting_orientation(face);
+  int orientation = startingOrientation(face);
   std::uint32_t i = 0;
   std::uint32_t j = 0;
   for (unsigned bit = level; bit > 0; --bit) {
     const int number = static_cast<int>((position >> (2 * (bit - 1))) & 3u);
-    const int ij = child_ij(orientation, number);
+    const int ij = childIj(orientation, number);
     i = (i << 1) | static_cast<std::uint32_t>(ij >> 1);
     j = (j << 1) | static_cast<std::uint32_t>(ij & 1);
     orientation ^= orientation_change[number];

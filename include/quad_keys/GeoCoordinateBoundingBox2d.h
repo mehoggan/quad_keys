@@ -16,17 +16,17 @@ public:
       const GeoCoordinate2d& coordinate0, const GeoCoordinate2d& coordinate1);
 
   bool contains(const GeoCoordinate2d& coordinate) const;
-  void grow_to_contain(const GeoCoordinate2d& coordinate);
+  void growToContain(const GeoCoordinate2d& coordinate);
 
-  const GeoCoordinate2d& lower_left() const { return m_lower_left; }
-  const GeoCoordinate2d& upper_right() const { return m_upper_right; }
-  const GeoCoordinate2d upper_left() const {
+  const GeoCoordinate2d& lowerLeft() const { return m_lower_left; }
+  const GeoCoordinate2d& upperRight() const { return m_upper_right; }
+  const GeoCoordinate2d upperLeft() const {
     return GeoCoordinate2d(
-        m_lower_left.get_longitude(), m_upper_right.get_latitude());
+        m_lower_left.getLongitude(), m_upper_right.getLatitude());
   }
-  const GeoCoordinate2d lower_right() const {
+  const GeoCoordinate2d lowerRight() const {
     return GeoCoordinate2d(
-        m_upper_right.get_longitude(), m_lower_left.get_latitude());
+        m_upper_right.getLongitude(), m_lower_left.getLatitude());
   }
   bool operator==(const GeoCoordinateBoundingBox2d& rhs) const {
     return (
@@ -38,7 +38,7 @@ public:
     return out << "[" << obj.m_lower_left << "," << obj.m_upper_right << "]";
   }
 
-  bool is_valid() const;
+  bool isValid() const;
 };
 }  // namespace quad_keys
 #endif  // QUAD_KEYS_GEOCOORDINATEBOUNDINGBOX2D_H

@@ -37,25 +37,25 @@ class TestMortonSystem(unittest.TestCase):
         """Gets the ancestor up the tree according to a delta provided."""
         qk = QuadKey(Type_Morton, 0, 1, 1)
         ancestor = QuadKey(Type_Morton, 0, 0, 0)
-        self.assertEqual(ancestor, qk.get_ancestor(1))
-        self.assertEqual(qk.get_parent(), qk.get_ancestor(1))
+        self.assertEqual(ancestor, qk.getAncestor(1))
+        self.assertEqual(qk.getParent(), qk.getAncestor(1))
 
         qk = QuadKey(Type_Morton, 0, 0, 1)
         ancestor = QuadKey(Type_Morton, 0, 0, 0)
-        self.assertEqual(ancestor, qk.get_ancestor(1))
-        self.assertEqual(qk.get_parent(), qk.get_ancestor(1))
+        self.assertEqual(ancestor, qk.getAncestor(1))
+        self.assertEqual(qk.getParent(), qk.getAncestor(1))
 
         qk = QuadKey(Type_Morton, 1, 1, 1)
         ancestor = QuadKey(Type_Morton, 0, 0, 0)
-        self.assertEqual(ancestor, qk.get_ancestor(1))
+        self.assertEqual(ancestor, qk.getAncestor(1))
 
         qk = QuadKey(Type_Morton, 1, 2, 1)
         ancestor = QuadKey(Type_Morton, 0, 1, 0)
-        self.assertEqual(ancestor, qk.get_ancestor(1))
+        self.assertEqual(ancestor, qk.getAncestor(1))
 
         qk = QuadKey(Type_Morton, 0, 3, 1)
         ancestor = QuadKey(Type_Morton, 0, 1, 0)
-        self.assertEqual(ancestor, qk.get_ancestor(1))
+        self.assertEqual(ancestor, qk.getAncestor(1))
 
     def test_get_child(self):
         """Get a single child NE, SE, NW, SW."""
@@ -71,12 +71,12 @@ class TestMortonSystem(unittest.TestCase):
 
     def test_get_siblings(self):
         """Test to get siblings of a given QuadKey."""
-        quad_keys = QuadKey(Type_Morton, 0, 0, 1).get_siblings()
+        quad_keys = QuadKey(Type_Morton, 0, 0, 1).getSiblings()
         self.assertEqual(3, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 1, 0, 1) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 1, 1) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 1, 1) in quad_keys)
-        quad_keys = QuadKey(Type_Morton, 1, 3, 1).get_siblings()
+        quad_keys = QuadKey(Type_Morton, 1, 3, 1).getSiblings()
         self.assertEqual(3, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 1, 2, 1) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 2, 1) in quad_keys)
@@ -85,10 +85,10 @@ class TestMortonSystem(unittest.TestCase):
     def test_get_neighbors(self):  # noqa E501  # pylint: disable = too-many-statements
         """Test to get the neighbors of a given quadquad_QuadKey."""
         # Same as bing_system but just to be safe
-        quad_keys = QuadKey().get_neighbors()
+        quad_keys = QuadKey().getNeighbors()
         self.assertTrue(quad_keys.empty())
 
-        quad_keys = QuadKey(Type_Morton, 0, 0, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 0, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 0, 1, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 1, 2) in quad_keys)
@@ -96,7 +96,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 0, 7, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 7, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 0, 1, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 1, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 0, 0, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 0, 2) in quad_keys)
@@ -104,7 +104,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 1, 2, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 2, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 0, 2, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 2, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 0, 1, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 1, 2) in quad_keys)
@@ -112,7 +112,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 1, 3, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 3, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 0, 3, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 3, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 0, 2, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 2, 2) in quad_keys)
@@ -120,7 +120,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 1, 4, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 4, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 0, 0, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 0, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 0, 1, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 1, 1, 2) in quad_keys)
@@ -128,7 +128,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 1, 7, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 0, 7, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 3, 1, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 3, 1, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 3, 0, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 2, 0, 2) in quad_keys)
@@ -136,7 +136,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 2, 2, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 2, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 3, 2, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 3, 2, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 3, 1, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 2, 1, 2) in quad_keys)
@@ -144,7 +144,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 2, 3, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 3, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 3, 3, 2).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 3, 3, 2).getNeighbors()
         self.assertEqual(5, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 3, 2, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 2, 2, 2) in quad_keys)
@@ -152,7 +152,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 2, 4, 2) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 4, 2) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 4, 7, 3).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 4, 7, 3).getNeighbors()
         self.assertEqual(8, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 3, 7, 3) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 6, 3) in quad_keys)
@@ -163,7 +163,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 4, 8, 3) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 8, 3) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 4, 0, 3).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 4, 0, 3).getNeighbors()
         self.assertEqual(8, quad_keys.size())
         self.assertTrue(QuadKey(Type_Morton, 3, 0, 3) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 1, 3) in quad_keys)
@@ -174,7 +174,7 @@ class TestMortonSystem(unittest.TestCase):
         self.assertTrue(QuadKey(Type_Morton, 4, 15, 3) in quad_keys)
         self.assertTrue(QuadKey(Type_Morton, 3, 15, 3) in quad_keys)
 
-        quad_keys = QuadKey(Type_Morton, 0, 0, 0).get_neighbors()
+        quad_keys = QuadKey(Type_Morton, 0, 0, 0).getNeighbors()
         self.assertEqual(0, quad_keys.size())
 
     def test_to_string_from_string(self):  # noqa E501  # pylint: disable = too-many-statements
@@ -183,297 +183,297 @@ class TestMortonSystem(unittest.TestCase):
         # O ==> Used but never set
         # (0,1) ==> Binary digits
         qk = QuadKey(Type_Morton, 0, 0, 0)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("65537",
                          fmt)  # ... XXXX XXXX XXX1 XXXX XXXX XXXX XXO1
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 1, 0)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("65536",
                          fmt)  # ... XXXX XXXX XXX1 XXXX XXXX XXXX XXO0
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 0, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131078",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O110
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 1, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131079",
                          fmt)  # ... XXXX XXXX XX1O OOOO OOOO OOOO O111
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 2, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131074",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O010
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 3, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131075",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O011
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 0, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131076",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O100
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 1, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131077",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O101
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 2, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131072",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O000
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 3, 1)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("131073",
                          fmt)  # ... XXXX XXXX XX1X XXXX XXXX XXXX O001
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 0, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262168",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1000
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 1, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262169",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1001
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 2, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262172",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1100
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 3, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262173",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1101
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 4, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262152",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1000
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 5, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262153",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1001
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 6, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262156",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1100
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 0, 7, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262157",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1101
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 0, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262170",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1010
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 1, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262171",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1011
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 2, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262174",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1110
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 3, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262175",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 1111
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 4, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262154",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1010
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 5, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262155",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1011
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 6, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262158",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1110
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 1, 7, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262159",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 1111
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 0, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262160",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0000
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 1, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262161",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0001
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 2, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262164",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0100
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 3, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262165",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0101
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 4, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262144",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0000
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 5, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262145",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0001
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 6, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262148",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0100
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 2, 7, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262149",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0101
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 0, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262162",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0010
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 1, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262163",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0011
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 2, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262166",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0110
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 3, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262167",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO1 0111
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 4, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262146",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0010
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 5, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262147",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0011
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 6, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262150",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0110
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
         qk = QuadKey(Type_Morton, 3, 7, 2)
-        fmt = qk.to_internal_string()
+        fmt = qk.toInternalString()
         self.assertEqual("262151",
                          fmt)  # ... XXXX XXXX X1XX XXXX XXXX XXO0 0111
-        quad_key_back = QuadKey.from_internal_string(Type_Morton, fmt)
+        quad_key_back = QuadKey.fromInternalString(Type_Morton, fmt)
         self.assertEqual(qk, quad_key_back)
 
     def test_get_geo_coordinate_bounds_2d(self):
@@ -481,73 +481,73 @@ class TestMortonSystem(unittest.TestCase):
         bbox = GeoCoordinateBoundingBox2d()
 
         qk = QuadKey(Type_Morton, 0, 0, 0)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(-180.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(-0.1), Latitude(+90.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 0, 1, 0)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(+0.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+180.0), Latitude(+90.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 0, 0, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(-180.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(-90.0), Latitude(+0.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 0, 1, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(-90.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+0.0), Latitude(+0.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 0, 2, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(+0.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+90.0), Latitude(+0.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 0, 3, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(+90.0), Latitude(-90.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+180.0), Latitude(+0.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 1, 0, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(-180.0), Latitude(+0.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(-90.0), Latitude(+90.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 1, 1, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(-90.0), Latitude(+0.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+0.0), Latitude(+90.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 1, 2, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(+0.0), Latitude(+0.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+90.0), Latitude(+90.0)), 1e-4))
 
         qk = QuadKey(Type_Morton, 1, 3, 1)
-        qk.get_geo_coordinate_bounds2d(bbox)
-        self.assertTrue(bbox.lower_left().near(GeoCoordinate2d(
+        qk.getGeoCoordinateBounds2d(bbox)
+        self.assertTrue(bbox.lowerLeft().near(GeoCoordinate2d(
             Longitude(+90.0), Latitude(+0.0)), 1e-4))
-        self.assertTrue(bbox.upper_right().near(GeoCoordinate2d(
+        self.assertTrue(bbox.upperRight().near(GeoCoordinate2d(
             Longitude(+180.0), Latitude(+90.0)), 1e-4))
 
     def test_get_key_from_longitude_latitude_at_depth_to_bounds(self):  # noqa E501  # pylint: disable = too-many-statements
@@ -557,184 +557,184 @@ class TestMortonSystem(unittest.TestCase):
         depth = 0
 
         coords = GeoCoordinate2d(Longitude(-0.1), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65537", qk.to_internal_string())
+        self.assertEqual("65537", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65537", qk.to_internal_string())
+        self.assertEqual("65537", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65537", qk.to_internal_string())
+        self.assertEqual("65537", qk.toInternalString())
         actual = GeoCoordinateBoundingBox2d()
-        qk.get_geo_coordinate_bounds2d(actual)
+        qk.getGeoCoordinateBounds2d(actual)
         self.assertTrue(GeoCoordinate2d(Longitude(-180.0),
                                         Latitude(-90.0)).near(
-            actual.lower_left(), 1))
+            actual.lowerLeft(), 1))
         self.assertTrue(GeoCoordinate2d(Longitude(-0.1),
                                         Latitude(+90.0)).near(
-            actual.upper_right(), 1))
+            actual.upperRight(), 1))
 
         coords = GeoCoordinate2d(Longitude(0.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65536", qk.to_internal_string())
+        self.assertEqual("65536", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65536", qk.to_internal_string())
+        self.assertEqual("65536", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("65536", qk.to_internal_string())
+        self.assertEqual("65536", qk.toInternalString())
         actual = GeoCoordinateBoundingBox2d()
-        qk.get_geo_coordinate_bounds2d(actual)
+        qk.getGeoCoordinateBounds2d(actual)
         self.assertTrue(GeoCoordinate2d(Longitude(+0.0),
                                         Latitude(-90.0)).near(
-            actual.lower_left(), 1))
+            actual.lowerLeft(), 1))
         self.assertTrue(GeoCoordinate2d(Longitude(+180.0),
                                         Latitude(+90.0)).near(
-            actual.upper_right(), 1))
+            actual.upperRight(), 1))
 
         depth = 1
 
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131078", qk.to_internal_string())
+        self.assertEqual("131078", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131078", qk.to_internal_string())
+        self.assertEqual("131078", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.1), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131078", qk.to_internal_string())
+        self.assertEqual("131078", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.1), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131078", qk.to_internal_string())
+        self.assertEqual("131078", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(-90.0), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131079", qk.to_internal_string())
+        self.assertEqual("131079", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131079", qk.to_internal_string())
+        self.assertEqual("131079", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-0.1), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131079", qk.to_internal_string())
+        self.assertEqual("131079", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-0.1), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131079", qk.to_internal_string())
+        self.assertEqual("131079", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(0.0), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131074", qk.to_internal_string())
+        self.assertEqual("131074", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(0.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131074", qk.to_internal_string())
+        self.assertEqual("131074", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131074", qk.to_internal_string())
+        self.assertEqual("131074", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.0), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131074", qk.to_internal_string())
+        self.assertEqual("131074", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(90.1), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131075", qk.to_internal_string())
+        self.assertEqual("131075", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.1), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131075", qk.to_internal_string())
+        self.assertEqual("131075", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(-90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131075", qk.to_internal_string())
+        self.assertEqual("131075", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(-0.1))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131075", qk.to_internal_string())
+        self.assertEqual("131075", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131076", qk.to_internal_string())
+        self.assertEqual("131076", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-180.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131076", qk.to_internal_string())
+        self.assertEqual("131076", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.1), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131076", qk.to_internal_string())
+        self.assertEqual("131076", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.1), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131076", qk.to_internal_string())
+        self.assertEqual("131076", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(-90.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131077", qk.to_internal_string())
+        self.assertEqual("131077", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-90.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131077", qk.to_internal_string())
+        self.assertEqual("131077", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-0.1), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131077", qk.to_internal_string())
+        self.assertEqual("131077", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(-0.1), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131077", qk.to_internal_string())
+        self.assertEqual("131077", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(0.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131072", qk.to_internal_string())
+        self.assertEqual("131072", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(0.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131072", qk.to_internal_string())
+        self.assertEqual("131072", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131072", qk.to_internal_string())
+        self.assertEqual("131072", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131072", qk.to_internal_string())
+        self.assertEqual("131072", qk.toInternalString())
 
         coords = GeoCoordinate2d(Longitude(90.1), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131073", qk.to_internal_string())
+        self.assertEqual("131073", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(90.1), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131073", qk.to_internal_string())
+        self.assertEqual("131073", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(0.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131073", qk.to_internal_string())
+        self.assertEqual("131073", qk.toInternalString())
         coords = GeoCoordinate2d(Longitude(180.0), Latitude(90.0))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, coords, depth)
-        self.assertEqual("131073", qk.to_internal_string())
+        self.assertEqual("131073", qk.toInternalString())
 
         tests = [
             [GeoCoordinateBoundingBox2d(
@@ -870,28 +870,28 @@ class TestMortonSystem(unittest.TestCase):
 
         for lst in tests:
             bbox = lst[0]
-            ll = GeoCoordinate2d(bbox.lower_left())
-            lr = GeoCoordinate2d(bbox.upper_right().get_longitude(),
-                                 bbox.lower_left().get_latitude())
-            ur = GeoCoordinate2d(bbox.upper_right())
-            ul = GeoCoordinate2d(bbox.lower_left().get_longitude(),
-                                 bbox.upper_right().get_latitude())
-            qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+            ll = GeoCoordinate2d(bbox.lowerLeft())
+            lr = GeoCoordinate2d(bbox.upperRight().getLongitude(),
+                                 bbox.lowerLeft().getLatitude())
+            ur = GeoCoordinate2d(bbox.upperRight())
+            ul = GeoCoordinate2d(bbox.lowerLeft().getLongitude(),
+                                 bbox.upperRight().getLatitude())
+            qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
                 Type_Morton, ll, depth)
-            self.assertEqual(lst[1], qk.to_internal_string())
-            qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+            self.assertEqual(lst[1], qk.toInternalString())
+            qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
                 Type_Morton, lr, depth)
-            self.assertEqual(lst[1], qk.to_internal_string())
-            qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+            self.assertEqual(lst[1], qk.toInternalString())
+            qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
                 Type_Morton, ur, depth)
-            self.assertEqual(lst[1], qk.to_internal_string())
-            qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+            self.assertEqual(lst[1], qk.toInternalString())
+            qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
                 Type_Morton, ul, depth)
-            self.assertEqual(lst[1], qk.to_internal_string())
+            self.assertEqual(lst[1], qk.toInternalString())
             actual = GeoCoordinateBoundingBox2d()
-            qk.get_geo_coordinate_bounds2d(actual)
-            self.assertTrue(ll.near(actual.lower_left(), 1))
-            self.assertTrue(ur.near(actual.upper_right(), 1))
+            qk.getGeoCoordinateBounds2d(actual)
+            self.assertTrue(ll.near(actual.lowerLeft(), 1))
+            self.assertTrue(ur.near(actual.upperRight(), 1))
 
     def test_get_keys_from_longitude_latitude_bounding_box(self):
         """Test to get the bounding box of a quadquad_QuadKey."""
@@ -915,7 +915,7 @@ class TestMortonSystem(unittest.TestCase):
         ]
 
         for test in tests:
-            actual = QuadKey.get_keys_from_longitude_latitude_bounding_box(
+            actual = QuadKey.getKeysFromLongitudeLatitudeBoundingBox(
                 Type_Morton, test[0], 0)
             self.assertEqual(len(test[1]), actual.size())
             for qk in test[1]:
@@ -1047,7 +1047,7 @@ class TestMortonSystem(unittest.TestCase):
         )
 
         for test in tests:
-            actual = qk.get_keys_from_longitude_latitude_bounding_box(
+            actual = qk.getKeysFromLongitudeLatitudeBoundingBox(
                 Type_Morton, test[0], 1)
             self.assertEqual(len(test[1]), actual.size())
             for qk in test[1]:
@@ -1074,7 +1074,7 @@ class TestMortonSystem(unittest.TestCase):
                 QuadKey(Type_Morton, 2, 3, 2),
                 QuadKey(Type_Morton, 2, 4, 2),
             ]]
-        actual = qk.get_keys_from_longitude_latitude_bounding_box(
+        actual = qk.getKeysFromLongitudeLatitudeBoundingBox(
             Type_Morton, test[0], 2)
         self.assertEqual(len(test[1]), actual.size())
         for qk in test[1]:
@@ -1086,94 +1086,94 @@ class TestMortonSystem(unittest.TestCase):
             Longitude(+ 2.29450000000000),
             Latitude(+48.85822200000000)))
         tile = 8428778 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (13, GeoCoordinate2d(
             Longitude(-74.04444400000000),
             Latitude(+40.68916700000000)))
         tile = 86924190 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (13, GeoCoordinate2d(
             Longitude(-43.15744400000000),
             Latitude(-22.94865800000000)))
         tile = 130726287 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (13, GeoCoordinate2d(
             Longitude(+151.21527800000000),
             Latitude(-33.85611100000000)))
         tile = 63372939 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (13, GeoCoordinate2d(
             Longitude(+ 0.00000000000000),
             Latitude(+51.50300000000000)))
         tile = 8521770 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (13, GeoCoordinate2d(
             Longitude(-78.45000000000000),
             Latitude(+0.00000000000000)))
         tile = 84148305 | (1 << (data[0] + 16))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(+2.29450000000000),
             Latitude(+48.85822200000000)))
         tile = 131699 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(-74.04444400000000),
             Latitude(+40.68916700000000)))
         tile = 1358190 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(-43.15744400000000),
             Latitude(-22.94865800000000)))
         tile = 2042598 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(+151.21527800000000),
             Latitude(-33.85611100000000)))
         tile = 990202 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(+ 0.00000000000000),
             Latitude(+51.50300000000000)))
         tile = 133152 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())
 
         data = (10, GeoCoordinate2d(
             Longitude(-78.45000000000000),
             Latitude(+0.00000000000000)))
         tile = 1314817 | (1 << (16 + data[0]))
-        qk = QuadKey.get_key_from_longitude_latitude_at_depth(
+        qk = QuadKey.getKeyFromLongitudeLatitudeAtDepth(
             Type_Morton, data[1], data[0])
-        self.assertEqual(str(tile), qk.to_internal_string())
+        self.assertEqual(str(tile), qk.toInternalString())

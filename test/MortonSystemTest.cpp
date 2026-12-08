@@ -34,29 +34,29 @@ TEST(MORTONSYSTEM, get_ancestor) {
   {
     QuadKey key(Type::Morton, 0, 1, 1);
     QuadKey ancestor(Type::Morton, 0, 0, 0);
-    EXPECT_EQ(ancestor, key.get_ancestor(1));
-    EXPECT_EQ(key.get_parent(), key.get_ancestor(1));
+    EXPECT_EQ(ancestor, key.getAncestor(1));
+    EXPECT_EQ(key.getParent(), key.getAncestor(1));
   }
   {
     QuadKey key(Type::Morton, 0, 0, 1);
     QuadKey ancestor(Type::Morton, 0, 0, 0);
-    EXPECT_EQ(ancestor, key.get_ancestor(1));
-    EXPECT_EQ(key.get_parent(), key.get_ancestor(1));
+    EXPECT_EQ(ancestor, key.getAncestor(1));
+    EXPECT_EQ(key.getParent(), key.getAncestor(1));
   }
   {
     QuadKey key(Type::Morton, 1, 1, 1);
     QuadKey ancestor(Type::Morton, 0, 0, 0);
-    EXPECT_EQ(ancestor, key.get_ancestor(1));
+    EXPECT_EQ(ancestor, key.getAncestor(1));
   }
   {
     QuadKey key(Type::Morton, 1, 2, 1);
     QuadKey ancestor(Type::Morton, 0, 1, 0);
-    EXPECT_EQ(ancestor, key.get_ancestor(1));
+    EXPECT_EQ(ancestor, key.getAncestor(1));
   }
   {
     QuadKey key(Type::Morton, 0, 3, 1);
     QuadKey ancestor(Type::Morton, 0, 1, 0);
-    EXPECT_EQ(ancestor, key.get_ancestor(1));
+    EXPECT_EQ(ancestor, key.getAncestor(1));
   }
 }
 
@@ -74,7 +74,7 @@ TEST(MORTONSYSTEM, get_descendants) {
 
 TEST(MORTONSYSTEM, get_siblings) {
   std::vector<QuadKey> test_keys;
-  test_keys = QuadKey(Type::Morton, 0, 0, 1).get_siblings();
+  test_keys = QuadKey(Type::Morton, 0, 0, 1).getSiblings();
   EXPECT_EQ(3u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -88,7 +88,7 @@ TEST(MORTONSYSTEM, get_siblings) {
       std::find(
           test_keys.begin(), test_keys.end(), QuadKey(Type::Morton, 0, 1, 1)),
       test_keys.end());
-  test_keys = QuadKey(Type::Morton, 1, 3, 1).get_siblings();
+  test_keys = QuadKey(Type::Morton, 1, 3, 1).getSiblings();
   EXPECT_EQ(3u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -107,11 +107,11 @@ TEST(MORTONSYSTEM, get_siblings) {
 TEST(MORTONSYSTEM, get_neighbors) {
   // Same as bing_system but just to be safe
   std::vector<QuadKey> test_keys;
-  test_keys = QuadKey().get_neighbors();
+  test_keys = QuadKey().getNeighbors();
   EXPECT_TRUE(test_keys.empty());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 0, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 0, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -135,7 +135,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 1, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 1, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -159,7 +159,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 2, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 2, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -183,7 +183,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 3, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 3, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -207,7 +207,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 0, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 0, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -231,7 +231,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 3, 1, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 3, 1, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -255,7 +255,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 3, 2, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 3, 2, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -279,7 +279,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 3, 3, 2).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 3, 3, 2).getNeighbors();
   EXPECT_EQ(5u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -303,7 +303,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Bing, 4, 7, 3).get_neighbors();
+  test_keys = QuadKey(Type::Bing, 4, 7, 3).getNeighbors();
   EXPECT_EQ(8u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -339,7 +339,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Bing, 4, 0, 3).get_neighbors();
+  test_keys = QuadKey(Type::Bing, 4, 0, 3).getNeighbors();
   EXPECT_EQ(8u, test_keys.size());
   EXPECT_NE(
       std::find(
@@ -375,7 +375,7 @@ TEST(MORTONSYSTEM, get_neighbors) {
       test_keys.end());
   test_keys.clear();
 
-  test_keys = QuadKey(Type::Morton, 0, 0, 0).get_neighbors();
+  test_keys = QuadKey(Type::Morton, 0, 0, 0).getNeighbors();
   EXPECT_EQ(0u, test_keys.size());
 }
 
@@ -384,256 +384,255 @@ TEST(MORTONSYSTEM, from_string_to_string) {
   // O ==> Used but never set
   // (0,1) ==> Binary digits
   QuadKey qk(Type::Morton, 0, 0, 0);
-  std::string fmt = qk.to_internal_string();
+  std::string fmt = qk.toInternalString();
   EXPECT_EQ("65537", fmt);  // XXXX XXXX XXXX XXX1 XXXX XXXX XXXX XXO1
-  class QuadKey quad_key_back =
-      QuadKey::from_internal_string(Type::Morton, fmt);
+  class QuadKey quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 1, 0);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("65536", fmt);  // XXXX XXXX XXXX XXX1 XXXX XXXX XXXX XXO0
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 0, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131078", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O110
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 1, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131079", fmt);  // XXXX XXXX XXXX XX1O OOOO OOOO OOOO O111
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 2, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131074", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O010
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 3, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131075", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O011
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 0, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131076", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O100
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 1, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131077", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O101
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 2, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131072", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O000
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 3, 1);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("131073", fmt);  // XXXX XXXX XXXX XX1X XXXX XXXX XXXX O001
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 0, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262168", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1000
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 1, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262169", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1001
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 2, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262172", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1100
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 3, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262173", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1101
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 4, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262152", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1000
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 5, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262153", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1001
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 6, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262156", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1100
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 0, 7, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262157", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1101
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 0, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262170", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1010
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 1, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262171", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1011
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 2, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262174", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1110
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 3, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262175", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 1111
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 4, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262154", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1010
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 5, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262155", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1011
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 6, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262158", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1110
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 1, 7, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262159", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 1111
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 0, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262160", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0000
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 1, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262161", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0001
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 2, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262164", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0100
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 3, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262165", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0101
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 4, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262144", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0000
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 5, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262145", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0001
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 6, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262148", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0100
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 2, 7, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262149", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0101
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 0, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262162", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0010
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 1, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262163", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0011
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 2, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262166", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0110
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 3, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262167", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO1 0111
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 4, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262146", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0010
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 5, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262147", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0011
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 6, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262150", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0110
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 
   qk = QuadKey(Type::Morton, 3, 7, 2);
-  fmt = qk.to_internal_string();
+  fmt = qk.toInternalString();
   EXPECT_EQ("262151", fmt);  // XXXX XXXX XXXX X1XX XXXX XXXX XXO0 0111
-  quad_key_back = QuadKey::from_internal_string(Type::Morton, fmt);
+  quad_key_back = QuadKey::fromInternalString(Type::Morton, fmt);
   EXPECT_EQ(qk, quad_key_back);
 }
 
@@ -643,201 +642,201 @@ TEST(MORTONSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
   {  // West
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(-0.1), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65537", morton_key.to_internal_string());
+    EXPECT_EQ("65537", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65537", morton_key.to_internal_string());
+    EXPECT_EQ("65537", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65537", morton_key.to_internal_string());
+    EXPECT_EQ("65537", morton_key.toInternalString());
     GeoCoordinateBoundingBox2d actual;
-    morton_key.get_geo_coordinate_bounds2d(actual);
+    morton_key.getGeoCoordinateBounds2d(actual);
     EXPECT_TRUE(GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0))
-                    .near(actual.lower_left(), 1))
-        << "actual = " << actual.lower_left();
+                    .near(actual.lowerLeft(), 1))
+        << "actual = " << actual.lowerLeft();
     EXPECT_TRUE(GeoCoordinate2d(Longitude(-0.1), Latitude(+90.0))
-                    .near(actual.upper_right(), 1))
-        << "actual = " << actual.upper_right();
+                    .near(actual.upperRight(), 1))
+        << "actual = " << actual.upperRight();
   }
   {  // East
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(0.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65536", morton_key.to_internal_string());
+    EXPECT_EQ("65536", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65536", morton_key.to_internal_string());
+    EXPECT_EQ("65536", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("65536", morton_key.to_internal_string());
+    EXPECT_EQ("65536", morton_key.toInternalString());
     GeoCoordinateBoundingBox2d actual;
-    morton_key.get_geo_coordinate_bounds2d(actual);
+    morton_key.getGeoCoordinateBounds2d(actual);
     EXPECT_TRUE(GeoCoordinate2d(Longitude(+0.0), Latitude(-90.0))
-                    .near(actual.lower_left(), 1))
-        << "actual = " << actual.lower_left();
+                    .near(actual.lowerLeft(), 1))
+        << "actual = " << actual.lowerLeft();
     EXPECT_TRUE(GeoCoordinate2d(Longitude(+180.0), Latitude(+90.0))
-                    .near(actual.upper_right(), 1))
-        << "actual = " << actual.upper_right();
+                    .near(actual.upperRight(), 1))
+        << "actual = " << actual.upperRight();
   }
   depth = 1;
   {  // 0x6
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131078", morton_key.to_internal_string());
+    EXPECT_EQ("131078", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131078", morton_key.to_internal_string());
+    EXPECT_EQ("131078", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.1), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131078", morton_key.to_internal_string());
+    EXPECT_EQ("131078", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.1), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131078", morton_key.to_internal_string());
+    EXPECT_EQ("131078", morton_key.toInternalString());
   }
   {  // 0x7
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(-90.0), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131079", morton_key.to_internal_string());
+    EXPECT_EQ("131079", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131079", morton_key.to_internal_string());
+    EXPECT_EQ("131079", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-0.1), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131079", morton_key.to_internal_string());
+    EXPECT_EQ("131079", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-0.1), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131079", morton_key.to_internal_string());
+    EXPECT_EQ("131079", morton_key.toInternalString());
   }
   {  // 0x2
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(0.0), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131074", morton_key.to_internal_string());
+    EXPECT_EQ("131074", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(0.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131074", morton_key.to_internal_string());
+    EXPECT_EQ("131074", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131074", morton_key.to_internal_string());
+    EXPECT_EQ("131074", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.0), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131074", morton_key.to_internal_string());
+    EXPECT_EQ("131074", morton_key.toInternalString());
   }
   {  // 0x3
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(90.1), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131075", morton_key.to_internal_string());
+    EXPECT_EQ("131075", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.1), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131075", morton_key.to_internal_string());
+    EXPECT_EQ("131075", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(-90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131075", morton_key.to_internal_string());
+    EXPECT_EQ("131075", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(-0.1));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131075", morton_key.to_internal_string());
+    EXPECT_EQ("131075", morton_key.toInternalString());
   }
   {  // 0x4
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131076", morton_key.to_internal_string());
+    EXPECT_EQ("131076", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-180.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131076", morton_key.to_internal_string());
+    EXPECT_EQ("131076", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.1), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131076", morton_key.to_internal_string());
+    EXPECT_EQ("131076", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.1), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131076", morton_key.to_internal_string());
+    EXPECT_EQ("131076", morton_key.toInternalString());
   }
   {  // 0x5
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(-90.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131077", morton_key.to_internal_string());
+    EXPECT_EQ("131077", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-90.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131077", morton_key.to_internal_string());
+    EXPECT_EQ("131077", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-0.1), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131077", morton_key.to_internal_string());
+    EXPECT_EQ("131077", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(-0.1), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131077", morton_key.to_internal_string());
+    EXPECT_EQ("131077", morton_key.toInternalString());
   }
   {  // 0x0
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(0.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131072", morton_key.to_internal_string());
+    EXPECT_EQ("131072", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(0.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131072", morton_key.to_internal_string());
+    EXPECT_EQ("131072", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131072", morton_key.to_internal_string());
+    EXPECT_EQ("131072", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131072", morton_key.to_internal_string());
+    EXPECT_EQ("131072", morton_key.toInternalString());
   }
   {  // 0x1
     QuadKey morton_key;
     coords = GeoCoordinate2d(Longitude(90.1), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131073", morton_key.to_internal_string());
+    EXPECT_EQ("131073", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(90.1), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131073", morton_key.to_internal_string());
+    EXPECT_EQ("131073", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(0.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131073", morton_key.to_internal_string());
+    EXPECT_EQ("131073", morton_key.toInternalString());
     coords = GeoCoordinate2d(Longitude(180.0), Latitude(90.0));
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
+    morton_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
         Type::Morton, coords, depth);
-    EXPECT_EQ("131073", morton_key.to_internal_string());
+    EXPECT_EQ("131073", morton_key.toInternalString());
   }
   depth = 2;
   for (const auto& pair :
@@ -1002,36 +1001,36 @@ TEST(MORTONSYSTEM, get_key_from_longitude_latitude_at_depth_to_bounds) {
                 GeoCoordinate2d(Longitude(+180.0), Latitude(+90.0))),
             "262151")}) {
     const auto& bbox = pair.first;
-    GeoCoordinate2d ll(bbox.lower_left());
+    GeoCoordinate2d ll(bbox.lowerLeft());
     GeoCoordinate2d lr(
-        bbox.upper_right().get_longitude(), bbox.lower_left().get_latitude());
-    GeoCoordinate2d ur(bbox.upper_right());
+        bbox.upperRight().getLongitude(), bbox.lowerLeft().getLatitude());
+    GeoCoordinate2d ur(bbox.upperRight());
     GeoCoordinate2d ul(
-        bbox.lower_left().get_longitude(), bbox.upper_right().get_latitude());
+        bbox.lowerLeft().getLongitude(), bbox.upperRight().getLatitude());
     QuadKey morton_key;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, ll, depth);
-    EXPECT_EQ(pair.second, morton_key.to_internal_string())
+    morton_key =
+        QuadKey::getKeyFromLongitudeLatitudeAtDepth(Type::Morton, ll, depth);
+    EXPECT_EQ(pair.second, morton_key.toInternalString())
         << "ll: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, lr, depth);
-    EXPECT_EQ(pair.second, morton_key.to_internal_string())
+    morton_key =
+        QuadKey::getKeyFromLongitudeLatitudeAtDepth(Type::Morton, lr, depth);
+    EXPECT_EQ(pair.second, morton_key.toInternalString())
         << "lr: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, ur, depth);
-    EXPECT_EQ(pair.second, morton_key.to_internal_string())
+    morton_key =
+        QuadKey::getKeyFromLongitudeLatitudeAtDepth(Type::Morton, ur, depth);
+    EXPECT_EQ(pair.second, morton_key.toInternalString())
         << "ur: " << pair.second << " " << pair.first;
-    morton_key = QuadKey::get_key_from_longitude_latitude_at_depth(
-        Type::Morton, ul, depth);
-    EXPECT_EQ(pair.second, morton_key.to_internal_string())
+    morton_key =
+        QuadKey::getKeyFromLongitudeLatitudeAtDepth(Type::Morton, ul, depth);
+    EXPECT_EQ(pair.second, morton_key.toInternalString())
         << "ul: " << pair.second << " " << pair.first;
     GeoCoordinateBoundingBox2d actual;
-    morton_key.get_geo_coordinate_bounds2d(actual);
-    EXPECT_TRUE(ll.near(actual.lower_left(), 1))
-        << "actual = " << actual.lower_left() << std::endl
+    morton_key.getGeoCoordinateBounds2d(actual);
+    EXPECT_TRUE(ll.near(actual.lowerLeft(), 1))
+        << "actual = " << actual.lowerLeft() << std::endl
         << "ll     = " << ll;
-    EXPECT_TRUE(ur.near(actual.upper_right(), 1))
-        << "actual = " << actual.upper_right() << std::endl
+    EXPECT_TRUE(ur.near(actual.upperRight(), 1))
+        << "actual = " << actual.upperRight() << std::endl
         << "ur     = " << ur;
   }
 }
@@ -1050,7 +1049,7 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
                {QuadKey(Type::Morton, 0, 1, 0)}),
        }) {
     std::vector<QuadKey> expected;
-    expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+    expected = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
         Type::Morton, data.first, 0);
     EXPECT_EQ(data.second.size(), expected.size());
     for (const QuadKey& quad_key : data.second) {
@@ -1168,7 +1167,7 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
                }),
        }) {
     std::vector<QuadKey> expected;
-    expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+    expected = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
         Type::Morton, data.first, 1);
     EXPECT_EQ(data.second.size(), expected.size());
     for (const QuadKey& quad_key : data.second) {
@@ -1203,7 +1202,7 @@ TEST(MORTONSYSTEM, get_keys_from_longitude_latitude_bounding_box) {
                 QuadKey(Type::Morton, 2, 4, 2),
             });
     std::vector<QuadKey> expected;
-    expected = QuadKey::get_keys_from_longitude_latitude_bounding_box(
+    expected = QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
         Type::Morton, data.first, 2);
     EXPECT_EQ(data.second.size(), expected.size());
     for (const QuadKey& quad_key : data.second) {
@@ -1225,10 +1224,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         8428778 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1239,10 +1237,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         86924190 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1253,10 +1250,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         130726287 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1267,10 +1263,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         63372939 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1281,10 +1276,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         8521770 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1295,10 +1289,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         84148305 | (1 << (static_cast<std::uint8_t>(data.first) + 16));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1309,10 +1302,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         131699u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1323,10 +1315,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         1358190u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1337,10 +1328,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         2042598u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1351,10 +1341,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         990202u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1365,10 +1354,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         133152u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
   {
     auto data = std::make_pair(
@@ -1379,10 +1367,9 @@ TEST(MORTONSYSTEM, selected_cities) {
         1314817u | (1 << (16 + static_cast<std::uint8_t>(data.first)));
     std::stringstream ss;
     ss << tile;
-    QuadKey morton_quad_key =
-        QuadKey::get_key_from_longitude_latitude_at_depth(
-            Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
-    EXPECT_EQ(ss.str(), morton_quad_key.to_internal_string());
+    QuadKey morton_quad_key = QuadKey::getKeyFromLongitudeLatitudeAtDepth(
+        Type::Morton, data.second, static_cast<std::uint8_t>(data.first));
+    EXPECT_EQ(ss.str(), morton_quad_key.toInternalString());
   }
 }
 }  // namespace quad_keys

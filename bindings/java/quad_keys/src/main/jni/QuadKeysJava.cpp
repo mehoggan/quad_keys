@@ -1364,7 +1364,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1set_1longitude_1_1SWIG_
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinate2d**)&jarg1;
   arg2 = (double)jarg2;
-  (arg1)->set_longitude(arg2);
+  (arg1)->setLongitude(arg2);
 }
 
 SWIGEXPORT void JNICALL
@@ -1378,7 +1378,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1set_1latitude_1_1SWIG_1
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinate2d**)&jarg1;
   arg2 = (double)jarg2;
-  (arg1)->set_latitude(arg2);
+  (arg1)->setLatitude(arg2);
 }
 
 SWIGEXPORT void JNICALL
@@ -1405,7 +1405,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1set_1longitude_1_1SWIG_
         "quad_keys::Longitude const & is null");
     return;
   }
-  (arg1)->set_longitude((const quad_keys::Longitude&)*arg2);
+  (arg1)->setLongitude((const quad_keys::Longitude&)*arg2);
 }
 
 SWIGEXPORT void JNICALL
@@ -1432,7 +1432,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1set_1latitude_1_1SWIG_1
         "quad_keys::Latitude const & is null");
     return;
   }
-  (arg1)->set_latitude((const quad_keys::Latitude&)*arg2);
+  (arg1)->setLatitude((const quad_keys::Latitude&)*arg2);
 }
 
 SWIGEXPORT jlong JNICALL
@@ -1447,7 +1447,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1get_1longitude(
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinate2d**)&jarg1;
   result = (quad_keys::Longitude*)&((const quad_keys::GeoCoordinate2d*)arg1)
-               ->get_longitude();
+               ->getLongitude();
   *(quad_keys::Longitude**)&jresult = result;
   return jresult;
 }
@@ -1464,7 +1464,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinate2d_1get_1latitude(
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinate2d**)&jarg1;
   result = (quad_keys::Latitude*)&((const quad_keys::GeoCoordinate2d*)arg1)
-               ->get_latitude();
+               ->getLatitude();
   *(quad_keys::Latitude**)&jresult = result;
   return jresult;
 }
@@ -1724,7 +1724,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1grow_1to_1co
         "quad_keys::GeoCoordinate2d const & is null");
     return;
   }
-  (arg1)->grow_to_contain((const quad_keys::GeoCoordinate2d&)*arg2);
+  (arg1)->growToContain((const quad_keys::GeoCoordinate2d&)*arg2);
 }
 
 SWIGEXPORT jlong JNICALL
@@ -1741,7 +1741,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1lower_1left(
   arg1 = *(quad_keys::GeoCoordinateBoundingBox2d**)&jarg1;
   result = (quad_keys::GeoCoordinate2d*)&(
                (const quad_keys::GeoCoordinateBoundingBox2d*)arg1)
-               ->lower_left();
+               ->lowerLeft();
   *(quad_keys::GeoCoordinate2d**)&jresult = result;
   return jresult;
 }
@@ -1760,7 +1760,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1upper_1right
   arg1 = *(quad_keys::GeoCoordinateBoundingBox2d**)&jarg1;
   result = (quad_keys::GeoCoordinate2d*)&(
                (const quad_keys::GeoCoordinateBoundingBox2d*)arg1)
-               ->upper_right();
+               ->upperRight();
   *(quad_keys::GeoCoordinate2d**)&jresult = result;
   return jresult;
 }
@@ -1777,7 +1777,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1upper_1left(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinateBoundingBox2d**)&jarg1;
-  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->upper_left();
+  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->upperLeft();
   *(quad_keys::GeoCoordinate2d**)&jresult =
       new quad_keys::GeoCoordinate2d(result);
   return jresult;
@@ -1795,7 +1795,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1lower_1right
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinateBoundingBox2d**)&jarg1;
-  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->lower_right();
+  result = ((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->lowerRight();
   *(quad_keys::GeoCoordinate2d**)&jresult =
       new quad_keys::GeoCoordinate2d(result);
   return jresult;
@@ -1814,7 +1814,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_GeoCoordinateBoundingBox2d_1is_1valid(
   (void)jarg1_;
   arg1 = *(quad_keys::GeoCoordinateBoundingBox2d**)&jarg1;
   result =
-      (bool)((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->is_valid();
+      (bool)((const quad_keys::GeoCoordinateBoundingBox2d*)arg1)->isValid();
   jresult = (jboolean)result;
   return jresult;
 }
@@ -1841,7 +1841,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_type_1to_1string(
   (void)jenv;
   (void)jcls;
   arg1 = (quad_keys::Type)jarg1;
-  result = quad_keys::type_to_string(arg1);
+  result = quad_keys::typeToString(arg1);
   jresult = jenv->NewStringUTF((&result)->c_str());
   return jresult;
 }
@@ -2023,7 +2023,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1type(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = (quad_keys::Type)((const quad_keys::QuadKey*)arg1)->get_type();
+  result = (quad_keys::Type)((const quad_keys::QuadKey*)arg1)->getType();
   jresult = (jint)result;
   return jresult;
 }
@@ -2039,7 +2039,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1type_1as_1string(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->type_as_string();
+  result = ((const quad_keys::QuadKey*)arg1)->typeAsString();
   jresult = jenv->NewStringUTF((&result)->c_str());
   return jresult;
 }
@@ -2055,7 +2055,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1row(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->get_row();
+  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->getRow();
   jresult = (jlong)result;
   return jresult;
 }
@@ -2071,7 +2071,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1col(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->get_col();
+  result = (std::uint32_t)((const quad_keys::QuadKey*)arg1)->getCol();
   jresult = (jlong)result;
   return jresult;
 }
@@ -2087,7 +2087,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1depth(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = (std::uint8_t)((const quad_keys::QuadKey*)arg1)->get_depth();
+  result = (std::uint8_t)((const quad_keys::QuadKey*)arg1)->getDepth();
   jresult = (jshort)result;
   return jresult;
 }
@@ -2103,7 +2103,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1is_1root_1key(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = (bool)((const quad_keys::QuadKey*)arg1)->is_root_key();
+  result = (bool)((const quad_keys::QuadKey*)arg1)->isRootKey();
   jresult = (jboolean)result;
   return jresult;
 }
@@ -2119,7 +2119,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1parent(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->get_parent();
+  result = ((const quad_keys::QuadKey*)arg1)->getParent();
   *(quad_keys::QuadKey**)&jresult = new quad_keys::QuadKey(result);
   return jresult;
 }
@@ -2151,7 +2151,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1is_1my_1ancestor(
     return 0;
   }
   result = (bool)((const quad_keys::QuadKey*)arg1)
-               ->is_my_ancestor((const quad_keys::QuadKey&)*arg2);
+               ->isMyAncestor((const quad_keys::QuadKey&)*arg2);
   jresult = (jboolean)result;
   return jresult;
 }
@@ -2169,7 +2169,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1ancestor(
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
   arg2 = (std::uint8_t)jarg2;
-  result = ((const quad_keys::QuadKey*)arg1)->get_ancestor(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getAncestor(arg2);
   *(quad_keys::QuadKey**)&jresult = new quad_keys::QuadKey(result);
   return jresult;
 }
@@ -2187,7 +2187,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1child(
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
   arg2 = (quad_keys::QuadKey::quadrant)jarg2;
-  result = ((const quad_keys::QuadKey*)arg1)->get_child(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getChild(arg2);
   *(quad_keys::QuadKey**)&jresult = new quad_keys::QuadKey(result);
   return jresult;
 }
@@ -2203,7 +2203,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1children(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->get_children();
+  result = ((const quad_keys::QuadKey*)arg1)->getChildren();
   *(std::vector<quad_keys::QuadKey>**)&jresult =
       new std::vector<quad_keys::QuadKey>(result);
   return jresult;
@@ -2222,7 +2222,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1descendants(
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
   arg2 = (std::uint8_t)jarg2;
-  result = ((const quad_keys::QuadKey*)arg1)->get_descendants(arg2);
+  result = ((const quad_keys::QuadKey*)arg1)->getDescendants(arg2);
   *(std::vector<quad_keys::QuadKey>**)&jresult =
       new std::vector<quad_keys::QuadKey>(result);
   return jresult;
@@ -2239,7 +2239,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1siblings(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->get_siblings();
+  result = ((const quad_keys::QuadKey*)arg1)->getSiblings();
   *(std::vector<quad_keys::QuadKey>**)&jresult =
       new std::vector<quad_keys::QuadKey>(result);
   return jresult;
@@ -2256,7 +2256,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1neighbors(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->get_neighbors();
+  result = ((const quad_keys::QuadKey*)arg1)->getNeighbors();
   *(std::vector<quad_keys::QuadKey>**)&jresult =
       new std::vector<quad_keys::QuadKey>(result);
   return jresult;
@@ -2286,7 +2286,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1geo_1coordinate_1bounds2d(
         "quad_keys::GeoCoordinateBoundingBox2d & is null");
     return;
   }
-  ((const quad_keys::QuadKey*)arg1)->get_geo_coordinate_bounds2d(*arg2);
+  ((const quad_keys::QuadKey*)arg1)->getGeoCoordinateBounds2d(*arg2);
 }
 
 SWIGEXPORT jstring JNICALL
@@ -2300,7 +2300,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1to_1internal_1string(
   (void)jcls;
   (void)jarg1_;
   arg1 = *(quad_keys::QuadKey**)&jarg1;
-  result = ((const quad_keys::QuadKey*)arg1)->to_internal_string();
+  result = ((const quad_keys::QuadKey*)arg1)->toInternalString();
   jresult = jenv->NewStringUTF((&result)->c_str());
   return jresult;
 }
@@ -2326,8 +2326,8 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1from_1internal_1string(
   std::string arg2_str(arg2_pstr);
   arg2 = &arg2_str;
   jenv->ReleaseStringUTFChars(jarg2, arg2_pstr);
-  result = quad_keys::QuadKey::from_internal_string(
-      arg1, (const std::string&)*arg2);
+  result =
+      quad_keys::QuadKey::fromInternalString(arg1, (const std::string&)*arg2);
   *(quad_keys::QuadKey**)&jresult = new quad_keys::QuadKey(result);
   return jresult;
 }
@@ -2359,7 +2359,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1key_1from_1longitude_1lati
     return 0;
   }
   arg3 = (std::uint8_t)jarg3;
-  result = quad_keys::QuadKey::get_key_from_longitude_latitude_at_depth(
+  result = quad_keys::QuadKey::getKeyFromLongitudeLatitudeAtDepth(
       arg1, (const quad_keys::GeoCoordinate2d&)*arg2, arg3);
   *(quad_keys::QuadKey**)&jresult = new quad_keys::QuadKey(result);
   return jresult;
@@ -2392,7 +2392,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1get_1keys_1from_1longitude_1lat
     return 0;
   }
   arg3 = (std::uint8_t)jarg3;
-  result = quad_keys::QuadKey::get_keys_from_longitude_latitude_bounding_box(
+  result = quad_keys::QuadKey::getKeysFromLongitudeLatitudeBoundingBox(
       arg1, (const quad_keys::GeoCoordinateBoundingBox2d&)*arg2, arg3);
   *(std::vector<quad_keys::QuadKey>**)&jresult =
       new std::vector<quad_keys::QuadKey>(result);
@@ -2409,7 +2409,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1max_1depth(
   (void)jenv;
   (void)jcls;
   arg1 = (quad_keys::Type)jarg1;
-  result = (std::uint8_t)quad_keys::QuadKey::max_depth(arg1);
+  result = (std::uint8_t)quad_keys::QuadKey::maxDepth(arg1);
   jresult = (jshort)result;
   return jresult;
 }
@@ -2426,7 +2426,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1max_1rows(
   (void)jcls;
   arg1 = (quad_keys::Type)jarg1;
   arg2 = (std::uint8_t)jarg2;
-  result = (std::uint32_t)quad_keys::QuadKey::max_rows(arg1, arg2);
+  result = (std::uint32_t)quad_keys::QuadKey::maxRows(arg1, arg2);
   jresult = (jlong)result;
   return jresult;
 }
@@ -2443,7 +2443,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1max_1cols(
   (void)jcls;
   arg1 = (quad_keys::Type)jarg1;
   arg2 = (std::uint8_t)jarg2;
-  result = (std::uint32_t)quad_keys::QuadKey::max_cols(arg1, arg2);
+  result = (std::uint32_t)quad_keys::QuadKey::maxCols(arg1, arg2);
   jresult = (jlong)result;
   return jresult;
 }
@@ -2460,7 +2460,7 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1max_1tiles(
   (void)jcls;
   arg1 = (quad_keys::Type)jarg1;
   arg2 = (std::uint8_t)jarg2;
-  result = (std::uint64_t)quad_keys::QuadKey::max_tiles(arg1, arg2);
+  result = (std::uint64_t)quad_keys::QuadKey::maxTiles(arg1, arg2);
   {
     jbyteArray ba = jenv->NewByteArray(9);
     jbyte* bae = jenv->GetByteArrayElements(ba, 0);
