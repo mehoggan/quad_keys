@@ -3554,21 +3554,22 @@ done:
 #define SWIGTYPE_p_quad_keys__Latitude swig_types[8]
 #define SWIGTYPE_p_quad_keys__Longitude swig_types[9]
 #define SWIGTYPE_p_quad_keys__QuadKey swig_types[10]
-#define SWIGTYPE_p_short swig_types[11]
-#define SWIGTYPE_p_signed_char swig_types[12]
-#define SWIGTYPE_p_size_type swig_types[13]
-#define SWIGTYPE_p_std__allocatorT_quad_keys__QuadKey_t swig_types[14]
-#define SWIGTYPE_p_std__invalid_argument swig_types[15]
-#define SWIGTYPE_p_std__ostream swig_types[16]
-#define SWIGTYPE_p_std__vectorT_quad_keys__QuadKey_t swig_types[17]
-#define SWIGTYPE_p_swig__SwigPyIterator swig_types[18]
-#define SWIGTYPE_p_unsigned_char swig_types[19]
-#define SWIGTYPE_p_unsigned_int swig_types[20]
-#define SWIGTYPE_p_unsigned_long_long swig_types[21]
-#define SWIGTYPE_p_unsigned_short swig_types[22]
-#define SWIGTYPE_p_value_type swig_types[23]
-static swig_type_info* swig_types[25];
-static swig_module_info swig_module = {swig_types, 24, 0, 0, 0, 0};
+#define SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t swig_types[11]
+#define SWIGTYPE_p_short swig_types[12]
+#define SWIGTYPE_p_signed_char swig_types[13]
+#define SWIGTYPE_p_size_type swig_types[14]
+#define SWIGTYPE_p_std__allocatorT_quad_keys__QuadKey_t swig_types[15]
+#define SWIGTYPE_p_std__invalid_argument swig_types[16]
+#define SWIGTYPE_p_std__ostream swig_types[17]
+#define SWIGTYPE_p_std__vectorT_quad_keys__QuadKey_t swig_types[18]
+#define SWIGTYPE_p_swig__SwigPyIterator swig_types[19]
+#define SWIGTYPE_p_unsigned_char swig_types[20]
+#define SWIGTYPE_p_unsigned_int swig_types[21]
+#define SWIGTYPE_p_unsigned_long_long swig_types[22]
+#define SWIGTYPE_p_unsigned_short swig_types[23]
+#define SWIGTYPE_p_value_type swig_types[24]
+static swig_type_info* swig_types[26];
+static swig_module_info swig_module = {swig_types, 25, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) \
   SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) \
@@ -3932,6 +3933,18 @@ SWIGINTERNINLINE PyObject* SWIG_From_std_string(const std::string& s) {
   return SWIG_FromCharPtrAndSize(s.data(), s.size());
 }
 
+#if defined(LLONG_MAX) && !defined(SWIG_LONG_LONG_AVAILABLE)
+#define SWIG_LONG_LONG_AVAILABLE
+#endif
+
+#ifdef SWIG_LONG_LONG_AVAILABLE
+SWIGINTERNINLINE PyObject* SWIG_From_unsigned_SS_long_SS_long(
+    unsigned long long value) {
+  return (value > LONG_MAX) ? PyLong_FromUnsignedLongLong(value)
+                            : PyInt_FromLong(static_cast<long>(value));
+}
+#endif
+
 SWIGINTERN int SWIG_AsVal_unsigned_SS_long(PyObject* obj, unsigned long* val) {
 #if PY_VERSION_HEX < 0x03000000
   if (PyInt_Check(obj)) {
@@ -3983,19 +3996,6 @@ SWIGINTERN int SWIG_AsVal_unsigned_SS_long(PyObject* obj, unsigned long* val) {
   return SWIG_TypeError;
 }
 
-SWIGINTERN int SWIG_AsVal_unsigned_SS_int(PyObject* obj, unsigned int* val) {
-  unsigned long v;
-  int res = SWIG_AsVal_unsigned_SS_long(obj, &v);
-  if (SWIG_IsOK(res)) {
-    if ((v > UINT_MAX)) {
-      return SWIG_OverflowError;
-    } else {
-      if (val) *val = static_cast<unsigned int>(v);
-    }
-  }
-  return res;
-}
-
 SWIGINTERN int SWIG_AsVal_unsigned_SS_char(PyObject* obj, unsigned char* val) {
   unsigned long v;
   int res = SWIG_AsVal_unsigned_SS_long(obj, &v);
@@ -4011,6 +4011,19 @@ SWIGINTERN int SWIG_AsVal_unsigned_SS_char(PyObject* obj, unsigned char* val) {
 
 SWIGINTERNINLINE PyObject* SWIG_From_unsigned_SS_int(unsigned int value) {
   return PyInt_FromSize_t((size_t)value);
+}
+
+SWIGINTERN int SWIG_AsVal_unsigned_SS_int(PyObject* obj, unsigned int* val) {
+  unsigned long v;
+  int res = SWIG_AsVal_unsigned_SS_long(obj, &v);
+  if (SWIG_IsOK(res)) {
+    if ((v > UINT_MAX)) {
+      return SWIG_OverflowError;
+    } else {
+      if (val) *val = static_cast<unsigned int>(v);
+    }
+  }
+  return res;
 }
 
 #define SWIG_From_long PyInt_FromLong
@@ -4138,18 +4151,6 @@ SWIGINTERN int SWIG_AsPtr_std_string(PyObject* obj, std::string** val) {
   }
   return SWIG_ERROR;
 }
-
-#if defined(LLONG_MAX) && !defined(SWIG_LONG_LONG_AVAILABLE)
-#define SWIG_LONG_LONG_AVAILABLE
-#endif
-
-#ifdef SWIG_LONG_LONG_AVAILABLE
-SWIGINTERNINLINE PyObject* SWIG_From_unsigned_SS_long_SS_long(
-    unsigned long long value) {
-  return (value > LONG_MAX) ? PyLong_FromUnsignedLongLong(value)
-                            : PyInt_FromLong(static_cast<long>(value));
-}
-#endif
 
 #include <iostream>
 
@@ -9356,6 +9357,268 @@ SWIGINTERN PyObject* _wrap_typeToString(PyObject* self, PyObject* args) {
   return resultobj;
 fail:
   return NULL;
+}
+
+SWIGINTERN PyObject* _wrap_QuadKeyCell_getCellsAcross(
+    PyObject* self, PyObject* args) {
+  PyObject* resultobj = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  void* argp1 = 0;
+  int res1 = 0;
+  PyObject* swig_obj[1];
+  std::uint64_t result;
+
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(
+      swig_obj[0],
+      &argp1,
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0 | 0);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res1),
+        "in method '"
+        "QuadKeyCell_getCellsAcross"
+        "', argument "
+        "1"
+        " of type '"
+        "quad_keys::QuadTreeCell< quad_keys::QuadKey > const *"
+        "'");
+  }
+  arg1 = reinterpret_cast<quad_keys::QuadTreeCell<quad_keys::QuadKey>*>(argp1);
+  result =
+      (std::uint64_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getCellsAcross();
+  resultobj = SWIG_From_unsigned_SS_long_SS_long(
+      static_cast<unsigned long long>(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+SWIGINTERN PyObject* _wrap_QuadKeyCell_isRootCell(
+    PyObject* self, PyObject* args) {
+  PyObject* resultobj = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  void* argp1 = 0;
+  int res1 = 0;
+  PyObject* swig_obj[1];
+  bool result;
+
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(
+      swig_obj[0],
+      &argp1,
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0 | 0);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res1),
+        "in method '"
+        "QuadKeyCell_isRootCell"
+        "', argument "
+        "1"
+        " of type '"
+        "quad_keys::QuadTreeCell< quad_keys::QuadKey > const *"
+        "'");
+  }
+  arg1 = reinterpret_cast<quad_keys::QuadTreeCell<quad_keys::QuadKey>*>(argp1);
+  result = (bool)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+               ->isRootCell();
+  resultobj = SWIG_From_bool(static_cast<bool>(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+SWIGINTERN PyObject* _wrap_QuadKeyCell_getAncestorRow(
+    PyObject* self, PyObject* args) {
+  PyObject* resultobj = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  std::uint8_t arg2;
+  void* argp1 = 0;
+  int res1 = 0;
+  unsigned char val2;
+  int ecode2 = 0;
+  PyObject* swig_obj[2];
+  std::uint32_t result;
+
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(
+          args, "QuadKeyCell_getAncestorRow", 2, 2, swig_obj))
+    SWIG_fail;
+  res1 = SWIG_ConvertPtr(
+      swig_obj[0],
+      &argp1,
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0 | 0);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res1),
+        "in method '"
+        "QuadKeyCell_getAncestorRow"
+        "', argument "
+        "1"
+        " of type '"
+        "quad_keys::QuadTreeCell< quad_keys::QuadKey > const *"
+        "'");
+  }
+  arg1 = reinterpret_cast<quad_keys::QuadTreeCell<quad_keys::QuadKey>*>(argp1);
+  ecode2 = SWIG_AsVal_unsigned_SS_char(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(ecode2),
+        "in method '"
+        "QuadKeyCell_getAncestorRow"
+        "', argument "
+        "2"
+        " of type '"
+        "std::uint8_t"
+        "'");
+  }
+  arg2 = static_cast<std::uint8_t>(val2);
+  result =
+      (std::uint32_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getAncestorRow(arg2);
+  resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+SWIGINTERN PyObject* _wrap_QuadKeyCell_getAncestorCol(
+    PyObject* self, PyObject* args) {
+  PyObject* resultobj = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  std::uint8_t arg2;
+  void* argp1 = 0;
+  int res1 = 0;
+  unsigned char val2;
+  int ecode2 = 0;
+  PyObject* swig_obj[2];
+  std::uint32_t result;
+
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(
+          args, "QuadKeyCell_getAncestorCol", 2, 2, swig_obj))
+    SWIG_fail;
+  res1 = SWIG_ConvertPtr(
+      swig_obj[0],
+      &argp1,
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0 | 0);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res1),
+        "in method '"
+        "QuadKeyCell_getAncestorCol"
+        "', argument "
+        "1"
+        " of type '"
+        "quad_keys::QuadTreeCell< quad_keys::QuadKey > const *"
+        "'");
+  }
+  arg1 = reinterpret_cast<quad_keys::QuadTreeCell<quad_keys::QuadKey>*>(argp1);
+  ecode2 = SWIG_AsVal_unsigned_SS_char(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(ecode2),
+        "in method '"
+        "QuadKeyCell_getAncestorCol"
+        "', argument "
+        "2"
+        " of type '"
+        "std::uint8_t"
+        "'");
+  }
+  arg2 = static_cast<std::uint8_t>(val2);
+  result =
+      (std::uint32_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getAncestorCol(arg2);
+  resultobj = SWIG_From_unsigned_SS_int(static_cast<unsigned int>(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+SWIGINTERN PyObject* _wrap_QuadKeyCell_contains(
+    PyObject* self, PyObject* args) {
+  PyObject* resultobj = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  quad_keys::QuadKey* arg2 = 0;
+  void* argp1 = 0;
+  int res1 = 0;
+  void* argp2 = 0;
+  int res2 = 0;
+  PyObject* swig_obj[2];
+  bool result;
+
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "QuadKeyCell_contains", 2, 2, swig_obj))
+    SWIG_fail;
+  res1 = SWIG_ConvertPtr(
+      swig_obj[0],
+      &argp1,
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0 | 0);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res1),
+        "in method '"
+        "QuadKeyCell_contains"
+        "', argument "
+        "1"
+        " of type '"
+        "quad_keys::QuadTreeCell< quad_keys::QuadKey > const *"
+        "'");
+  }
+  arg1 = reinterpret_cast<quad_keys::QuadTreeCell<quad_keys::QuadKey>*>(argp1);
+  res2 = SWIG_ConvertPtr(
+      swig_obj[1], &argp2, SWIGTYPE_p_quad_keys__QuadKey, 0 | 0);
+  if (!SWIG_IsOK(res2)) {
+    SWIG_exception_fail(
+        SWIG_ArgError(res2),
+        "in method '"
+        "QuadKeyCell_contains"
+        "', argument "
+        "2"
+        " of type '"
+        "quad_keys::QuadKey const &"
+        "'");
+  }
+  if (!argp2) {
+    SWIG_exception_fail(
+        SWIG_NullReferenceError,
+        "invalid null reference "
+        "in method '"
+        "QuadKeyCell_contains"
+        "', argument "
+        "2"
+        " of type '"
+        "quad_keys::QuadKey const &"
+        "'");
+  }
+  arg2 = reinterpret_cast<quad_keys::QuadKey*>(argp2);
+  result = (bool)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+               ->contains((const quad_keys::QuadKey&)*arg2);
+  resultobj = SWIG_From_bool(static_cast<bool>(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+SWIGINTERN PyObject* QuadKeyCell_swigregister(
+    PyObject* SWIGUNUSEDPARM(self), PyObject* args) {
+  PyObject* obj = NULL;
+  if (!SWIG_Python_UnpackTuple(args, "swigregister", 1, 1, &obj)) return NULL;
+  SWIG_TypeNewClientData(
+      SWIGTYPE_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      SWIG_NewClientData(obj));
+  return SWIG_Py_Void();
 }
 
 SWIGINTERN PyObject* _wrap_new_QuadKey__SWIG_0(
@@ -15600,6 +15863,21 @@ static PyMethodDef SwigMethods[] = {
      METH_VARARGS,
      NULL},
     {"typeToString", _wrap_typeToString, METH_O, NULL},
+    {"QuadKeyCell_getCellsAcross",
+     _wrap_QuadKeyCell_getCellsAcross,
+     METH_O,
+     NULL},
+    {"QuadKeyCell_isRootCell", _wrap_QuadKeyCell_isRootCell, METH_O, NULL},
+    {"QuadKeyCell_getAncestorRow",
+     _wrap_QuadKeyCell_getAncestorRow,
+     METH_VARARGS,
+     NULL},
+    {"QuadKeyCell_getAncestorCol",
+     _wrap_QuadKeyCell_getAncestorCol,
+     METH_VARARGS,
+     NULL},
+    {"QuadKeyCell_contains", _wrap_QuadKeyCell_contains, METH_VARARGS, NULL},
+    {"QuadKeyCell_swigregister", QuadKeyCell_swigregister, METH_O, NULL},
     {"new_QuadKey", _wrap_new_QuadKey, METH_VARARGS, NULL},
     {"QuadKey_getType", _wrap_QuadKey_getType, METH_O, NULL},
     {"QuadKey_typeAsString", _wrap_QuadKey_typeAsString, METH_O, NULL},
@@ -15752,6 +16030,12 @@ static PyMethodDef SwigMethods[] = {
 
 /* -------- TYPE CONVERSION AND EQUIVALENCE RULES (BEGIN) -------- */
 
+static void*
+_p_quad_keys__QuadKeyTo_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t(
+    void* x, int* SWIGUNUSEDPARM(newmemory)) {
+  return (void*)((
+      quad_keys::QuadTreeCell<quad_keys::QuadKey>*)((quad_keys::QuadKey*)x));
+}
 static swig_type_info _swigt__p_allocator_type = {
     "_p_allocator_type", "allocator_type *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_char = {
@@ -15799,6 +16083,13 @@ static swig_type_info _swigt__p_quad_keys__QuadKey = {
     0,
     (void*)0,
     0};
+static swig_type_info _swigt__p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t =
+    {"_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t",
+     "quad_keys::QuadTreeCell< quad_keys::QuadKey > *",
+     0,
+     0,
+     (void*)0,
+     0};
 static swig_type_info _swigt__p_short = {
     "_p_short", "int16_t *|int_least16_t *|short *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_signed_char = {
@@ -15877,6 +16168,7 @@ static swig_type_info* swig_type_initial[] = {
     &_swigt__p_quad_keys__Latitude,
     &_swigt__p_quad_keys__Longitude,
     &_swigt__p_quad_keys__QuadKey,
+    &_swigt__p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
     &_swigt__p_short,
     &_swigt__p_signed_char,
     &_swigt__p_size_type,
@@ -15914,6 +16206,13 @@ static swig_cast_info _swigc__p_quad_keys__Longitude[] = {
     {&_swigt__p_quad_keys__Longitude, 0, 0, 0}, {0, 0, 0, 0}};
 static swig_cast_info _swigc__p_quad_keys__QuadKey[] = {
     {&_swigt__p_quad_keys__QuadKey, 0, 0, 0}, {0, 0, 0, 0}};
+static swig_cast_info _swigc__p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t[] =
+    {{&_swigt__p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t, 0, 0, 0},
+     {&_swigt__p_quad_keys__QuadKey,
+      _p_quad_keys__QuadKeyTo_p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
+      0,
+      0},
+     {0, 0, 0, 0}};
 static swig_cast_info _swigc__p_short[] = {
     {&_swigt__p_short, 0, 0, 0}, {0, 0, 0, 0}};
 static swig_cast_info _swigc__p_signed_char[] = {
@@ -15953,6 +16252,7 @@ static swig_cast_info* swig_cast_initial[] = {
     _swigc__p_quad_keys__Latitude,
     _swigc__p_quad_keys__Longitude,
     _swigc__p_quad_keys__QuadKey,
+    _swigc__p_quad_keys__QuadTreeCellT_quad_keys__QuadKey_t,
     _swigc__p_short,
     _swigc__p_signed_char,
     _swigc__p_size_type,

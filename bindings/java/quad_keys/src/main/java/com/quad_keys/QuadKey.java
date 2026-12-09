@@ -8,12 +8,11 @@
 
 package com.quad_keys;
 
-public class QuadKey {
+public class QuadKey extends QuadKeyCell {
   private transient long swigCPtr;
-  protected transient boolean swigCMemOwn;
 
   protected QuadKey(long cPtr, boolean cMemoryOwn) {
-    swigCMemOwn = cMemoryOwn;
+    super(quad_keys_javaJNI.QuadKey_SWIGUpcast(cPtr), cMemoryOwn);
     swigCPtr = cPtr;
   }
 
@@ -46,6 +45,7 @@ public class QuadKey {
       }
       swigCPtr = 0;
     }
+    super.delete();
   }
 
   public QuadKey() {

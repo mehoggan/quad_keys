@@ -213,7 +213,31 @@ Type_UlpQnr = _quad_keys.Type_UlpQnr
 
 def typeToString(t):
     return _quad_keys.typeToString(t)
-class QuadKey(object):
+class QuadKeyCell(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+
+    def __init__(self, *args, **kwargs):
+        raise AttributeError("No constructor defined")
+    __repr__ = _swig_repr
+
+    def getCellsAcross(self):
+        return _quad_keys.QuadKeyCell_getCellsAcross(self)
+
+    def isRootCell(self):
+        return _quad_keys.QuadKeyCell_isRootCell(self)
+
+    def getAncestorRow(self, depth):
+        return _quad_keys.QuadKeyCell_getAncestorRow(self, depth)
+
+    def getAncestorCol(self, depth):
+        return _quad_keys.QuadKeyCell_getAncestorCol(self, depth)
+
+    def contains(self, other):
+        return _quad_keys.QuadKeyCell_contains(self, other)
+
+# Register QuadKeyCell in _quad_keys:
+_quad_keys.QuadKeyCell_swigregister(QuadKeyCell)
+class QuadKey(QuadKeyCell):
     thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
     __repr__ = _swig_repr
     quadrant_south_west = _quad_keys.QuadKey_quadrant_south_west

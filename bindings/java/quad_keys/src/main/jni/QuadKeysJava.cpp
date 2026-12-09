@@ -1846,6 +1846,130 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_typeToString(
   return jresult;
 }
 
+SWIGEXPORT jobject JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKeyCell_1getCellsAcross(
+    JNIEnv* jenv, jclass jcls, jlong jarg1, jobject jarg1_) {
+  jobject jresult = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  std::uint64_t result;
+
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&jarg1;
+  result =
+      (std::uint64_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getCellsAcross();
+  {
+    jbyteArray ba = jenv->NewByteArray(9);
+    jbyte* bae = jenv->GetByteArrayElements(ba, 0);
+    jclass clazz = jenv->FindClass("java/math/BigInteger");
+    jmethodID mid = jenv->GetMethodID(clazz, "<init>", "([B)V");
+    jobject bigint;
+    int i;
+
+    bae[0] = 0;
+    for (i = 1; i < 9; i++) {
+      bae[i] = (jbyte)(result >> 8 * (8 - i));
+    }
+
+    jenv->ReleaseByteArrayElements(ba, bae, 0);
+    bigint = jenv->NewObject(clazz, mid, ba);
+    jenv->DeleteLocalRef(ba);
+    jresult = bigint;
+  }
+  return jresult;
+}
+
+SWIGEXPORT jboolean JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKeyCell_1isRootCell(
+    JNIEnv* jenv, jclass jcls, jlong jarg1, jobject jarg1_) {
+  jboolean jresult = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  bool result;
+
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&jarg1;
+  result = (bool)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+               ->isRootCell();
+  jresult = (jboolean)result;
+  return jresult;
+}
+
+SWIGEXPORT jlong JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKeyCell_1getAncestorRow(
+    JNIEnv* jenv, jclass jcls, jlong jarg1, jobject jarg1_, jshort jarg2) {
+  jlong jresult = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  std::uint8_t arg2;
+  std::uint32_t result;
+
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&jarg1;
+  arg2 = (std::uint8_t)jarg2;
+  result =
+      (std::uint32_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getAncestorRow(arg2);
+  jresult = (jlong)result;
+  return jresult;
+}
+
+SWIGEXPORT jlong JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKeyCell_1getAncestorCol(
+    JNIEnv* jenv, jclass jcls, jlong jarg1, jobject jarg1_, jshort jarg2) {
+  jlong jresult = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  std::uint8_t arg2;
+  std::uint32_t result;
+
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  arg1 = *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&jarg1;
+  arg2 = (std::uint8_t)jarg2;
+  result =
+      (std::uint32_t)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+          ->getAncestorCol(arg2);
+  jresult = (jlong)result;
+  return jresult;
+}
+
+SWIGEXPORT jboolean JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKeyCell_1contains(
+    JNIEnv* jenv,
+    jclass jcls,
+    jlong jarg1,
+    jobject jarg1_,
+    jlong jarg2,
+    jobject jarg2_) {
+  jboolean jresult = 0;
+  quad_keys::QuadTreeCell<quad_keys::QuadKey>* arg1 = 0;
+  quad_keys::QuadKey* arg2 = 0;
+  bool result;
+
+  (void)jenv;
+  (void)jcls;
+  (void)jarg1_;
+  (void)jarg2_;
+  arg1 = *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&jarg1;
+  arg2 = *(quad_keys::QuadKey**)&jarg2;
+  if (!arg2) {
+    SWIG_JavaThrowException(
+        jenv,
+        SWIG_JavaNullPointerException,
+        "quad_keys::QuadKey const & is null");
+    return 0;
+  }
+  result = (bool)((const quad_keys::QuadTreeCell<quad_keys::QuadKey>*)arg1)
+               ->contains((const quad_keys::QuadKey&)*arg2);
+  jresult = (jboolean)result;
+  return jresult;
+}
+
 SWIGEXPORT jint JNICALL
 Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1quadrant_1south_1west_1get(
     JNIEnv* jenv, jclass jcls) {
@@ -2986,6 +3110,17 @@ Java_com_quad_1keys_quad_1keys_1javaJNI_delete_1QuadKeysVector(
   (void)jcls;
   arg1 = *(std::vector<quad_keys::QuadKey>**)&jarg1;
   delete arg1;
+}
+
+SWIGEXPORT jlong JNICALL
+Java_com_quad_1keys_quad_1keys_1javaJNI_QuadKey_1SWIGUpcast(
+    JNIEnv* jenv, jclass jcls, jlong jarg1) {
+  jlong baseptr = 0;
+  (void)jenv;
+  (void)jcls;
+  *(quad_keys::QuadTreeCell<quad_keys::QuadKey>**)&baseptr =
+      *(quad_keys::QuadKey**)&jarg1;
+  return baseptr;
 }
 
 #ifdef __cplusplus

@@ -67,6 +67,11 @@ public class quad_keys_javaJNI {
   public final static native boolean GeoCoordinateBoundingBox2d_isValid(long jarg1, GeoCoordinateBoundingBox2d jarg1_);
   public final static native void delete_GeoCoordinateBoundingBox2d(long jarg1);
   public final static native String typeToString(int jarg1);
+  public final static native java.math.BigInteger QuadKeyCell_getCellsAcross(long jarg1, QuadKeyCell jarg1_);
+  public final static native boolean QuadKeyCell_isRootCell(long jarg1, QuadKeyCell jarg1_);
+  public final static native long QuadKeyCell_getAncestorRow(long jarg1, QuadKeyCell jarg1_, short jarg2);
+  public final static native long QuadKeyCell_getAncestorCol(long jarg1, QuadKeyCell jarg1_, short jarg2);
+  public final static native boolean QuadKeyCell_contains(long jarg1, QuadKeyCell jarg1_, long jarg2, QuadKey jarg2_);
   public final static native int QuadKey_quadrant_south_west_get();
   public final static native int QuadKey_quadrant_south_east_get();
   public final static native int QuadKey_quadrant_north_west_get();
@@ -119,4 +124,5 @@ public class quad_keys_javaJNI {
   public final static native long QuadKeysVector_doSet(long jarg1, QuadKeysVector jarg1_, int jarg2, long jarg3, QuadKey jarg3_);
   public final static native void QuadKeysVector_doRemoveRange(long jarg1, QuadKeysVector jarg1_, int jarg2, int jarg3);
   public final static native void delete_QuadKeysVector(long jarg1);
+  public final static native long QuadKey_SWIGUpcast(long jarg1);
 }
